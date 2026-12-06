@@ -47350,7 +47350,7 @@ o=o?g:new A.at6(h)
 p.push(A.dr(A.b([n,B.hl,A.dC(new A.PN(!0,o,g,g,g,g,g,g,!1,g,!0,g,new A.XT(B.akM,B.NG,g,g,g),g))],q),B.I,B.D,B.F,0,g))
 p.push(B.d9)
 if(h.f!=null){o=h.y
-o=A.dr(A.b([B.alb,new A.NL(B.Ns,A.ar(o?"\u0421\u043a\u0440\u044b\u0442\u044c \u043b\u0438\u043d\u0435\u0439\u043a\u0443":"\u042d\u041a\u0413-\u043b\u0438\u043d\u0435\u0439\u043a\u0430",g,g,g,g,g,g,g),o,new A.at7(h),g)],q),B.I,B.cF,B.F,0,g)
+o=A.dr(A.b([B.ala,new A.NL(B.Ns,A.ar(o?"\u0421\u043a\u0440\u044b\u0442\u044c \u043b\u0438\u043d\u0435\u0439\u043a\u0443":"\u042d\u041a\u0413-\u043b\u0438\u043d\u0435\u0439\u043a\u0430",g,g,g,g,g,g,g),o,new A.at7(h),g)],q),B.I,B.cF,B.F,0,g)
 n=A.l8(B.hV)
 m=A.cP(10)
 m=A.b([o,B.hn,A.d2(g,A.Mt(A.cP(10),A.aGF(new A.at8(h)),B.bW),B.u,g,g,new A.cc(B.m,g,n,m,g,g,B.a4),g,240,g,g,g,g,g)],q)
@@ -47360,16 +47360,16 @@ n=h.z
 if(n===0)n="\u0428\u0430\u0433 1: \u0421\u0434\u0432\u0438\u043d\u044c\u0442\u0435 \u0441\u0438\u043d\u0438\u0435 \u043b\u0438\u043d\u0438\u0438 \u0440\u043e\u0432\u043d\u043e \u043f\u043e \u043a\u0440\u0430\u044f\u043c \u041e\u0414\u041d\u041e\u0419 \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u043a\u043b\u0435\u0442\u043a\u0438 \u0441\u0435\u0442\u043a\u0438 (5 \u043c\u043c = "+B.j.fA(h.x?100:200)+" \u043c\u0441)."
 else n=n===1?"\u0428\u0430\u0433 2: \u041d\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u043a\u0440\u0430\u0441\u043d\u044b\u0435 \u043b\u0438\u043d\u0438\u0438 \u043d\u0430 \u0432\u0435\u0440\u0448\u0438\u043d\u044b \u0434\u0432\u0443\u0445 \u0441\u043e\u0441\u0435\u0434\u043d\u0438\u0445 \u0437\u0443\u0431\u0446\u043e\u0432 R.":"\u0428\u0430\u0433 3: \u041d\u0430\u0432\u0435\u0434\u0438\u0442\u0435 \u0437\u0435\u043b\u0451\u043d\u044b\u0435 \u043b\u0438\u043d\u0438\u0438 \u043d\u0430 \u043d\u0430\u0447\u0430\u043b\u043e \u0437\u0443\u0431\u0446\u0430 Q (\u0438\u043b\u0438 R) \u0438 \u043a\u043e\u043d\u0435\u0446 \u0437\u0443\u0431\u0446\u0430 S."
 n=A.ar(n,g,g,g,g,B.ht,g,g)
-l=A.cG(A.b([B.ale,A.ar(s!=null?""+B.d.aG(s)+" \u0443\u0434/\u043c\u0438\u043d":"\u2014",g,g,g,g,B.ajJ,g,g)],q),B.I,B.D,B.F)
+l=A.cG(A.b([B.ald,A.ar(s!=null?""+B.d.aG(s)+" \u0443\u0434/\u043c\u0438\u043d":"\u2014",g,g,g,g,B.ajJ,g,g)],q),B.I,B.D,B.F)
 k=r!=null
 if(k){j=B.d.aG(r)
 i=r>=120?"\u0448\u0438\u0440\u043e\u043a\u0438\u0439":"\u0443\u0437\u043a\u0438\u0439"
 i=""+j+" \u043c\u0441 ("+i+")"
 j=i}else j="\u2014"
-B.c.T(m,A.b([B.cn,A.dK(new A.aS(B.fy,A.cG(A.b([o,B.cn,n,B.pM,A.dr(A.b([l,A.cG(A.b([B.al5,A.ar(j,g,g,g,g,A.cE(g,g,k&&r>=120?B.xd:B.pa,g,g,g,g,g,g,g,g,16,g,g,B.a8,g,g,!0,g,g,g,g,g,g,g,g),g,g)],q),B.I,B.D,B.F)],q),B.I,B.mh,B.F,0,g)],q),B.aw,B.D,B.F),g),B.i_,g,g)],q))}B.c.T(p,m)}if(h.w)p.push(B.a2J)
+B.c.T(m,A.b([B.cn,A.dK(new A.aS(B.fy,A.cG(A.b([o,B.cn,n,B.pM,A.dr(A.b([l,A.cG(A.b([B.al4,A.ar(j,g,g,g,g,A.cE(g,g,k&&r>=120?B.xd:B.pa,g,g,g,g,g,g,g,g,16,g,g,B.a8,g,g,!0,g,g,g,g,g,g,g,g),g,g)],q),B.I,B.D,B.F)],q),B.I,B.mh,B.F,0,g)],q),B.aw,B.D,B.F),g),B.i_,g,g)],q))}B.c.T(p,m)}if(h.w)p.push(B.a2J)
 p.push(B.dO)
 q=A.cP(10)
-p.push(A.d2(g,B.al9,B.u,g,g,new A.cc(B.oO,g,A.l8(B.pc),q,g,g,B.a4),g,g,g,B.fy,g,g,g))
+p.push(A.d2(g,B.al8,B.u,g,g,new A.cc(B.oO,g,A.l8(B.pc),q,g,g,B.a4),g,g,g,B.fy,g,g,g))
 return A.fG(f,A.ju(p,g,B.bL,g,!1),g,g)},
 rf(a,b,c,d,e){var s=null,r=B.d.cp(c*e,0,e-28),q=A.cP(4)
 return A.agB(0,A.lD(B.aD,A.eh(A.cG(A.b([A.d2(s,A.ar(b,s,s,s,s,B.ahd,s,s),B.u,s,s,new A.cc(a,s,s,q,s,s,B.a4),s,s,s,B.Mp,s,s,s),A.dC(A.d2(s,s,B.u,a,s,s,s,s,s,s,s,s,2))],t.p),B.I,B.D,B.F),s,28),B.aq,!1,s,s,s,s,s,s,new A.asN(c,e,d),s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,!1,B.cl),s,s,r,s,0,s)}}
@@ -47600,7 +47600,7 @@ B.c.T(l,new A.a1(B.qS,new A.awV(i,a),k))
 l.push(B.a2H)
 B.c.T(l,new A.a1(B.r3,new A.awJ(i,a),k))
 k=n.length
-if(k!==0)l.push(A.dK(A.ed(!1,h,h,h,!0,h,h,h,!0,h,B.oJ,h,h,h,h,new A.awK(a,n),!1,h,h,h,h,A.ar("\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432: "+k,h,h,h,h,h,h,h),h,B.ala,h,B.bm,h),h,B.cA,h))
+if(k!==0)l.push(A.dK(A.ed(!1,h,h,h,!0,h,h,h,!0,h,B.oJ,h,h,h,h,new A.awK(a,n),!1,h,h,h,h,A.ar("\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u0432: "+k,h,h,h,h,h,h,h),h,B.al9,h,B.bm,h),h,B.cA,h))
 l.push(B.a2G)
 if(r!=null){k=A.it(B.fm,B.Nq)
 j=A.ar(r.b,h,h,h,h,B.aM,h,h)
@@ -47610,7 +47610,7 @@ l.push(A.dK(A.ed(!1,h,h,h,!0,h,h,h,!0,h,k,h,h,h,h,new A.awM(a,q),!1,h,h,h,h,A.ar
 j=A.ar(p.b,h,h,h,h,B.aM,h,h)
 l.push(A.dK(A.ed(!1,h,h,h,!0,h,h,h,!0,h,k,h,h,h,h,new A.awN(a,p),!1,h,h,h,h,A.ar(p.c+"\n\u041d\u0430\u0440\u0443\u0436\u043d\u044b\u0439 \u043e\u0441\u043c\u043e\u0442\u0440 \u0442\u0440\u0443\u043f\u0430 \u0438 \u043a\u043e\u043d\u0441\u0442\u0430\u0442\u0430\u0446\u0438\u044f \u0441\u043c\u0435\u0440\u0442\u0438",h,h,h,h,h,h,h),h,j,h,B.bm,h),B.i_,B.cA,h))}k=A.cP(10)
 j=A.l8(B.fi)
-l.push(new A.aS(B.LY,A.d2(h,A.cG(A.b([A.ar("\u0416\u0438\u0437\u043d\u044c \u0447\u0435\u043b\u043e\u0432\u0435\u043a\u0430 \u0431\u0435\u0441\u0446\u0435\u043d\u043d\u0430.",h,h,h,h,A.cE(h,h,B.i3,h,h,h,h,h,h,h,h,13,h,h,B.a8,h,h,!0,h,h,h,h,h,h,h,h),B.da,h),B.dP,B.al3],c),B.I,B.D,B.F),B.u,h,h,new A.cc(B.kG,h,j,k,h,h,B.a4),h,h,h,B.c0,h,h,h),h))
+l.push(new A.aS(B.LY,A.d2(h,A.cG(A.b([A.ar("\u0416\u0438\u0437\u043d\u044c \u0447\u0435\u043b\u043e\u0432\u0435\u043a\u0430 \u0431\u0435\u0441\u0446\u0435\u043d\u043d\u0430.",h,h,h,h,A.cE(h,h,B.i3,h,h,h,h,h,h,h,h,13,h,h,B.a8,h,h,!0,h,h,h,h,h,h,h,h),B.da,h),B.dP,B.ali],c),B.I,B.D,B.F),B.u,h,h,new A.cc(B.kG,h,j,k,h,h,B.a4),h,h,h,B.c0,h,h,h),h))
 l=A.ju(l,h,B.iq,h,!1)
 c=l}m.push(A.dC(c))
 return A.fG(o,A.cG(m,B.I,B.D,B.F),h,h)},
@@ -47714,7 +47714,7 @@ A.ajE.prototype={
 $2(a,b){var s,r,q,p=null,o=this.a.d[b]
 if(o.a==="order_1085"){s=A.cP(12)
 r=A.it(B.fk,B.qC)
-q=A.dr(A.b([A.dC(A.ar(o.b,p,p,p,p,A.cE(p,p,B.pj,p,p,p,p,p,p,p,p,p,p,p,B.a8,p,p,!0,p,p,p,p,p,p,p,p),p,p)),A.d2(p,B.alh,B.u,p,p,new A.cc(B.fk,p,p,A.cP(6),p,p,B.a4),p,p,p,B.Mt,p,p,p)],t.p),B.I,B.D,B.F,0,p)
+q=A.dr(A.b([A.dC(A.ar(o.b,p,p,p,p,A.cE(p,p,B.pj,p,p,p,p,p,p,p,p,p,p,p,B.a8,p,p,!0,p,p,p,p,p,p,p,p),p,p)),A.d2(p,B.alg,B.u,p,p,new A.cc(B.fk,p,p,A.cP(6),p,p,B.a4),p,p,p,B.Mt,p,p,p)],t.p),B.I,B.D,B.F,0,p)
 return A.dK(A.ed(!1,p,p,p,!0,p,p,p,!0,!0,r,p,p,p,p,new A.ajB(this.b,o),!1,p,p,p,p,A.ar(o.c+"\n\u041d\u0430\u0440\u0443\u0436\u043d\u044b\u0439 \u043e\u0441\u043c\u043e\u0442\u0440 \u0442\u0440\u0443\u043f\u0430 \u0438 \u0431\u043b\u0430\u043d\u043a \u043f\u043e\u0441\u043c\u0435\u0440\u0442\u043d\u043e\u0433\u043e \u044d\u043f\u0438\u043a\u0440\u0438\u0437\u0430",p,p,p,p,A.cE(p,p,B.fk,p,p,p,p,p,p,p,p,p,p,p,p,p,p,!0,p,p,p,p,p,p,p,p),p,p),p,q,p,B.bm,p),B.i_,B.la,new A.cU(s,new A.aG(B.pb,1.2,B.r,-1)))}s=A.ar(o.b,p,p,p,p,B.aM,p,p)
 return A.dK(A.ed(!1,p,p,p,!0,p,p,p,!0,p,B.oJ,p,p,p,p,new A.ajC(this.b,o),!1,p,p,p,p,A.ar(o.c+"\n\u041f\u0440\u043e\u0442\u043e\u043a\u043e\u043b\u043e\u0432: "+o.e.length,p,p,p,p,p,p,p),p,s,p,B.bm,p),p,B.M7,p)},
 $S:75}
@@ -47850,7 +47850,7 @@ Xt(a,b,c){var s,r=A.iH(c,!0,t.du)
 B.c.a5U(r)
 s=A.fh(new A.agH(b,A.j_(r,0,A.yR(15,"count",t.S),A.a0(r).c).f3(0)),null,t.z)
 A.cu(a,!1).e_(s)},
-H(a){var s,r,q=null,p=A.b(["\u0420\u0435\u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f \u0438 \u0448\u043e\u043a","\u041a\u0430\u0440\u0434\u0438\u043e\u043b\u043e\u0433\u0438\u044f","\u041d\u0435\u0432\u0440\u043e\u043b\u043e\u0433\u0438\u044f \u0438 \u043a\u043e\u043c\u044b","\u0422\u0440\u0430\u0432\u043c\u044b \u0438 \u043e\u0442\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f","\u0410\u043a\u0443\u0448\u0435\u0440\u0441\u0442\u0432\u043e \u0438 \u043f\u0435\u0434\u0438\u0430\u0442\u0440\u0438\u044f"],t.s),o=A.fN(q,q,q,B.Kx),n=t.p,m=A.b([A.dK(A.ed(!1,B.bL,q,q,!0,q,q,q,!0,q,A.it(B.bA,B.NA),q,q,q,q,new A.agL(this,a),!1,q,q,q,q,B.aky,q,B.al8,q,q,q),B.bB,q,q),B.nb,B.akO,B.cn],n)
+H(a){var s,r,q=null,p=A.b(["\u0420\u0435\u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f \u0438 \u0448\u043e\u043a","\u041a\u0430\u0440\u0434\u0438\u043e\u043b\u043e\u0433\u0438\u044f","\u041d\u0435\u0432\u0440\u043e\u043b\u043e\u0433\u0438\u044f \u0438 \u043a\u043e\u043c\u044b","\u0422\u0440\u0430\u0432\u043c\u044b \u0438 \u043e\u0442\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f","\u0410\u043a\u0443\u0448\u0435\u0440\u0441\u0442\u0432\u043e \u0438 \u043f\u0435\u0434\u0438\u0430\u0442\u0440\u0438\u044f"],t.s),o=A.fN(q,q,q,B.Kx),n=t.p,m=A.b([A.dK(A.ed(!1,B.bL,q,q,!0,q,q,q,!0,q,A.it(B.bA,B.NA),q,q,q,q,new A.agL(this,a),!1,q,q,q,q,B.aky,q,B.al7,q,q,q),B.bB,q,q),B.nb,B.akO,B.cn],n)
 B.c.T(m,new A.a1(p,new A.agM(this,a),t.vr))
 m.push(B.hm)
 s=A.cP(10)
@@ -47916,7 +47916,7 @@ s.r=!1},
 $S:0}
 A.ayo.prototype={
 $1(a){var s=this,r=null,q=s.b,p=t.p,o=A.cG(A.b([A.ar("\u041f\u0440\u0430\u0432\u0438\u043b\u044c\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432: "+q.e+" \u0438\u0437 "+s.c+" ("+s.d+"%)",r,r,r,r,B.Da,r,r),B.cn,A.ar(s.a.a,r,r,r,r,r,r,r)],p),B.aw,B.D,B.bC)
-return A.aJI(A.b([A.Sy(B.aku,r,r,new A.ayn(q),r,r)],p),o,B.alf)},
+return A.aJI(A.b([A.Sy(B.aku,r,r,new A.ayn(q),r,r)],p),o,B.ale)},
 $S:130}
 A.ayn.prototype={
 $0(){var s=this.a,r=s.c
@@ -48038,7 +48038,7 @@ if(this.b===!0)r.D(0,s)
 else r.F(0,s)},
 $S:0}
 A.Ss.prototype={
-H(a){var s=null,r=A.b([A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.bB,A.fb(B.qu,B.bA,s,s)),s,s,s,s,new A.amP(a),!1,s,s,s,s,B.akx,s,B.akJ,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.cd,A.fb(B.qo,B.fm,s,s)),s,s,s,s,new A.amQ(a),!1,s,s,s,s,B.akt,s,B.akX,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.JF,A.fb(B.qx,B.JG,s,s)),s,s,s,s,new A.amR(a),!1,s,s,s,s,B.al6,s,B.alj,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.p1,A.fb(B.lQ,B.Jq,s,s)),s,s,s,s,new A.amS(a),!1,s,s,s,s,B.akW,s,B.akP,s,B.bm,s),s,B.d_,s)],t.p)
+H(a){var s=null,r=A.b([A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.bB,A.fb(B.qu,B.bA,s,s)),s,s,s,s,new A.amP(a),!1,s,s,s,s,B.akx,s,B.akJ,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.cd,A.fb(B.qo,B.fm,s,s)),s,s,s,s,new A.amQ(a),!1,s,s,s,s,B.akt,s,B.akX,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.JF,A.fb(B.qx,B.JG,s,s)),s,s,s,s,new A.amR(a),!1,s,s,s,s,B.al5,s,B.alj,s,B.bm,s),s,B.d_,s),A.dK(A.ed(!1,s,s,s,!0,s,s,s,!0,s,A.it(B.p1,A.fb(B.lQ,B.Jq,s,s)),s,s,s,s,new A.amS(a),!1,s,s,s,s,B.akW,s,B.akP,s,B.bm,s),s,B.d_,s)],t.p)
 B.c.T(r,new A.a1(B.OZ,new A.amT(a),t.sK))
 return A.ju(r,s,B.c0,s,!1)}}
 A.amP.prototype={
@@ -48139,7 +48139,7 @@ s=A.dr(A.b([A.dC(A.fX(!1,f,B.Om,B.hr,new A.aB2(h))),B.aeT,A.dC(A.fX(!1,s,B.Oh,B.
 f=o?B.bB:B.kM
 j=A.cP(12)
 i=B.d.a2(p,2)
-return A.fG(q,A.ju(A.b([B.ali,B.d9,s,B.hm,A.d2(g,A.cG(A.b([A.ar("\u0418\u043d\u0434\u0435\u043a\u0441 \u0410\u043b\u044c\u0433\u043e\u0432\u0435\u0440\u0430: "+i,g,g,g,g,A.cE(g,g,o?B.cf:B.oS,g,g,g,g,g,g,g,g,20,g,g,B.a8,g,g,!0,g,g,g,g,g,g,g,g),g,g),B.cn,A.ar("\u041e\u0446\u0435\u043d\u043a\u0430: "+n,g,g,g,g,B.nh,g,g),B.dP,A.ar("\u0414\u0435\u0444\u0438\u0446\u0438\u0442 \u041e\u0426\u041a: "+m,g,g,g,g,B.nh,g,g),B.cn,A.ar("\u0418\u043d\u0444\u0443\u0437\u0438\u044f: "+l,g,g,g,g,B.hs,g,g)],k),B.aw,B.D,B.F),B.u,g,g,new A.cc(f,g,g,j,g,g,B.a4),g,g,g,B.bL,g,g,g)],k),g,B.bL,g,!1),g,g)}}
+return A.fG(q,A.ju(A.b([B.alh,B.d9,s,B.hm,A.d2(g,A.cG(A.b([A.ar("\u0418\u043d\u0434\u0435\u043a\u0441 \u0410\u043b\u044c\u0433\u043e\u0432\u0435\u0440\u0430: "+i,g,g,g,g,A.cE(g,g,o?B.cf:B.oS,g,g,g,g,g,g,g,g,20,g,g,B.a8,g,g,!0,g,g,g,g,g,g,g,g),g,g),B.cn,A.ar("\u041e\u0446\u0435\u043d\u043a\u0430: "+n,g,g,g,g,B.nh,g,g),B.dP,A.ar("\u0414\u0435\u0444\u0438\u0446\u0438\u0442 \u041e\u0426\u041a: "+m,g,g,g,g,B.nh,g,g),B.cn,A.ar("\u0418\u043d\u0444\u0443\u0437\u0438\u044f: "+l,g,g,g,g,B.hs,g,g)],k),B.aw,B.D,B.F),B.u,g,g,new A.cc(f,g,g,j,g,g,B.a4),g,g,g,B.bL,g,g,g)],k),g,B.bL,g,!1),g,g)}}
 A.aB2.prototype={
 $1(a){return this.a.S(new A.aB1())},
 $S:13}
@@ -106310,7 +106310,7 @@ B.F=new A.Pd(1,"max")
 B.aw=new A.pW(0,"start")
 B.bI=new A.aok(1,"down")
 B.nj=new A.p(!0,null,null,null,null,null,18,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.alg=new A.bn("\u0410\u043d\u0430\u043b\u0438\u0437 \u042d\u041a\u0413 (\u0418\u0418 + \u041b\u0438\u043d\u0435\u0439\u043a\u0430)",null,B.nj,null,null,null,null,null,null,null)
+B.alf=new A.bn("\u0410\u043d\u0430\u043b\u0438\u0437 \u042d\u041a\u0413 (\u0418\u0418 + \u041b\u0438\u043d\u0435\u0439\u043a\u0430)",null,B.nj,null,null,null,null,null,null,null)
 B.JC=new A.l(1,0.9333333333333333,0.9333333333333333,0.9333333333333333,B.f)
 B.e9=new A.l(1,0.8392156862745098,0.8392156862745098,0.8392156862745098,B.f)
 B.fj=new A.l(1,0.4588235294117647,0.4588235294117647,0.4588235294117647,B.f)
@@ -106318,15 +106318,15 @@ B.Zm=new A.c1([50,B.ph,100,B.kG,200,B.JC,300,B.fi,350,B.e9,400,B.hV,500,B.pp,600
 B.es=new A.i_(B.Zm,1,0.6196078431372549,0.6196078431372549,0.6196078431372549,B.f)
 B.dR=new A.p(!0,B.es,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.akz=new A.bn("\u041e\u0444\u043b\u0430\u0439\u043d-\u0441\u043a\u0440\u0438\u043d\u0438\u043d\u0433 \u2022 by Zimi_SLONIM",null,B.dR,null,null,null,null,null,null,null)
-B.RN=s([B.alg,B.akz],t.p)
+B.RN=s([B.alf,B.akz],t.p)
 B.Kw=new A.lg(B.ak,B.D,B.F,B.aw,null,B.bI,null,0,B.RN,null)
 B.akU=new A.bn("\u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0437\u043d\u0430\u043d\u0438\u0439 \u0421\u041c\u041f",null,B.nj,null,null,null,null,null,null,null)
-B.al4=new A.bn("by Zimi_SLONIM",null,B.dR,null,null,null,null,null,null,null)
-B.QP=s([B.akU,B.al4],t.p)
+B.al3=new A.bn("by Zimi_SLONIM",null,B.dR,null,null,null,null,null,null,null)
+B.QP=s([B.akU,B.al3],t.p)
 B.Kx=new A.lg(B.ak,B.D,B.F,B.aw,null,B.bI,null,0,B.QP,null)
-B.ald=new A.bn("\u041f\u0440\u0438\u043a\u0430\u0437\u044b \u0438 \u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b\u044b",null,B.nj,null,null,null,null,null,null,null)
+B.alc=new A.bn("\u041f\u0440\u0438\u043a\u0430\u0437\u044b \u0438 \u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b\u044b",null,B.nj,null,null,null,null,null,null,null)
 B.akC=new A.bn("\u0420\u0430\u0437\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a: \u0417\u0438\u043c\u043d\u0438\u0446\u043a\u0438\u0439 \u0415\u0432\u0433\u0435\u043d\u0438\u0439",null,B.dR,null,null,null,null,null,null,null)
-B.V3=s([B.ald,B.akC],t.p)
+B.V3=s([B.alc,B.akC],t.p)
 B.Ky=new A.lg(B.ak,B.D,B.F,B.aw,null,B.bI,null,0,B.V3,null)
 B.kY=new A.iv(8,"liveTextInput")
 B.kN=new A.iu("liveTextInput",B.kY)
@@ -107448,8 +107448,8 @@ B.VS=s([B.GC],t.G)
 B.fK=s([B.dj,B.cU,B.hJ,B.hK,B.kj],t.QP)
 B.al2=new A.bn("50 \u043c\u043c/\u0441",null,null,null,null,null,null,null,null,null)
 B.H3=new A.fx(!0,B.al2,t.Mt)
-B.alc=new A.bn("25 \u043c\u043c/\u0441",null,null,null,null,null,null,null,null,null)
-B.H6=new A.fx(!1,B.alc,t.Mt)
+B.alb=new A.bn("25 \u043c\u043c/\u0441",null,null,null,null,null,null,null,null,null)
+B.H6=new A.fx(!1,B.alb,t.Mt)
 B.WK=s([B.H3,B.H6],t.st)
 B.QF=s([0.001200833568784504,0.002389694492170889,0.0002795742885861124],t.n)
 B.V0=s([0.0005891086651375999,0.0029785502573438758,0.0003270666104008398],t.n)
@@ -109547,8 +109547,8 @@ B.pV=new A.ae(4,8,0,6)
 B.ni=new A.p(!0,B.es,null,null,null,null,14,B.a8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.all=new A.bn("\u0411\u0430\u0437\u043e\u0432\u044b\u0435 \u043f\u0440\u0438\u043a\u0430\u0437\u044b \u0438 \u0430\u043b\u0433\u043e\u0440\u0438\u0442\u043c\u044b \u0421\u041c\u041f:",null,B.ni,null,null,null,null,null,null,null)
 B.a2G=new A.aS(B.pV,B.all,null)
-B.al7=new A.bn("\u041e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b, \u043f\u0440\u0430\u0432\u043e \u0438 \u043e\u0441\u043d\u0430\u0449\u0435\u043d\u0438\u0435:",null,B.ni,null,null,null,null,null,null,null)
-B.a2H=new A.aS(B.pV,B.al7,null)
+B.al6=new A.bn("\u041e\u0440\u0433\u0430\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u0440\u0430\u0431\u043e\u0442\u044b, \u043f\u0440\u0430\u0432\u043e \u0438 \u043e\u0441\u043d\u0430\u0449\u0435\u043d\u0438\u0435:",null,B.ni,null,null,null,null,null,null,null)
+B.a2H=new A.aS(B.pV,B.al6,null)
 B.Iv=new A.hK(B.a2,null,null,B.CC,null)
 B.a2I=new A.aS(B.ef,B.Iv,null)
 B.Ml=new A.ae(24,24,24,24)
@@ -110331,20 +110331,20 @@ B.akX=new A.bn("\u0420\u0430\u0441\u0447\u0435\u0442\u044b \u043a\u0438\u0441\u0
 B.aiB=new A.p(!0,B.es,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.al_=new A.bn("\u041c\u041e\u0414 (\u0414\u0430\u0440\u0431\u0438\u043d\u044f\u043d) = \u0412\u0435\u0441 / 10 + 1 (\u0438\u043b\u0438 + 2 \u0434\u043b\u044f \u043c\u0430\u0441\u043a\u0438)",null,B.aiB,null,null,null,null,null,null,null)
 B.al0=new A.bn("\u0412\u0435\u0440\u0441\u0438\u044f 1.1 \u2022 \u0420\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u043f\u043e\u043b\u043d\u043e\u0441\u0442\u044c\u044e \u0431\u0435\u0437 \u0438\u043d\u0442\u0435\u0440\u043d\u0435\u0442\u0430.",null,B.dR,null,null,null,null,null,null,null)
-B.al3=new A.bn("J\u0444\u043b\u0430\u0439\u043d-\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a \u0421\u041c\u041f \u0420\u0435\u0441\u043f\u0443\u0431\u043b\u0438\u043a\u0438 \u0411\u0435\u043b\u0430\u0440\u0443\u0441\u044c.",null,B.Dd,B.da,null,null,null,null,null,null)
-B.al5=new A.bn("\u0428\u0438\u0440\u0438\u043d\u0430 QRS",null,B.dR,null,null,null,null,null,null,null)
-B.al6=new A.bn("\u041a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440 \u2022 \u0420\u0430\u0441\u0447\u0435\u0442 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u0432 \u043c\u043b/\u0447 \u0438 \u043a\u0430\u043f/\u043c\u0438\u043d",null,null,null,null,null,null,null,null,null)
-B.al8=new A.bn("\u042d\u043a\u0441\u043f\u0440\u0435\u0441\u0441-\u0442\u0435\u0441\u0442 \u0421\u041c\u041f (15 \u0441\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0445 \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432)",null,B.nk,null,null,null,null,null,null,null)
+B.al4=new A.bn("\u0428\u0438\u0440\u0438\u043d\u0430 QRS",null,B.dR,null,null,null,null,null,null,null)
+B.al5=new A.bn("\u041a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440 \u2022 \u0420\u0430\u0441\u0447\u0435\u0442 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u0432 \u043c\u043b/\u0447 \u0438 \u043a\u0430\u043f/\u043c\u0438\u043d",null,null,null,null,null,null,null,null,null)
+B.al7=new A.bn("\u042d\u043a\u0441\u043f\u0440\u0435\u0441\u0441-\u0442\u0435\u0441\u0442 \u0421\u041c\u041f (15 \u0441\u043b\u0443\u0447\u0430\u0439\u043d\u044b\u0445 \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u0432)",null,B.nk,null,null,null,null,null,null,null)
 B.ahU=new A.p(!0,null,null,null,null,null,12,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.al9=new A.bn("\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u043e: \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0418\u0418-\u0430\u043d\u0430\u043b\u0438\u0437 \u0438 \u043b\u0438\u043d\u0435\u0439\u043a\u0430 \u043d\u0435 \u0437\u0430\u043c\u0435\u043d\u044f\u044e\u0442 \u0432\u0440\u0430\u0447\u0435\u0431\u043d\u0443\u044e \u0438\u043d\u0442\u0435\u0440\u043f\u0440\u0435\u0442\u0430\u0446\u0438\u044e \u042d\u041a\u0413. \u0414\u043b\u044f \u043b\u0443\u0447\u0448\u0435\u0439 \u0442\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u043e\u0431\u0440\u0435\u0436\u044c\u0442\u0435 \u0444\u043e\u0442\u043e \u0441\u0442\u0440\u043e\u0433\u043e \u043f\u043e \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u043c \u0441\u0435\u0442\u043a\u0438 \u042d\u041a\u0413 \u0431\u0435\u0437 \u0431\u043b\u0438\u043a\u043e\u0432.",null,B.ahU,null,null,null,null,null,null,null)
-B.ala=new A.bn("\u0414\u0440\u0443\u0433\u0438\u0435 \u043f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u041c\u0417 \u0420\u0411",null,B.aM,null,null,null,null,null,null,null)
-B.alb=new A.bn("\u0421\u043d\u0438\u043c\u043e\u043a \u043b\u0435\u043d\u0442\u044b:",null,B.aM,null,null,null,null,null,null,null)
-B.ale=new A.bn("\u0427\u0421\u0421 (\u043f\u043e \u043b\u0438\u043d\u0435\u0439\u043a\u0435)",null,B.dR,null,null,null,null,null,null,null)
-B.alf=new A.bn("\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0442\u0435\u0441\u0442\u0430",null,null,null,null,null,null,null,null,null)
+B.al8=new A.bn("\u0421\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u043e: \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0418\u0418-\u0430\u043d\u0430\u043b\u0438\u0437 \u0438 \u043b\u0438\u043d\u0435\u0439\u043a\u0430 \u043d\u0435 \u0437\u0430\u043c\u0435\u043d\u044f\u044e\u0442 \u0432\u0440\u0430\u0447\u0435\u0431\u043d\u0443\u044e \u0438\u043d\u0442\u0435\u0440\u043f\u0440\u0435\u0442\u0430\u0446\u0438\u044e \u042d\u041a\u0413. \u0414\u043b\u044f \u043b\u0443\u0447\u0448\u0435\u0439 \u0442\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u043e\u0431\u0440\u0435\u0436\u044c\u0442\u0435 \u0444\u043e\u0442\u043e \u0441\u0442\u0440\u043e\u0433\u043e \u043f\u043e \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u043c \u0441\u0435\u0442\u043a\u0438 \u042d\u041a\u0413 \u0431\u0435\u0437 \u0431\u043b\u0438\u043a\u043e\u0432.",null,B.ahU,null,null,null,null,null,null,null)
+B.al9=new A.bn("\u0414\u0440\u0443\u0433\u0438\u0435 \u043f\u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f \u041c\u0417 \u0420\u0411",null,B.aM,null,null,null,null,null,null,null)
+B.ala=new A.bn("\u0421\u043d\u0438\u043c\u043e\u043a \u043b\u0435\u043d\u0442\u044b:",null,B.aM,null,null,null,null,null,null,null)
+B.ald=new A.bn("\u0427\u0421\u0421 (\u043f\u043e \u043b\u0438\u043d\u0435\u0439\u043a\u0435)",null,B.dR,null,null,null,null,null,null,null)
+B.ale=new A.bn("\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0442\u0435\u0441\u0442\u0430",null,null,null,null,null,null,null,null,null)
 B.ajN=new A.p(!0,B.k,null,null,null,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.alh=new A.bn("\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044f",null,B.ajN,null,null,null,null,null,null,null)
+B.alg=new A.bn("\u0414\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0438\u044f",null,B.ajN,null,null,null,null,null,null,null)
 B.ahv=new A.p(!0,B.es,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.ali=new A.bn("\u0424\u043e\u0440\u043c\u0443\u043b\u0430: \u0428\u0418 = \u0427\u0421\u0421 / \u0421\u0438\u0441\u0442\u043e\u043b\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0410\u0414",null,B.ahv,null,null,null,null,null,null,null)
+B.alh=new A.bn("\u0424\u043e\u0440\u043c\u0443\u043b\u0430: \u0428\u0418 = \u0427\u0421\u0421 / \u0421\u0438\u0441\u0442\u043e\u043b\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0410\u0414",null,B.ahv,null,null,null,null,null,null,null)
+B.ali=new A.bn("\u041e\u0444\u043b\u0430\u0439\u043d-\u0441\u043f\u0440\u0430\u0432\u043e\u0447\u043d\u0438\u043a \u0421\u041c\u041f \u0420\u0435\u0441\u043f\u0443\u0431\u043b\u0438\u043a\u0438 \u0411\u0435\u043b\u0430\u0440\u0443\u0441\u044c.",null,B.Dd,B.da,null,null,null,null,null,null)
 B.alj=new A.bn("\u0418\u043d\u0444\u0443\u0437\u043e\u043c\u0430\u0442 (\u0432\u0430\u0437\u043e\u043f\u0440\u0435\u0441\u0441\u043e\u0440\u044b / \u0438\u043d\u043e\u0442\u0440\u043e\u043f\u044b)",null,B.aM,null,null,null,null,null,null,null)
 B.alk=new A.bn("\u041f\u043e\u0434\u0441\u043a\u0430\u0437\u043a\u0430: \u0441\u0445\u0435\u043c\u0443 \u043c\u043e\u0436\u043d\u043e \u043f\u0440\u0438\u0431\u043b\u0438\u0437\u0438\u0442\u044c \u0434\u0432\u0443\u043c\u044f \u043f\u0430\u043b\u044c\u0446\u0430\u043c\u0438",null,B.dR,B.da,null,null,null,null,null,null)
 B.aln=new A.bn("\u0418\u043d\u0444\u0443\u0437\u043e\u043c\u0430\u0442 (\u0432\u0430\u0437\u043e\u043f\u0440\u0435\u0441\u0441\u043e\u0440\u044b)",null,null,null,null,null,null,null,null,null)
