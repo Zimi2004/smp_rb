@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="/smp_rb/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Бесплатный офлайн-справочник для работников скорой медицинской помощи Республики Беларусь">
+
+  <!-- Полноэкранный режим для iPhone с учетом выреза экрана и нижней полоски -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F8EFF0">
+
+  <!-- Настройки установки на iPhone (Safari) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="СМП РБ">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Поддержка обрезки снимков ЭКГ в браузере и на iPhone -->
+  <link rel="stylesheet" href="https://cloudflare.com" />
+  <script src="https://cloudflare.com"></script>
+
+  <!-- Иконка, заголовок и манифест -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>СМП Справочник РБ • Зимницкий Евгений</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: #F8EFF0;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+  </style>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <!-- Подключение офлайн-кэша (sw.js) для работы без интернета -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
