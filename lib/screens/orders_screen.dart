@@ -494,7 +494,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                           child: Column(
                             children: [
                               Text(
-                                'Разработчик: Зимницкий Евгений',
+                                'Жизнь человека бесценна.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
@@ -504,7 +504,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                               ),
                               const SizedBox(height: 4),
                               const Text(
-                                'Бесплатный офлайн-справочник СМП Республики Беларусь. Жизнь человека бесценна.',
+                                'Jфлайн-справочник СМП Республики Беларусь.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontSize: 12, color: Colors.black54),

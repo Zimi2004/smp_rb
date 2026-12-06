@@ -100,7 +100,7 @@ class QuizScreen extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  'Разработчик: Зимницкий Евгений',
+                  'Жизнь человека бесценна.',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
@@ -109,7 +109,7 @@ class QuizScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 const Text(
-                  'Бесплатный справочник для работников скорой медицинской помощи РБ. Жизнь человека бесценна.',
+                  'Бесплатный справочник для работников скорой медицинской помощи РБ.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12, color: Colors.black54),
                 ),
