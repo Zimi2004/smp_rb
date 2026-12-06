@@ -34,7 +34,8 @@ void showAboutAppDialog(BuildContext context) {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Разработчик: Зимницкий Евгений',
+                  'Разработчик: Зимницкий Евгений\n'
+                  'Редактор: Мышейко Анастасия',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 16,

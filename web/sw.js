@@ -1,5 +1,5 @@
 // МЕНЯЙ ВЕРСИЮ (v1.2, v1.3 и т.д.) ПЕРЕД КАЖДОЙ НОВОЙ СБОРКОЙ!
-const CACHE_NAME = 'smp-rb-offline-v1.2';
+const CACHE_NAME = 'smp-rb-offline-v1.3';
 
 const CORE_ASSETS = [
   './',
