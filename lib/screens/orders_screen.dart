@@ -768,6 +768,50 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     super.dispose();
   }
 
+  List<MedicalOrder> _extractLinkedOrders(String? warningText) {
+    if (warningText == null || warningText.isEmpty) return [];
+
+    // Карта: регулярное выражение в тексте warning -> id приказа в allMedicalOrders
+    final Map<RegExp, String> numberToOrderId = {
+      RegExp(r'№\s*99\b'): 'order_99',
+      RegExp(r'№\s*100\b'): 'order_100',
+      RegExp(r'№\s*34\b'): 'order_34',
+      RegExp(r'№\s*44\b'): 'order_44',
+      RegExp(r'№\s*38\b'): 'order_38',
+      RegExp(r'№\s*40\b'): 'order_40',
+      RegExp(r'№\s*43\b'): 'order_43',
+      RegExp(r'№\s*46\b'): 'order_46',
+      RegExp(r'№\s*47\b'): 'order_47',
+      RegExp(r'№\s*1\b'): 'order_1',
+      RegExp(r'№\s*12\b'): 'order_12',
+      RegExp(r'№\s*17\b'): 'order_17_obstetrics',
+      RegExp(r'№\s*90\b'): 'order_90_preg_cvd',
+      RegExp(r'№\s*118\b'): 'order_118',
+      RegExp(r'№\s*119\b'): 'order_119',
+      RegExp(r'№\s*179\b'): 'order_179',
+      RegExp(r'№\s*1110\b'): 'order_1110',
+      RegExp(r'№\s*1085\b'): 'order_1085',
+    };
+
+    final foundIds = <String>{};
+    numberToOrderId.forEach((regex, orderId) {
+      if (regex.hasMatch(warningText)) {
+        foundIds.add(orderId);
+      }
+    });
+
+    final result = <MedicalOrder>[];
+    for (final id in foundIds) {
+      for (final order in allMedicalOrders) {
+        if (order.id == id) {
+          result.add(order);
+          break;
+        }
+      }
+    }
+    return result;
+  }
+
   Widget _buildFormattedStep(String rawStep) {
     final lines = rawStep.split('\n');
     return Padding(
@@ -847,6 +891,8 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final protocol = widget.protocol;
+    final linkedOrders = _extractLinkedOrders(protocol.warning);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(protocol.category),
@@ -914,12 +960,55 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(color: Colors.red.shade300),
               ),
-              child: Text(protocol.warning!,
-                  style: TextStyle(
-                      color: Colors.red.shade900, fontWeight: FontWeight.bold)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    protocol.warning!,
+                    style: TextStyle(
+                      color: Colors.red.shade900,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (linkedOrders.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: linkedOrders.map((targetOrder) {
+                        return ActionChip(
+                          avatar: const Icon(
+                            Icons.open_in_new,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          backgroundColor: Colors.red.shade700,
+                          side: BorderSide.none,
+                          label: Text(
+                            'Открыть: ${targetOrder.shortTitle}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  OrderProtocolsScreen(order: targetOrder),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ],
+              ),
             ),
         ],
       ),
     );
   }
 }
+
