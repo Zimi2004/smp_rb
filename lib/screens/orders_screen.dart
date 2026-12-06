@@ -504,7 +504,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                               ),
                               const SizedBox(height: 4),
                               const Text(
-                                'Jфлайн-справочник СМП Республики Беларусь.',
+                                'Офлайн-справочник СМП Республики Беларусь.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     fontSize: 12, color: Colors.black54),
