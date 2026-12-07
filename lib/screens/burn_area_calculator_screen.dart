@@ -165,11 +165,12 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
     }
   }
 
-  Widget _zoneTile(_BurnZone zone) {
+  Widget _zoneTile(_BurnZone zone, {int flex = 1}) {
     final fraction = _coverage[zone.id] ?? 0;
     final contribution = zone.area * fraction;
     final selected = fraction > 0;
     return Expanded(
+      flex: flex,
       child: Padding(
         padding: const EdgeInsets.all(3),
         child: Material(
@@ -239,7 +240,7 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
         Row(
           children: [
             const Spacer(flex: 2),
-            Expanded(flex: 3, child: _zoneTile(head)),
+            _zoneTile(head, flex: 3),
             const Spacer(flex: 2),
           ],
         ),
@@ -247,7 +248,7 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _zoneTile(rightArm),
-            Expanded(flex: 2, child: _zoneTile(trunk)),
+            _zoneTile(trunk, flex: 2),
             _zoneTile(leftArm),
           ],
         ),
