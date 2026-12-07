@@ -176,7 +176,7 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
           ],
         ),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             _zoneTile(rightArm),
             _zoneTile(trunk, flex: 2),
