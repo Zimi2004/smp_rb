@@ -169,6 +169,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             ): _showSectionPicker,
             const SingleActivator(
               LogicalKeyboardKey.keyK,
+              meta: true,
               alt: true,
               shift: true,
             ): _showSectionPicker,
