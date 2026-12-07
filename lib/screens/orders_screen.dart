@@ -823,113 +823,109 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
   }
 
   Widget _buildOrder40Step(String rawStep) {
-    final lines = rawStep.split('\n');
-    final blocks = <Map<String, dynamic>>[];
-    String? number;
-    String? heading;
-    final body = <String>[];
+    final lines = rawStep
+        .split('\n')
+        .map((line) => line.trim())
+        .where((line) => line.isNotEmpty)
+        .toList();
+    if (lines.isEmpty) return const SizedBox.shrink();
 
-    void flush() {
-      final text = body.join('\n').trim();
-      if (number != null || text.isNotEmpty) {
-        blocks.add({'number': number ?? '', 'heading': heading ?? '', 'body': text});
-      }
-      number = null;
-      heading = null;
-      body.clear();
-    }
+    final heading = lines.first;
+    final numberMatch = RegExp(r'^(\d+)\.\s*(.*)$').firstMatch(heading);
+    final number = numberMatch?.group(1);
+    final title = numberMatch?.group(2) ?? heading;
+    final bodyLines = lines.skip(1).toList();
 
-    final clausePattern = RegExp(r'^(\d{1,2}(?:\.\d{1,2})*\.)\s+(.+)
-    for (final rawLine in lines) {
-      final line = rawLine.trim();
-      if (line.isEmpty) {
-        if (body.isNotEmpty && body.last.isNotEmpty) body.add('');
-        continue;
-      }
-      final match = clausePattern.firstMatch(line);
-      if (match != null) {
-        flush();
-        number = match.group(1)!;
-        heading = match.group(2)!;
-      } else {
-        body.add(line);
-      }
-    }
-    flush();
+    Widget buildBodyLine(String line) {
+      final isBullet = line.startsWith('•');
+      final text = isBullet ? line.substring(1).trim() : line;
+      final separator = text.indexOf(' — ');
+      final lead = separator > 0 ? text.substring(0, separator) : null;
+      final rest = separator > 0 ? text.substring(separator + 3) : text;
 
-    if (blocks.isEmpty) return _buildFormattedStep(rawStep);
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: blocks.map((block) {
-          final clauseNumber = block['number'] as String;
-          final clauseHeading = block['heading'] as String;
-          final content = block['body'] as String;
-          if (clauseNumber.isEmpty && clauseHeading.isEmpty) {
-            return Container(
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+      return Padding(
+        padding: EdgeInsets.only(left: isBullet ? 4 : 0, top: 5, bottom: 3),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (isBullet)
+              Padding(
+                padding: const EdgeInsets.only(right: 7, top: 1),
+                child: Icon(Icons.circle, size: 6, color: Theme.of(context).colorScheme.primary),
               ),
-              child: Text(content, style: const TextStyle(fontSize: 15, height: 1.5)),
-            );
-          }
-          return Card(
-            margin: const EdgeInsets.only(bottom: 9),
-            elevation: 0,
-            color: Theme.of(context).colorScheme.surfaceContainerLow,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(13, 12, 13, 13),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        constraints: const BoxConstraints(minWidth: 42),
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(7),
-                        ),
-                        child: Text(
-                          clauseNumber,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          clauseHeading,
-                          style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                    ],
+            Expanded(
+              child: RichText(
+                text: TextSpan(
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurface,
+                    fontSize: 14,
+                    height: 1.48,
                   ),
-                  if (content.isNotEmpty) ...[
-                    const SizedBox(height: 10),
-                    Text(content, style: const TextStyle(fontSize: 14, height: 1.55)),
+                  children: [
+                    if (lead != null)
+                      TextSpan(
+                        text: '$lead — ',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    TextSpan(text: rest),
                   ],
-                ],
+                ),
               ),
             ),
-          );
-        }).toList(),
+          ],
+        ),
+      );
+    }
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(13, 12, 13, 13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (number != null) ...[
+                  Container(
+                    constraints: const BoxConstraints(minWidth: 30),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                    child: Text(
+                      number,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimaryContainer,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                ],
+                Expanded(
+                  child: Text(
+                    title,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, height: 1.35),
+                  ),
+                ),
+              ],
+            ),
+            if (bodyLines.isNotEmpty) ...[
+              const SizedBox(height: 7),
+              ...bodyLines.map(buildBodyLine),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -937,65 +933,101 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
   Widget _buildFormattedStep(String rawStep) {
     final lines = rawStep.split('\n');
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: lines.map((line) {
           final trimmed = line.trim();
-          if (trimmed.isEmpty) return const SizedBox(height: 5);
-          final isSubItem = trimmed.startsWith('•') || trimmed.startsWith('–') || trimmed.startsWith('-');
-          final isAlert = trimmed.startsWith('⚠️') || trimmed.startsWith('Критически важное ограничение:');
-          if (isAlert) {
-            return Container(
-              margin: const EdgeInsets.only(top: 6),
-              padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(
-                color: Colors.amber.shade50,
-                borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: Colors.amber.shade300),
-              ),
-              child: Text(
-                trimmed,
-                style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: Colors.amber.shade900),
-              ),
-            );
-          }
-          final dashIdx = line.indexOf(' — ');
-          if (isSubItem && dashIdx != -1) {
-            final itemName = line.substring(0, dashIdx).trim();
-            final detail = line.substring(dashIdx + 3).trim();
-            return Padding(
-              padding: const EdgeInsets.only(top: 5, left: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('•  ', style: TextStyle(fontSize: 15)),
-                  Expanded(
-                    child: RichText(
-                      text: TextSpan(
-                        style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black87),
-                        children: [
-                          TextSpan(text: itemName, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red.shade900)),
-                          TextSpan(text: ' — $detail'),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }
+          if (trimmed.isEmpty) return const SizedBox(height: 4);
+          final isBullet = trimmed.startsWith('•') ||
+              trimmed.startsWith('–') ||
+              trimmed.startsWith('-');
+          final text = trimmed.replaceFirst(RegExp(r'^[•–-]\s*'), '');
           return Padding(
-            padding: EdgeInsets.only(top: isSubItem ? 5 : 0, left: isSubItem ? 8 : 0),
-            child: Text(
-              isSubItem ? '•  ' + trimmed.replaceFirst(RegExp(r'^[•–-]\s*'), '') : trimmed,
-              style: TextStyle(fontSize: 14, height: 1.5, fontWeight: isSubItem ? FontWeight.normal : FontWeight.w500),
+            padding: EdgeInsets.only(left: isBullet ? 8 : 0, top: 3, bottom: 3),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (isBullet) const Text('•  '),
+                Expanded(child: Text(text, style: const TextStyle(fontSize: 14, height: 1.5))),
+              ],
             ),
           );
         }).toList(),
       ),
     );
   }
+
+  Widget _buildMedicationReference(ProtocolItem protocol) {
+    if (protocol.medications.isEmpty) return const SizedBox.shrink();
+    return Card(
+      margin: const EdgeInsets.only(top: 8, bottom: 12),
+      elevation: 0,
+      color: Theme.of(context).colorScheme.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.fromLTRB(14, 14, 14, 4),
+            child: Row(
+              children: [
+                Icon(Icons.medication_outlined),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text('Лекарства и дозировки', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                ),
+              ],
+            ),
+          ),
+          if (protocol.medicationNotice != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 8),
+              child: Text(
+                protocol.medicationNotice!,
+                style: TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  color: Theme.of(context).colorScheme.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          const Divider(height: 1),
+          ...protocol.medications.map((medication) => ExpansionTile(
+                tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                leading: const Icon(Icons.medication, size: 20),
+                title: Text(medication.name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: const Text('Нажмите, чтобы открыть дозировку'),
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      medication.dose,
+                      style: const TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  if (medication.note.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        medication.note,
+                        style: TextStyle(fontSize: 12, height: 1.4, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      ),
+                    ),
+                  ],
+                ],
+              )),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final protocol = widget.protocol;
@@ -1043,7 +1075,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 subtitle: const Text(
-                  'Схема приложения 2 • правило «девяток»',
+                  'Правило девяток для взрослых • Ланда—Браудер для детей',
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.push(
@@ -1086,6 +1118,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
               protocol.orderTitle.contains('№ 40')
                   ? _buildOrder40Step(step)
                   : _buildFormattedStep(step)),
+          if (protocol.medications.isNotEmpty) _buildMedicationReference(protocol),
           if (protocol.warning != null)
             Container(
               padding: const EdgeInsets.all(12),
