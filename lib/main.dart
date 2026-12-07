@@ -99,52 +99,83 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _index = 0;
 
-  Widget _getCurrentPage() {
-    switch (_index) {
-      case 0:
-        return const OrdersListScreen();
-      case 1:
-        return const Mkb10Screen();
-      case 2:
-        return const ScalesScreen();
-      case 3:
-        return const EcgScannerScreen();
-      case 4:
-        return const QuizScreen();
-      default:
-        return const OrdersListScreen();
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(
-        index: _index,
-        children: const [
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // На телефонах и узких окнах — нижняя панель.
+        // На планшетах, Windows и широком браузере — боковая навигация.
+        final wideLayout = constraints.maxWidth >= 800;
+        final extendedRail = constraints.maxWidth >= 1200;
+
+        const pages = [
           OrdersListScreen(),
           Mkb10Screen(),
           ScalesScreen(),
           EcgScannerScreen(),
           QuizScreen(),
-        ],
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.folder_special), label: 'Протоколы'),
-          NavigationDestination(
-              icon: Icon(Icons.medical_information), label: 'МКБ-10'),
-          NavigationDestination(
-              icon: Icon(Icons.calculate), label: 'Шкалы'),
-          NavigationDestination(
-              icon: Icon(Icons.monitor_heart), label: 'ЭКГ ИИ'),
-          NavigationDestination(
-              icon: Icon(Icons.quiz), label: 'Тесты'),
-        ],
-      ),
+        ];
+
+        const labels = ['Протоколы', 'МКБ-10', 'Шкалы', 'ЭКГ ИИ', 'Тесты'];
+        const icons = [
+          Icons.folder_special,
+          Icons.medical_information,
+          Icons.calculate,
+          Icons.monitor_heart,
+          Icons.quiz,
+        ];
+
+        return Scaffold(
+          body: Row(
+            children: [
+              if (wideLayout)
+                NavigationRail(
+                  selectedIndex: _index,
+                  onDestinationSelected: (i) => setState(() => _index = i),
+                  extended: extendedRail,
+                  labelType: extendedRail
+                      ? NavigationRailLabelType.none
+                      : NavigationRailLabelType.all,
+                  leading: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: Icon(
+                      Icons.local_hospital,
+                      size: 30,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  destinations: List.generate(
+                    labels.length,
+                    (i) => NavigationRailDestination(
+                      icon: Icon(icons[i]),
+                      label: Text(labels[i]),
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: IndexedStack(
+                  index: _index,
+                  children: pages,
+                ),
+              ),
+            ],
+          ),
+          bottomNavigationBar: wideLayout
+              ? null
+              : NavigationBar(
+                  selectedIndex: _index,
+                  onDestinationSelected: (i) => setState(() => _index = i),
+                  destinations: List.generate(
+                    labels.length,
+                    (i) => NavigationDestination(
+                      icon: Icon(icons[i]),
+                      label: labels[i],
+                    ),
+                  ),
+                ),
+        );
+      },
     );
   }
 }
