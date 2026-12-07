@@ -4,6 +4,7 @@ import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
 import 'burn_area_calculator_screen.dart';
+import 'medication_catalog_screen.dart';
 
 void showAbbreviationsSheet(BuildContext context) {
   showModalBottomSheet(
@@ -1114,10 +1115,29 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
             ),
             const SizedBox(height: 16),
           ],
-          ...protocol.steps.map((step) =>
-              protocol.orderTitle.contains('№ 40')
-                  ? _buildOrder40Step(step)
-                  : _buildFormattedStep(step)),
+          if (protocol.id == 'appendix_4_drug_reference_40')
+            Card(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              child: ListTile(
+                leading: const Icon(Icons.medication_outlined),
+                title: const Text('Открыть каталог лекарственных препаратов'),
+                subtitle: const Text('Индивидуальные карточки, поиск, возраст и масса тела • полный перечень приложения 4'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => MedicationCatalogScreen(
+                      sourceParts: protocol.steps.skip(1).toList(),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          else
+            ...protocol.steps.map((step) =>
+                protocol.orderTitle.contains('№ 40')
+                    ? _buildOrder40Step(step)
+                    : _buildFormattedStep(step)),
           if (protocol.medications.isNotEmpty) _buildMedicationReference(protocol),
           if (protocol.warning != null)
             Container(
