@@ -1,7 +1,7 @@
 @echo off
 git add .
 git commit -m "Update app"
-git push origin main
+git push -f origin main
 call flutter build web --release --base-href "/smp_rb/"
 cd build\web
 git init
