@@ -13,6 +13,7 @@ class BurnAreaCalculatorScreen extends StatefulWidget {
 class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
   bool _showFront = true;
   bool _usePediatricTable = false;
+  bool _adultWholeLimbMode = true;
   int? _ageBand;
   final Map<String, double> _coverage = {};
 
@@ -54,7 +55,18 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
   ];
 
   List<_BurnZone> get _frontZones {
-    if (!_usePediatricTable || _ageBand == null) return _adultFront;
+    if (!_usePediatricTable || _ageBand == null) {
+      if (!_adultWholeLimbMode) return _adultFront;
+      return [
+        _BurnZone('head_front', 'Голова и шея (спереди)', 4.5, 'Голова'),
+        _BurnZone('arm_r_all', 'Правая верхняя конечность (вся поверхность)', 9, 'Правая рука'),
+        _BurnZone('trunk_front', 'Передняя поверхность туловища', 18, 'Передняя часть туловища'),
+        _BurnZone('arm_l_all', 'Левая верхняя конечность (вся поверхность)', 9, 'Левая рука'),
+        _BurnZone('leg_r_all', 'Правая нижняя конечность (вся поверхность)', 18, 'Правая нога'),
+        _BurnZone('perineum', 'Промежность и наружные половые органы', 1, 'Промежность'),
+        _BurnZone('leg_l_all', 'Левая нижняя конечность (вся поверхность)', 18, 'Левая нога'),
+      ];
+    }
     final d = _pediatricTable[_ageBand!];
     return [
       _BurnZone('head_all', 'Голова и шея (вся поверхность)', d.head, 'Голова и шея'),
@@ -68,7 +80,17 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
   }
 
   List<_BurnZone> get _backZones {
-    if (!_usePediatricTable || _ageBand == null) return _adultBack;
+    if (!_usePediatricTable || _ageBand == null) {
+      if (!_adultWholeLimbMode) return _adultBack;
+      return [
+        _BurnZone('head_back', 'Голова и шея (сзади)', 4.5, 'Голова'),
+        _BurnZone('arm_r_all', 'Правая верхняя конечность (вся поверхность)', 9, 'Правая рука'),
+        _BurnZone('trunk_back', 'Задняя поверхность туловища', 18, 'Задняя часть туловища'),
+        _BurnZone('arm_l_all', 'Левая верхняя конечность (вся поверхность)', 9, 'Левая рука'),
+        _BurnZone('leg_r_all', 'Правая нижняя конечность (вся поверхность)', 18, 'Правая нога'),
+        _BurnZone('leg_l_all', 'Левая нижняя конечность (вся поверхность)', 18, 'Левая нога'),
+      ];
+    }
     final d = _pediatricTable[_ageBand!];
     return [
       _BurnZone('head_all', 'Голова и шея (вся поверхность)', d.head, 'Голова и шея'),
@@ -96,6 +118,13 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
     setState(() {
       _usePediatricTable = pediatric;
       _ageBand = null;
+      _coverage.clear();
+    });
+  }
+
+  void _changeAdultLimbMode(bool wholeLimb) {
+    setState(() {
+      _adultWholeLimbMode = wholeLimb;
       _coverage.clear();
     });
   }
@@ -221,17 +250,17 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
     final head = byId[_usePediatricTable
         ? 'head_all'
         : (_showFront ? 'head_front' : 'head_back')]!;
-    final rightArm = byId[_usePediatricTable
+    final rightArm = byId[_usePediatricTable || _adultWholeLimbMode
         ? 'arm_r_all'
         : (_showFront ? 'arm_r_front' : 'arm_r_back')]!;
-    final leftArm = byId[_usePediatricTable
+    final leftArm = byId[_usePediatricTable || _adultWholeLimbMode
         ? 'arm_l_all'
         : (_showFront ? 'arm_l_front' : 'arm_l_back')]!;
     final trunk = byId[_showFront ? 'trunk_front' : 'trunk_back']!;
-    final rightLeg = byId[_usePediatricTable
+    final rightLeg = byId[_usePediatricTable || _adultWholeLimbMode
         ? 'leg_r_all'
         : (_showFront ? 'leg_r_front' : 'leg_r_back')]!;
-    final leftLeg = byId[_usePediatricTable
+    final leftLeg = byId[_usePediatricTable || _adultWholeLimbMode
         ? 'leg_l_all'
         : (_showFront ? 'leg_l_front' : 'leg_l_back')]!;
 
@@ -358,6 +387,36 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
                       ),
                     ],
                   ],
+                  if (!_usePediatricTable) ...[
+                    const SizedBox(height: 12),
+                    const Text('Учёт конечностей',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 6),
+                    SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment(
+                          value: true,
+                          label: Text('Вся конечность'),
+                          icon: Icon(Icons.accessibility_new),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text('По поверхностям'),
+                          icon: Icon(Icons.view_agenda_outlined),
+                        ),
+                      ],
+                      selected: {_adultWholeLimbMode},
+                      onSelectionChanged: (v) =>
+                          _changeAdultLimbMode(v.first),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _adultWholeLimbMode
+                          ? 'Выбор руки или ноги отмечает её сразу на переднем и заднем виде. Учитывается вся конечность: рука — 9%, нога — 18%.'
+                          : 'Передняя и задняя поверхности каждой конечности выбираются и рассчитываются отдельно.',
+                      style: const TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   if (ready) ...[
                     SegmentedButton<bool>(
@@ -383,7 +442,9 @@ class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
                     Text(
                       _usePediatricTable
                           ? 'Нажмите на область тела и укажите долю её поражения. Голова, руки и ноги учитываются целиком по всей поверхности; при переключении вида спереди/сзади эти же зоны не дублируются в расчёте.'
-                          : 'Нажмите на область тела и укажите, какая её часть поражена. Для задней поверхности промежность не учитывается.',
+                          : (_adultWholeLimbMode
+                              ? 'Нажмите на руку или ногу: выбранная конечность будет отмечена и спереди, и сзади. Для головы и туловища поверхности учитываются отдельно.'
+                              : 'Нажмите на область тела и укажите, какая её часть поражена. Передняя и задняя поверхности конечностей учитываются отдельно. Для задней поверхности промежность не учитывается.'),
                       style: const TextStyle(fontSize: 12, color: Colors.black54),
                     ),
                   ] else
