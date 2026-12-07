@@ -164,51 +164,63 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           bindings: {
             const SingleActivator(
               LogicalKeyboardKey.keyK,
-              control: true,
+              alt: true,
+              shift: true,
             ): _showSectionPicker,
             const SingleActivator(
               LogicalKeyboardKey.keyK,
-              meta: true,
+              alt: true,
+              shift: true,
             ): _showSectionPicker,
             const SingleActivator(
               LogicalKeyboardKey.digit1,
               control: true,
+              alt: true,
             ): () => _selectSection(0),
             const SingleActivator(
               LogicalKeyboardKey.digit2,
               control: true,
+              alt: true,
             ): () => _selectSection(1),
             const SingleActivator(
               LogicalKeyboardKey.digit3,
               control: true,
+              alt: true,
             ): () => _selectSection(2),
             const SingleActivator(
               LogicalKeyboardKey.digit4,
               control: true,
+              alt: true,
             ): () => _selectSection(3),
             const SingleActivator(
               LogicalKeyboardKey.digit5,
               control: true,
+              alt: true,
             ): () => _selectSection(4),
             const SingleActivator(
               LogicalKeyboardKey.digit1,
               meta: true,
+              alt: true,
             ): () => _selectSection(0),
             const SingleActivator(
               LogicalKeyboardKey.digit2,
               meta: true,
+              alt: true,
             ): () => _selectSection(1),
             const SingleActivator(
               LogicalKeyboardKey.digit3,
               meta: true,
+              alt: true,
             ): () => _selectSection(2),
             const SingleActivator(
               LogicalKeyboardKey.digit4,
               meta: true,
+              alt: true,
             ): () => _selectSection(3),
             const SingleActivator(
               LogicalKeyboardKey.digit5,
               meta: true,
+              alt: true,
             ): () => _selectSection(4),
           },
           child: Focus(
@@ -228,7 +240,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         child: Tooltip(
                           message:
-                              'Быстрый переход: Ctrl+K или Ctrl+1…5',
+                              'Быстрый переход: Alt+Shift+K или Ctrl+Alt+1…5',
                           child: Icon(
                             Icons.local_hospital,
                             size: 30,
