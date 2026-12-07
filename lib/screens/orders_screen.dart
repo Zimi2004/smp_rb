@@ -3,6 +3,7 @@ import '../main.dart';
 import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
+import 'burn_area_calculator_screen.dart';
 
 void showAbbreviationsSheet(BuildContext context) {
   showModalBottomSheet(
@@ -258,6 +259,8 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                 p.title.toLowerCase().contains(q) ||
                 p.orderTitle.toLowerCase().contains(q) ||
                 p.category.toLowerCase().contains(q) ||
+                (p.mkbCode?.toLowerCase().contains(q) ?? false) ||
+                (p.warning?.toLowerCase().contains(q) ?? false) ||
                 p.steps.any((s) => s.toLowerCase().contains(q)))
             .toList();
 
@@ -699,6 +702,8 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
             .where((p) =>
                 p.title.toLowerCase().contains(q) ||
                 p.category.toLowerCase().contains(q) ||
+                (p.mkbCode?.toLowerCase().contains(q) ?? false) ||
+                (p.warning?.toLowerCase().contains(q) ?? false) ||
                 p.steps.any((s) => s.toLowerCase().contains(q)))
             .toList();
 
@@ -925,6 +930,29 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
               style:
                   const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const Divider(height: 24),
+          if (protocol.id == 'burn_skin_40') ...[
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.calculate_outlined, size: 30),
+                title: const Text(
+                  'Интерактивный расчёт площади ожога',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: const Text(
+                  'Схема приложения 2 • правило «девяток»',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const BurnAreaCalculatorScreen(),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           if (protocol.imageAsset != null) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
