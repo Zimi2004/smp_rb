@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'screens/orders_screen.dart';
 import 'screens/mkb10_screen.dart';
 import 'screens/scales_screen.dart';
@@ -99,6 +100,45 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _index = 0;
 
+  static const _labels = ['Протоколы', 'МКБ-10', 'Шкалы', 'ЭКГ ИИ', 'Тесты'];
+  static const _icons = [
+    Icons.folder_special,
+    Icons.medical_information,
+    Icons.calculate,
+    Icons.monitor_heart,
+    Icons.quiz,
+  ];
+
+  void _selectSection(int index) {
+    if (index >= 0 && index < __labels.length) {
+      setState(() => _index = index);
+    }
+  }
+
+  Future<void> _showSectionPicker() async {
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: const Text('Перейти к разделу'),
+        children: List.generate(
+          _labels.length,
+          (i) => SimpleDialogOption(
+            onPressed: () => Navigator.pop(dialogContext, i),
+            child: Row(
+              children: [
+                Icon(__icons[i], size: 22),
+                const SizedBox(width: 12),
+                Expanded(child: Text(_labels[i])),
+                if (i == _index)
+                  const Icon(Icons.check, color: Colors.green),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (selected != null && mounted) _selectSection(selected);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,22 +157,30 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
           QuizScreen(),
         ];
 
-        const labels = ['Протоколы', 'МКБ-10', 'Шкалы', 'ЭКГ ИИ', 'Тесты'];
-        const icons = [
-          Icons.folder_special,
-          Icons.medical_information,
-          Icons.calculate,
-          Icons.monitor_heart,
-          Icons.quiz,
-        ];
-
-        return Scaffold(
+        return CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.keyK, control: true): _showSectionPicker,
+            const SingleActivator(LogicalKeyboardKey.keyK, meta: true): _showSectionPicker,
+            const SingleActivator(LogicalKeyboardKey.digit1, control: true): () => _selectSection(0),
+            const SingleActivator(LogicalKeyboardKey.digit2, control: true): () => _selectSection(1),
+            const SingleActivator(LogicalKeyboardKey.digit3, control: true): () => _selectSection(2),
+            const SingleActivator(LogicalKeyboardKey.digit4, control: true): () => _selectSection(3),
+            const SingleActivator(LogicalKeyboardKey.digit5, control: true): () => _selectSection(4),
+            const SingleActivator(LogicalKeyboardKey.digit1, meta: true): () => _selectSection(0),
+            const SingleActivator(LogicalKeyboardKey.digit2, meta: true): () => _selectSection(1),
+            const SingleActivator(LogicalKeyboardKey.digit3, meta: true): () => _selectSection(2),
+            const SingleActivator(LogicalKeyboardKey.digit4, meta: true): () => _selectSection(3),
+            const SingleActivator(LogicalKeyboardKey.digit5, meta: true): () => _selectSection(4),
+          },
+          child: Focus(
+            autofocus: true,
+            child: Scaffold(
           body: Row(
             children: [
               if (wideLayout)
                 NavigationRail(
                   selectedIndex: _index,
-                  onDestinationSelected: (i) => setState(() => _index = i),
+                  onDestinationSelected: _selectSection,
                   extended: extendedRail,
                   labelType: extendedRail
                       ? NavigationRailLabelType.none
@@ -149,14 +197,16 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     labels.length,
                     (i) => NavigationRailDestination(
                       icon: Icon(icons[i]),
-                      label: Text(labels[i]),
+                      label: Text(_labels[i]),
                     ),
                   ),
                 ),
               Expanded(
-                child: IndexedStack(
-                  index: _index,
-                  children: pages,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1600),
+                    child: IndexedStack(index: _index, children: pages),
+                  ),
                 ),
               ),
             ],
@@ -165,7 +215,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               ? null
               : NavigationBar(
                   selectedIndex: _index,
-                  onDestinationSelected: (i) => setState(() => _index = i),
+                  onDestinationSelected: _selectSection
                   destinations: List.generate(
                     labels.length,
                     (i) => NavigationDestination(
@@ -174,6 +224,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     ),
                   ),
                 ),
+            ),
+          ),
         );
       },
     );
