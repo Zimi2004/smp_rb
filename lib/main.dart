@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'screens/orders_screen.dart';
 import 'screens/mkb10_screen.dart';
 import 'screens/scales_screen.dart';
@@ -99,43 +100,193 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _index = 0;
 
-  Widget _getCurrentPage() {
-    switch (_index) {
-      case 0:
-        return const OrdersListScreen();
-      case 1:
-        return const Mkb10Screen();
-      case 2:
-        return const ScalesScreen();
-      case 3:
-        return const EcgScannerScreen();
-      case 4:
-        return const QuizScreen();
-      default:
-        return const OrdersListScreen();
+  static const _labels = ['Протоколы', 'МКБ-10', 'Шкалы', 'ЭКГ ИИ', 'Тесты'];
+  static const _icons = [
+    Icons.folder_special,
+    Icons.medical_information,
+    Icons.calculate,
+    Icons.monitor_heart,
+    Icons.quiz,
+  ];
+
+  void _selectSection(int index) {
+    if (index >= 0 && index < _labels.length) {
+      setState(() => _index = index);
+    }
+  }
+
+  Future<void> _showSectionPicker() async {
+    final selected = await showDialog<int>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: const Text('Перейти к разделу'),
+        children: List.generate(
+          _labels.length,
+          (i) => SimpleDialogOption(
+            onPressed: () => Navigator.pop(dialogContext, i),
+            child: Row(
+              children: [
+                Icon(_icons[i], size: 22),
+                const SizedBox(width: 12),
+                Expanded(child: Text(_labels[i])),
+                if (i == _index)
+                  const Icon(Icons.check, color: Colors.green),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    if (selected != null && mounted) {
+      _selectSection(selected);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _getCurrentPage(),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.folder_special), label: 'Протоколы'),
-          NavigationDestination(
-              icon: Icon(Icons.medical_information), label: 'МКБ-10'),
-          NavigationDestination(
-              icon: Icon(Icons.calculate), label: 'Шкалы'),
-          NavigationDestination(
-              icon: Icon(Icons.monitor_heart), label: 'ЭКГ ИИ'),
-          NavigationDestination(
-              icon: Icon(Icons.quiz), label: 'Тесты'),
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Телефоны и узкие окна: нижняя навигация.
+        // Планшеты, Windows и широкий браузер: боковая навигация.
+        final wideLayout = constraints.maxWidth >= 800;
+        final extendedRail = constraints.maxWidth >= 1200;
+
+        const pages = [
+          OrdersListScreen(),
+          Mkb10Screen(),
+          ScalesScreen(),
+          EcgScannerScreen(),
+          QuizScreen(),
+        ];
+
+        return CallbackShortcuts(
+          bindings: {
+            const SingleActivator(
+              LogicalKeyboardKey.keyK,
+              alt: true,
+              shift: true,
+            ): _showSectionPicker,
+            const SingleActivator(
+              LogicalKeyboardKey.keyK,
+              meta: true,
+              alt: true,
+              shift: true,
+            ): _showSectionPicker,
+            const SingleActivator(
+              LogicalKeyboardKey.digit1,
+              control: true,
+              alt: true,
+            ): () => _selectSection(0),
+            const SingleActivator(
+              LogicalKeyboardKey.digit2,
+              control: true,
+              alt: true,
+            ): () => _selectSection(1),
+            const SingleActivator(
+              LogicalKeyboardKey.digit3,
+              control: true,
+              alt: true,
+            ): () => _selectSection(2),
+            const SingleActivator(
+              LogicalKeyboardKey.digit4,
+              control: true,
+              alt: true,
+            ): () => _selectSection(3),
+            const SingleActivator(
+              LogicalKeyboardKey.digit5,
+              control: true,
+              alt: true,
+            ): () => _selectSection(4),
+            const SingleActivator(
+              LogicalKeyboardKey.digit1,
+              meta: true,
+              alt: true,
+            ): () => _selectSection(0),
+            const SingleActivator(
+              LogicalKeyboardKey.digit2,
+              meta: true,
+              alt: true,
+            ): () => _selectSection(1),
+            const SingleActivator(
+              LogicalKeyboardKey.digit3,
+              meta: true,
+              alt: true,
+            ): () => _selectSection(2),
+            const SingleActivator(
+              LogicalKeyboardKey.digit4,
+              meta: true,
+              alt: true,
+            ): () => _selectSection(3),
+            const SingleActivator(
+              LogicalKeyboardKey.digit5,
+              meta: true,
+              alt: true,
+            ): () => _selectSection(4),
+          },
+          child: Focus(
+            autofocus: true,
+            child: Scaffold(
+              body: Row(
+                children: [
+                  if (wideLayout)
+                    NavigationRail(
+                      selectedIndex: _index,
+                      onDestinationSelected: _selectSection,
+                      extended: extendedRail,
+                      labelType: extendedRail
+                          ? NavigationRailLabelType.none
+                          : NavigationRailLabelType.all,
+                      leading: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        child: Tooltip(
+                          message:
+                              'Быстрый переход: Alt+Shift+K или Ctrl+Alt+1…5',
+                          child: Icon(
+                            Icons.local_hospital,
+                            size: 30,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                      destinations: List.generate(
+                        _labels.length,
+                        (i) => NavigationRailDestination(
+                          icon: Icon(_icons[i]),
+                          label: Text(_labels[i]),
+                        ),
+                      ),
+                    ),
+                  Expanded(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1440),
+                        child: IndexedStack(
+                          index: _index,
+                          children: pages,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              bottomNavigationBar: wideLayout
+                  ? null
+                  : NavigationBar(
+                      selectedIndex: _index,
+                      onDestinationSelected: _selectSection,
+                      destinations: List.generate(
+                        _labels.length,
+                        (i) => NavigationDestination(
+                          icon: Icon(_icons[i]),
+                          label: _labels[i],
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

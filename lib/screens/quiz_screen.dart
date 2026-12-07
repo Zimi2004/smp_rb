@@ -36,7 +36,10 @@ class QuizScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: ListView(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: ListView(
         padding: const EdgeInsets.all(14),
         children: [
           Card(
@@ -117,6 +120,8 @@ class QuizScreen extends StatelessWidget {
             ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }

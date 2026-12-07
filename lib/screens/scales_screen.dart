@@ -32,7 +32,10 @@ class _ScalesScreenState extends State<ScalesScreen> {
             ],
           ),
         ),
-        body: TabBarView(
+        body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1240),
+          child: TabBarView(
           children: [
             Column(
               children: [
@@ -83,6 +86,8 @@ class _ScalesScreenState extends State<ScalesScreen> {
             ),
             const TablesAndCalculatorsTab(),
           ],
+            ),
+          ),
         ),
       ),
     );

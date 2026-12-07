@@ -170,7 +170,10 @@ class _EcgScannerScreenState extends State<EcgScannerScreen> {
           ],
         ),
       ),
-      body: ListView(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: ListView(
         padding: const EdgeInsets.all(14),
         children: [
           if (!_classifier.isSupported)
@@ -503,6 +506,8 @@ class _EcgScannerScreenState extends State<EcgScannerScreen> {
             ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }

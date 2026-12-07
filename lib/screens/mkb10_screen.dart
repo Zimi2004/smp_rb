@@ -41,7 +41,10 @@ class _Mkb10ScreenState extends State<Mkb10Screen> {
       appBar: AppBar(
         title: Text('МКБ-10 СМП (${filtered.length})'),
       ),
-      body: Column(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1180),
+          child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
@@ -141,6 +144,8 @@ class _Mkb10ScreenState extends State<Mkb10Screen> {
                   ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }
