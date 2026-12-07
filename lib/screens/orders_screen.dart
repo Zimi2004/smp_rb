@@ -305,7 +305,10 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           const SizedBox(width: 4),
         ],
       ),
-      body: Column(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1280),
+          child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
@@ -520,6 +523,8 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                   ),
           ),
         ],
+          ),
+        ),
       ),
     );
   }
