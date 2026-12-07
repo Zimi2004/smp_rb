@@ -7,12 +7,15 @@
  */
 
 const CACHE_PREFIX = 'smp-rb-pwa-';
-const CACHE_NAME = 'smp-rb-pwa-v4';
+const CACHE_NAME = 'smp-rb-pwa-v5';
 
 const APP_SHELL = [
   './',
   './index.html',
   './flutter_bootstrap.js',
+  // Keep Flutter's CanvasKit renderer local; it otherwise defaults to gstatic.
+  './canvaskit/canvaskit.js',
+  './canvaskit/canvaskit.wasm',
   './manifest.json',
   './favicon.png',
   './icons/Icon-192.png',
