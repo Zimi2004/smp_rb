@@ -121,7 +121,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       builder: (dialogContext) => SimpleDialog(
         title: const Text('Перейти к разделу'),
         children: List.generate(
-          _labels.length,
+          __labels.length,
           (i) => SimpleDialogOption(
             onPressed: () => Navigator.pop(dialogContext, i),
             child: Row(
@@ -194,9 +194,9 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     ),
                   ),
                   destinations: List.generate(
-                    labels.length,
+                    _labels.length,
                     (i) => NavigationRailDestination(
-                      icon: Icon(icons[i]),
+                      icon: Icon(_icons[i]),
                       label: Text(_labels[i]),
                     ),
                   ),
@@ -215,11 +215,11 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               ? null
               : NavigationBar(
                   selectedIndex: _index,
-                  onDestinationSelected: _selectSection
+                  onDestinationSelected: _selectSection,
                   destinations: List.generate(
-                    labels.length,
+                    _labels.length,
                     (i) => NavigationDestination(
-                      icon: Icon(icons[i]),
+                      icon: Icon(_icons[i]),
                       label: labels[i],
                     ),
                   ),
