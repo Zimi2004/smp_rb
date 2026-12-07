@@ -5,7 +5,7 @@ import 'order_17.dart';
 import 'order_17_obstetrics.dart';
 import 'order_34.dart';
 import 'order_38.dart';
-import 'order_40_smp.dart';
+import 'order_40.dart';
 import 'order_43.dart';
 import 'order_44.dart';
 import 'order_46.dart';
@@ -34,7 +34,7 @@ const List<MedicalOrder> allMedicalOrders = [
   order17Obstetrics,
   order34,
   order38,
-  order40Smp,
+  order40,
   order43,
   order44,
   order46,
