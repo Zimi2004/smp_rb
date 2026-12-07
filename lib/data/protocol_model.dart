@@ -14,6 +14,18 @@ class MedicalOrder {
   });
 }
 
+class MedicationItem {
+  final String name;
+  final String dose;
+  final String note;
+
+  const MedicationItem({
+    required this.name,
+    required this.dose,
+    this.note = '',
+  });
+}
+
 class ProtocolItem {
   final String id;
   final String orderTitle;
@@ -23,6 +35,8 @@ class ProtocolItem {
   final List<String> steps;
   final String? warning;
   final String? imageAsset;
+  final List<MedicationItem> medications;
+  final String? medicationNotice;
 
   const ProtocolItem({
     required this.id,
@@ -33,5 +47,7 @@ class ProtocolItem {
     required this.steps,
     this.warning,
     this.imageAsset,
+    this.medications = const [],
+    this.medicationNotice,
   });
 }
