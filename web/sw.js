@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'smp-rb-pwa-';
-const CACHE_NAME = 'smp-rb-pwa-v3';
+const CACHE_NAME = 'smp-rb-pwa-v4';
 
 const APP_SHELL = [
   './',
@@ -79,16 +79,39 @@ self.addEventListener('install', (event) => {
       throw new Error('Flutter precache manifest contains no local assets.');
     }
 
-    // De-duplicate shell and manifest URLs before the atomic cache operation.
-    const localAssets = [...new Set([
+    // Cache resources one at a time. Safari can fail a large cache.addAll()
+    // batch as a single atomic operation; sequential requests avoid that
+    // all-or-nothing failure while still requiring every Flutter asset.
+    const shellAssets = [...new Set([
       ...APP_SHELL.map((url) => new URL(url, self.registration.scope).href),
       new URL('./precache_manifest.json', self.registration.scope).href,
-      ...generatedAssets,
     ])];
 
-    // Keep every Flutter-declared asset: if one is missing, fail installation
-    // rather than silently claiming the app is ready for offline use.
-    await cache.addAll(localAssets);
+    for (const assetUrl of shellAssets) {
+      const response = await fetch(assetUrl, { cache: 'reload' });
+      if (!response.ok) {
+        throw new Error('Required app-shell asset failed: ' + assetUrl +
+          ' (HTTP ' + response.status + ')');
+      }
+      await cache.put(assetUrl, response);
+    }
+
+    const uniqueGeneratedAssets = [...new Set(generatedAssets)];
+    let cachedCount = 0;
+    for (const assetUrl of uniqueGeneratedAssets) {
+      const response = await fetch(assetUrl, { cache: 'reload' });
+      if (!response.ok) {
+        throw new Error('Required Flutter asset failed: ' + assetUrl +
+          ' (HTTP ' + response.status + ')');
+      }
+      await cache.put(assetUrl, response);
+      cachedCount += 1;
+    }
+
+    console.info('[СМП РБ] Offline cache installed:', {
+      shellAssets: shellAssets.length,
+      flutterAssets: cachedCount,
+    });
 
     // CDN assets are useful but must never prevent the core app from installing.
     await Promise.all(EXTERNAL_ASSETS.map(async (url) => {
