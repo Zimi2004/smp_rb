@@ -82,6 +82,8 @@ class AmbulanceDocsApp extends StatelessWidget {
       title: 'СМП Справочник • Зимницкий Евгений',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        // Bundle the text font so CanvasKit can render text without network access.
+        fontFamily: 'NotoSans',
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFD32F2F)),
         useMaterial3: true,
       ),

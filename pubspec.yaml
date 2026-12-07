@@ -25,6 +25,11 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Variable.ttf
+          weight: 400
   assets:
     - assets/images/
     - assets/models/
