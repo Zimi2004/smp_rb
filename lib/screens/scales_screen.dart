@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/scales_data.dart';
 import 'calculators_screens.dart';
+import 'burn_area_calculator_screen.dart';
 
 class ScalesScreen extends StatefulWidget {
   const ScalesScreen({super.key});
@@ -261,6 +262,23 @@ class TablesAndCalculatorsTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
+        Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundColor: Colors.deepOrange.shade50,
+              child: Icon(Icons.local_fire_department, color: Colors.deepOrange.shade700),
+            ),
+            title: const Text('Расчёт площади ожогов',
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text('Приложения 2 и 3 к постановлению МЗ РБ № 40 • правило девяток и таблица Ланда—Браудера'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const BurnAreaCalculatorScreen()),
+            ),
+          ),
+        ),
         Card(
           margin: const EdgeInsets.only(bottom: 10),
           child: ListTile(
