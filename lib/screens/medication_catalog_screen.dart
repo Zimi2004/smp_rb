@@ -16,7 +16,7 @@ class _MedicationCatalogScreenState extends State<MedicationCatalogScreen> {
   void initState() {
     super.initState();
     final source = widget.sourceParts.join('\n');
-    final starts = RegExp(r'(?m)^\s*(\d{1,2}\.\d{1,2})\s+').allMatches(source).toList();
+    final starts = RegExp(r'^\s*(\d{1,2}\.\d{1,2})\s+', multiLine: true).allMatches(source).toList();
     _rows = [];
     for (var i = 0; i < starts.length; i++) {
       final a = starts[i].start;
