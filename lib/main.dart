@@ -119,7 +119,16 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _getCurrentPage(),
+      body: IndexedStack(
+        index: _index,
+        children: const [
+          OrdersListScreen(),
+          Mkb10Screen(),
+          ScalesScreen(),
+          EcgScannerScreen(),
+          QuizScreen(),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
