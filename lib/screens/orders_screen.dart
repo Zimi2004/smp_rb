@@ -839,7 +839,314 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
       body.clear();
     }
 
-    final clausePattern = RegExp(r'^(\d+(?:\.\d+)*\.?)\s+(.+)$');
+    final clausePattern = RegExp(r'^(\d{1,2}(?:\.\d{1,2})*\.)\s+(.+)
+    for (final rawLine in lines) {
+      final line = rawLine.trim();
+      if (line.isEmpty) {
+        if (body.isNotEmpty && body.last.isNotEmpty) body.add('');
+        continue;
+      }
+      final match = clausePattern.firstMatch(line);
+      if (match != null) {
+        flush();
+        number = match.group(1)!;
+        heading = match.group(2)!;
+      } else {
+        body.add(line);
+      }
+    }
+    flush();
+
+    if (blocks.isEmpty) return _buildFormattedStep(rawStep);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: blocks.map((block) {
+          final clauseNumber = block['number'] as String;
+          final clauseHeading = block['heading'] as String;
+          final content = block['body'] as String;
+          if (clauseNumber.isEmpty && clauseHeading.isEmpty) {
+            return Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+              ),
+              child: Text(content, style: const TextStyle(fontSize: 15, height: 1.5)),
+            );
+          }
+          return Card(
+            margin: const EdgeInsets.only(bottom: 9),
+            elevation: 0,
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(13, 12, 13, 13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        constraints: const BoxConstraints(minWidth: 42),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        child: Text(
+                          clauseNumber,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          clauseHeading,
+                          style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (content.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(content, style: const TextStyle(fontSize: 14, height: 1.55)),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Widget _buildFormattedStep(String rawStep) {
+    final lines = rawStep.split('\n');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: lines.map((line) {
+          final trimmed = line.trim();
+          if (trimmed.isEmpty) return const SizedBox(height: 5);
+          final isSubItem = trimmed.startsWith('•') || trimmed.startsWith('–') || trimmed.startsWith('-');
+          final isAlert = trimmed.startsWith('⚠️') || trimmed.startsWith('Критически важное ограничение:');
+          if (isAlert) {
+            return Container(
+              margin: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: Colors.amber.shade300),
+              ),
+              child: Text(
+                trimmed,
+                style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: Colors.amber.shade900),
+              ),
+            );
+          }
+          final dashIdx = line.indexOf(' — ');
+          if (isSubItem && dashIdx != -1) {
+            final itemName = line.substring(0, dashIdx).trim();
+            final detail = line.substring(dashIdx + 3).trim();
+            return Padding(
+              padding: const EdgeInsets.only(top: 5, left: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('•  ', style: TextStyle(fontSize: 15)),
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black87),
+                        children: [
+                          TextSpan(text: itemName, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red.shade900)),
+                          TextSpan(text: ' — $detail'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          return Padding(
+            padding: EdgeInsets.only(top: isSubItem ? 5 : 0, left: isSubItem ? 8 : 0),
+            child: Text(
+              isSubItem ? '•  ' + trimmed.replaceFirst(RegExp(r'^[•–-]\s*'), '') : trimmed,
+              style: TextStyle(fontSize: 14, height: 1.5, fontWeight: isSubItem ? FontWeight.normal : FontWeight.w500),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+  @override
+  Widget build(BuildContext context) {
+    final protocol = widget.protocol;
+    final linkedOrders = _extractLinkedOrders(protocol.warning);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(protocol.category),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.menu_book),
+            tooltip: 'Словарь сокращений',
+            onPressed: () => showAbbreviationsSheet(context),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.small(
+        tooltip: 'Наверх',
+        onPressed: () {
+          if (_scrollController.hasClients) {
+            _scrollController.animateTo(
+              0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+        },
+        child: const Icon(Icons.arrow_upward),
+      ),
+      body: ListView(
+        controller: _scrollController,
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 64),
+        children: [
+          Text(protocol.title,
+              style:
+                  const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          const Divider(height: 24),
+          if (protocol.id == 'burn_skin_40') ...[
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: ListTile(
+                leading: const Icon(Icons.calculate_outlined, size: 30),
+                title: const Text(
+                  'Интерактивный расчёт площади ожога',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                subtitle: const Text(
+                  'Схема приложения 2 • правило «девяток»',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const BurnAreaCalculatorScreen(),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (protocol.imageAsset != null) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey.shade300),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: InteractiveViewer(
+                  minScale: 1.0,
+                  maxScale: 4.0,
+                  child: Image.asset(
+                    protocol.imageAsset!,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Подсказка: схему можно приблизить двумя пальцами',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+            const SizedBox(height: 16),
+          ],
+          ...protocol.steps.map((step) =>
+              protocol.orderTitle.contains('№ 40')
+                  ? _buildOrder40Step(step)
+                  : _buildFormattedStep(step)),
+          if (protocol.warning != null)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.red.shade50,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.red.shade300),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    protocol.warning!,
+                    style: TextStyle(
+                      color: Colors.red.shade900,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (linkedOrders.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: linkedOrders.map((targetOrder) {
+                        return ActionChip(
+                          avatar: const Icon(
+                            Icons.open_in_new,
+                            size: 16,
+                            color: Colors.white,
+                          ),
+                          backgroundColor: Colors.red.shade700,
+                          side: BorderSide.none,
+                          label: Text(
+                            'Открыть: ${targetOrder.shortTitle}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  OrderProtocolsScreen(order: targetOrder),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+);
     for (final rawLine in lines) {
       final line = rawLine.trim();
       if (line.isEmpty) {
