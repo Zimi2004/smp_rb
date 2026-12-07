@@ -822,74 +822,110 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     return result;
   }
 
-  Widget _buildFormattedStep(String rawStep) {
+  Widget _buildOrder40Step(String rawStep) {
     final lines = rawStep.split('\n');
+    final blocks = <Map<String, dynamic>>[];
+    String? number;
+    String? heading;
+    final body = <String>[];
+
+    void flush() {
+      final text = body.join('\n').trim();
+      if (number != null || text.isNotEmpty) {
+        blocks.add({'number': number ?? '', 'heading': heading ?? '', 'body': text});
+      }
+      number = null;
+      heading = null;
+      body.clear();
+    }
+
+    final clausePattern = RegExp(r'^(\d+(?:\.\d+)*\.?)\s+(.+)$');
+    for (final rawLine in lines) {
+      final line = rawLine.trim();
+      if (line.isEmpty) {
+        if (body.isNotEmpty && body.last.isNotEmpty) body.add('');
+        continue;
+      }
+      final match = clausePattern.firstMatch(line);
+      if (match != null) {
+        flush();
+        number = match.group(1)!;
+        heading = match.group(2)!;
+      } else {
+        body.add(line);
+      }
+    }
+    flush();
+
+    if (blocks.isEmpty) return _buildFormattedStep(rawStep);
+
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: lines.map((line) {
-          final trimmed = line.trim();
-          final isSubItem = trimmed.startsWith('•') || trimmed.startsWith('–');
-          final isAlert = trimmed.startsWith('⚠️');
-
-          if (isAlert) {
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: blocks.map((block) {
+          final clauseNumber = block['number'] as String;
+          final clauseHeading = block['heading'] as String;
+          final content = block['body'] as String;
+          if (clauseNumber.isEmpty && clauseHeading.isEmpty) {
             return Container(
-              margin: const EdgeInsets.only(top: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: Colors.amber.shade50,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.amber.shade300),
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
               ),
-              child: Text(
-                trimmed,
-                style: TextStyle(
-                  fontSize: 15,
-                  height: 1.4,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.amber.shade900,
-                ),
-              ),
+              child: Text(content, style: const TextStyle(fontSize: 15, height: 1.5)),
             );
           }
-
-          final dashIdx = line.indexOf(' — ');
-          if (isSubItem && dashIdx != -1) {
-            final drugName = line.substring(0, dashIdx);
-            final dosing = line.substring(dashIdx);
-            return Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: RichText(
-                text: TextSpan(
-                  style: const TextStyle(
-                    fontSize: 16,
-                    height: 1.45,
-                    color: Colors.black87,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: drugName,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.red.shade900,
+          return Card(
+            margin: const EdgeInsets.only(bottom: 9),
+            elevation: 0,
+            color: Theme.of(context).colorScheme.surfaceContainerLow,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(13, 12, 13, 13),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        constraints: const BoxConstraints(minWidth: 42),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(7),
+                        ),
+                        child: Text(
+                          clauseNumber,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
-                    ),
-                    TextSpan(text: dosing),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          clauseHeading,
+                          style: const TextStyle(fontSize: 15, height: 1.4, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (content.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(content, style: const TextStyle(fontSize: 14, height: 1.55)),
                   ],
-                ),
-              ),
-            );
-          }
-
-          return Padding(
-            padding: EdgeInsets.only(top: isSubItem ? 4 : 0),
-            child: Text(
-              line,
-              style: TextStyle(
-                fontSize: 16,
-                height: 1.45,
-                fontWeight: isSubItem ? FontWeight.normal : FontWeight.w600,
+                ],
               ),
             ),
           );
@@ -898,6 +934,68 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     );
   }
 
+  Widget _buildFormattedStep(String rawStep) {
+    final lines = rawStep.split('\n');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: lines.map((line) {
+          final trimmed = line.trim();
+          if (trimmed.isEmpty) return const SizedBox(height: 5);
+          final isSubItem = trimmed.startsWith('•') || trimmed.startsWith('–') || trimmed.startsWith('-');
+          final isAlert = trimmed.startsWith('⚠️') || trimmed.startsWith('Критически важное ограничение:');
+          if (isAlert) {
+            return Container(
+              margin: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.all(11),
+              decoration: BoxDecoration(
+                color: Colors.amber.shade50,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: Colors.amber.shade300),
+              ),
+              child: Text(
+                trimmed,
+                style: TextStyle(fontSize: 14, height: 1.5, fontWeight: FontWeight.w600, color: Colors.amber.shade900),
+              ),
+            );
+          }
+          final dashIdx = line.indexOf(' — ');
+          if (isSubItem && dashIdx != -1) {
+            final itemName = line.substring(0, dashIdx).trim();
+            final detail = line.substring(dashIdx + 3).trim();
+            return Padding(
+              padding: const EdgeInsets.only(top: 5, left: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('•  ', style: TextStyle(fontSize: 15)),
+                  Expanded(
+                    child: RichText(
+                      text: TextSpan(
+                        style: const TextStyle(fontSize: 14, height: 1.5, color: Colors.black87),
+                        children: [
+                          TextSpan(text: itemName, style: TextStyle(fontWeight: FontWeight.bold, color: Colors.red.shade900)),
+                          TextSpan(text: ' — $detail'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+          return Padding(
+            padding: EdgeInsets.only(top: isSubItem ? 5 : 0, left: isSubItem ? 8 : 0),
+            child: Text(
+              isSubItem ? '•  ' + trimmed.replaceFirst(RegExp(r'^[•–-]\s*'), '') : trimmed,
+              style: TextStyle(fontSize: 14, height: 1.5, fontWeight: isSubItem ? FontWeight.normal : FontWeight.w500),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
   @override
   Widget build(BuildContext context) {
     final protocol = widget.protocol;
@@ -984,7 +1082,10 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
             ),
             const SizedBox(height: 16),
           ],
-          ...protocol.steps.map(_buildFormattedStep),
+          ...protocol.steps.map((step) =>
+              protocol.orderTitle.contains('№ 40')
+                  ? _buildOrder40Step(step)
+                  : _buildFormattedStep(step)),
           if (protocol.warning != null)
             Container(
               padding: const EdgeInsets.all(12),
