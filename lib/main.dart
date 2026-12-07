@@ -260,7 +260,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                   Expanded(
                     child: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1600),
+                        constraints: const BoxConstraints(maxWidth: 1440),
                         child: IndexedStack(
                           index: _index,
                           children: pages,
