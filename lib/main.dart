@@ -128,7 +128,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
               children: [
                 Icon(_icons[i], size: 22),
                 const SizedBox(width: 12),
-                Expanded(child: Text(__labels[i])),
+                Expanded(child: Text(_labels[i])),
                 if (i == _index)
                   const Icon(Icons.check, color: Colors.green),
               ],
@@ -197,7 +197,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     _labels.length,
                     (i) => NavigationRailDestination(
                       icon: Icon(_icons[i]),
-                      label: Text(__labels[i]),
+                      label: Text(_labels[i]),
                     ),
                   ),
                 ),
