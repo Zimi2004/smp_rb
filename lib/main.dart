@@ -110,7 +110,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
   ];
 
   void _selectSection(int index) {
-    if (index >= 0 && index < __labels.length) {
+    if (index >= 0 && index < _labels.length) {
       setState(() => _index = index);
     }
   }
@@ -121,14 +121,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       builder: (dialogContext) => SimpleDialog(
         title: const Text('Перейти к разделу'),
         children: List.generate(
-          __labels.length,
+          _labels.length,
           (i) => SimpleDialogOption(
             onPressed: () => Navigator.pop(dialogContext, i),
             child: Row(
               children: [
-                Icon(__icons[i], size: 22),
+                Icon(_icons[i], size: 22),
                 const SizedBox(width: 12),
-                Expanded(child: Text(_labels[i])),
+                Expanded(child: Text(__labels[i])),
                 if (i == _index)
                   const Icon(Icons.check, color: Colors.green),
               ],
@@ -197,7 +197,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     _labels.length,
                     (i) => NavigationRailDestination(
                       icon: Icon(_icons[i]),
-                      label: Text(_labels[i]),
+                      label: Text(__labels[i]),
                     ),
                   ),
                 ),
@@ -220,7 +220,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                     _labels.length,
                     (i) => NavigationDestination(
                       icon: Icon(_icons[i]),
-                      label: labels[i],
+                      label: _labels[i],
                     ),
                   ),
                 ),
