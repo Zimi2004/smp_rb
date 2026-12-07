@@ -64,7 +64,7 @@ class _MedicationCatalogScreenState extends State<MedicationCatalogScreen> {
         separatorBuilder: (_, __) => const SizedBox(height: 6),
         itemBuilder: (context, i) => Card(
           child: ListTile(
-            leading: CircleAvatar(child: Text(rows[i].code)),
+            leading: const CircleAvatar(child: Icon(Icons.medication_outlined)),
             title: Text(rows[i].name, style: const TextStyle(fontWeight: FontWeight.bold)),
             subtitle: const Text('Открыть препарат, возраст и массу пациента'),
             trailing: const Icon(Icons.chevron_right),
@@ -137,6 +137,8 @@ class _DrugDetailState extends State<_DrugDetail> {
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Данные пациента', style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 4),
+                const Text('Возраст нужен для сверки возрастной строки протокола: приложение не выбирает возрастную ветку автоматически.', style: TextStyle(fontSize: 12)),
                 const SizedBox(height: 10),
                 TextField(controller: _age, keyboardType: const TextInputType.numberWithOptions(decimal: true), onChanged: (_) => setState(() {}), decoration: const InputDecoration(labelText: 'Возраст, лет', border: OutlineInputBorder())),
                 const SizedBox(height: 10),
@@ -160,7 +162,7 @@ class _DrugDetailState extends State<_DrugDetail> {
           ),
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: Colors.amber.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.amber)),
+            decoration: BoxDecoration(color: Colors.amber.withOpacity(0.16), borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.amber)),
             child: const Text('Справочный расчёт по тексту приложения 4, не назначение. Объём в мл не рассчитывается без подтверждённой концентрации выбранной формы. Перед введением обязательно проверьте возрастную ветку, показания, противопоказания, максимальную дозу, кратность и путь введения. Если схема неоднозначна — не используйте автоматический результат.', style: TextStyle(height: 1.4)),
           ),
         ],
