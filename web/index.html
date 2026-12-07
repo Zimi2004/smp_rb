@@ -7,25 +7,24 @@
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Бесплатный офлайн-справочник для работников скорой медицинской помощи Республики Беларусь">
 
-  <!-- Полноэкранный режим для iPhone с учетом выреза экрана и нижней полоски -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#F8EFF0">
 
-  <!-- Настройки установки на iPhone (Safari) -->
+  <!-- Установка на Android и iOS -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="СМП РБ">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
-  <!-- Поддержка обрезки снимков ЭКГ в браузере и на iPhone -->
-  <link rel="stylesheet" href="https://cloudflare.com" />
-  <script src="https://cloudflare.com"></script>
+  <!-- image_cropper 8.0.2: Cropper.js. Эти ресурсы также precache-ятся
+       Service Worker для доступности функции обрезки ЭКГ офлайн. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
 
-  <!-- Иконка, заголовок и манифест -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-  <title>СМП Справочник РБ • Зимницкий Евгений</title>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <title>СМП Справочник РБ</title>
 
   <style>
     html, body {
@@ -42,11 +41,19 @@
 <body>
   <script src="flutter_bootstrap.js" async></script>
 
-  <!-- Подключение офлайн-кэша (sw.js) для работы без интернета -->
   <script>
-    if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator && window.isSecureContext) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js');
+        navigator.serviceWorker.register('./sw.js', {
+          scope: './',
+          updateViaCache: 'none'
+        }).then(function (registration) {
+          // Check for a new release on app startup. The active cached
+          // version remains usable if the update cannot be downloaded.
+          registration.update().catch(function () {});
+        }).catch(function (error) {
+          console.error('Не удалось зарегистрировать офлайн-режим:', error);
+        });
       });
     }
   </script>
