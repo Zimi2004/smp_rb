@@ -7,9 +7,13 @@ enum EcgPaperSpeed { mm25, mm50 }
 enum EcgGain { mmPerMv5, mmPerMv10, mmPerMv20 }
 
 enum EcgLead { i, ii, iii, avr, avl, avf, v1, v2, v3, v4, v5, v6 }
+
 enum EcgQualityStatus { acceptable, limited, unreadable }
+
 enum EcgAnalysisSource { local, server }
+
 enum EcgAnalysisStatus { completed, incomplete, rejected, failed }
+
 enum EcgFindingSeverity { informational, attention, urgent }
 
 /// Describes which leads were actually detected or supplied.
@@ -17,9 +21,9 @@ enum EcgFindingSeverity { informational, attention, urgent }
 class EcgLeadCoverage {
   EcgLeadCoverage({
     required Set<EcgLead> detectedLeads,
-    this.expectedLeads = EcgLead.values,
-  })  : detectedLeads = UnmodifiableSetView(Set<EcgLead>.of(detectedLeads)),
-        expectedLeads = UnmodifiableSetView(Set<EcgLead>.of(expectedLeads)) {
+    Iterable<EcgLead> expectedLeads = EcgLead.values,
+  }) : detectedLeads = UnmodifiableSetView(Set<EcgLead>.of(detectedLeads)),
+       expectedLeads = UnmodifiableSetView(Set<EcgLead>.of(expectedLeads)) {
     if (this.detectedLeads.any((lead) => !this.expectedLeads.contains(lead))) {
       throw ArgumentError('Detected leads must be part of expectedLeads.');
     }
@@ -44,9 +48,9 @@ class EcgSignal {
     required this.paperSpeed,
     required this.gain,
   }) : samplesByLead = UnmodifiableMapView({
-          for (final entry in samplesByLead.entries)
-            entry.key: List<double>.unmodifiable(entry.value),
-        }) {
+         for (final entry in samplesByLead.entries)
+           entry.key: List<double>.unmodifiable(entry.value),
+       }) {
     if (!samplingRateHz.isFinite || samplingRateHz <= 0) {
       throw ArgumentError.value(samplingRateHz, 'samplingRateHz');
     }
@@ -54,8 +58,11 @@ class EcgSignal {
       throw ArgumentError('At least one ECG lead is required.');
     }
     for (final entry in this.samplesByLead.entries) {
-      if (entry.value.isEmpty || entry.value.any((sample) => !sample.isFinite)) {
-        throw ArgumentError('ECG samples must be non-empty finite values for lead ${entry.key}.');
+      if (entry.value.isEmpty ||
+          entry.value.any((sample) => !sample.isFinite)) {
+        throw ArgumentError(
+          'ECG samples must be non-empty finite values for lead ${entry.key}.',
+        );
       }
     }
   }
@@ -124,8 +131,8 @@ class EcgFinding {
     required this.severity,
     required List<EcgLead> leads,
     required List<String> evidence,
-  })  : leads = List.unmodifiable(leads),
-        evidence = List.unmodifiable(evidence);
+  }) : leads = List.unmodifiable(leads),
+       evidence = List.unmodifiable(evidence);
 
   final String code;
   final String title;
@@ -149,9 +156,9 @@ class EcgAnalysisResult {
     required List<EcgFinding> findings,
     required List<String> limitations,
     this.modelVersion,
-  })  : measurements = List.unmodifiable(measurements),
-        findings = List.unmodifiable(findings),
-        limitations = List.unmodifiable(limitations) {
+  }) : measurements = List.unmodifiable(measurements),
+       findings = List.unmodifiable(findings),
+       limitations = List.unmodifiable(limitations) {
     if (analysisId.trim().isEmpty) {
       throw ArgumentError.value(analysisId, 'analysisId');
     }
