@@ -7,7 +7,7 @@
  */
 
 const CACHE_PREFIX = 'smp-rb-pwa-';
-const CACHE_NAME = 'smp-rb-pwa-v5';
+const CACHE_NAME = 'smp-rb-pwa-v6';
 
 const APP_SHELL = [
   './',
