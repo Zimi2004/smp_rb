@@ -34,6 +34,44 @@ jobs:
       - name: Build Flutter Web
         run: flutter build web --release --web-content-hash --base-href /smp_rb/
 
+      # Give the custom Service Worker a cache name derived from the actual
+      # build output. Identical builds keep the same name; changed files
+      # produce a new worker and a fresh offline cache automatically.
+      - name: Stamp Service Worker with build content hash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import re
+
+          web_dir = Path("build/web")
+          digest = hashlib.sha256()
+
+          for path in sorted(p for p in web_dir.rglob("*") if p.is_file() and p.name != "sw.js"):
+              relative_path = path.relative_to(web_dir).as_posix()
+              digest.update(relative_path.encode("utf-8"))
+              digest.update(b"\\0")
+              with path.open("rb") as file:
+                  for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                      digest.update(chunk)
+
+          build_hash = digest.hexdigest()[:16]
+          sw_path = web_dir / "sw.js"
+          source = sw_path.read_text(encoding="utf-8")
+          updated, replacements = re.subn(
+              r"const CACHE_NAME = 'smp-rb-pwa-[^']+';",
+              f"const CACHE_NAME = 'smp-rb-pwa-{build_hash}';",
+              source,
+              count=1,
+          )
+
+          if replacements != 1:
+              raise SystemExit("Could not find CACHE_NAME in build/web/sw.js")
+
+          sw_path.write_text(updated, encoding="utf-8")
+          print(f"Service Worker cache version: smp-rb-pwa-{build_hash}")
+          PY
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

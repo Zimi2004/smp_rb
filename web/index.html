@@ -48,9 +48,24 @@
           scope: './',
           updateViaCache: 'none'
         }).then(function (registration) {
-          // Check for a new release on app startup. The active cached
-          // version remains usable if the update cannot be downloaded.
-          registration.update().catch(function () {});
+          function checkForUpdate() {
+            if (!navigator.onLine) return;
+
+            registration.update().catch(function (error) {
+              console.warn('[СМП РБ] Не удалось проверить обновление:', error);
+            });
+          }
+
+          // Check on startup, when internet returns, and when the app
+          // becomes visible again. The active offline version stays usable
+          // while a complete new cache is being downloaded.
+          checkForUpdate();
+          window.addEventListener('online', checkForUpdate);
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') {
+              checkForUpdate();
+            }
+          });
         }).catch(function (error) {
           console.error('Не удалось зарегистрировать офлайн-режим:', error);
         });
