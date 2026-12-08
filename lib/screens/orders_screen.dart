@@ -1003,15 +1003,15 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     bool isHeading(String value, int index) {
       return value.startsWith('🔷') ||
           (index == 0 &&
-              RegExp(r'^\d+(?:\.\d+)*[.)]?\s+\\S').hasMatch(value)) ||
-          RegExp(r'^(РАЗДЕЛ|ЭТАП|АЛГОРИТМ|ОСНОВНЫЕ ПОЛОЖЕНИЯ)\\b',
+              RegExp(r'^\d+(?:\.\d+)*[.)]?\s+\S').hasMatch(value)) ||
+          RegExp(r'^(РАЗДЕЛ|ЭТАП|АЛГОРИТМ|ОСНОВНЫЕ ПОЛОЖЕНИЯ)\b',
                   caseSensitive: false)
               .hasMatch(value);
     }
 
     List<InlineSpan> buildSpans(String value, TextStyle baseStyle) {
       final spans = <InlineSpan>[];
-      final boldPattern = RegExp(r'\\*\\*(.+?)\\*\\*');
+      final boldPattern = RegExp(r'\*\*(.+?)\*\*');
       var cursor = 0;
 
       for (final match in boldPattern.allMatches(value)) {
@@ -1072,9 +1072,9 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
 
                 final warning = isWarning(trimmed);
                 final heading = isHeading(trimmed, i);
-                final isBullet = RegExp(r'^[•●▪–—-]\\s*').hasMatch(trimmed);
+                final isBullet = RegExp(r'^[•●▪–—-]\s*').hasMatch(trimmed);
                 final text = isBullet
-                    ? trimmed.replaceFirst(RegExp(r'^[•●▪–—-]\\s*'), '')
+                    ? trimmed.replaceFirst(RegExp(r'^[•●▪–—-]\s*'), '')
                     : trimmed;
 
                 final baseStyle = TextStyle(
