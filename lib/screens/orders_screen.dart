@@ -1009,7 +1009,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
               .hasMatch(value);
     }
 
-    List<InlineSpan> buildSpans(String value, TextStyle baseStyle) {
+    List<InlineSpan> buildSpans(String value) {
       final spans = <InlineSpan>[];
       final boldPattern = RegExp(r'\*\*(.+?)\*\*');
       var cursor = 0;
@@ -1088,7 +1088,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 final selectableText = SelectableText.rich(
                   TextSpan(
                     style: baseStyle,
-                    children: buildSpans(text, baseStyle),
+                    children: buildSpans(text),
                   ),
                   textAlign: TextAlign.start,
                 );
