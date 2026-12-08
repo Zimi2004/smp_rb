@@ -979,36 +979,180 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     );
   }
 
+  /// Универсальное форматирование текста приказов и протоколов.
+  /// Медицинские строки не изменяются — меняется только способ отображения.
   Widget _buildFormattedStep(String rawStep) {
     final lines = rawStep.split('\n');
+    if (lines.every((line) => line.trim().isEmpty)) {
+      return const SizedBox.shrink();
+    }
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    bool isWarning(String value) {
+      final upper = value.toUpperCase();
+      return value.contains('⚠️') ||
+          value.contains('🔴') ||
+          value.contains('❗') ||
+          upper.startsWith('ВНИМАНИЕ') ||
+          upper.startsWith('ПРЕДУПРЕЖДЕНИЕ') ||
+          upper.startsWith('ПРОТИВОПОКАЗАНИЯ');
+    }
+
+    bool isHeading(String value, int index) {
+      return value.startsWith('🔷') ||
+          (index == 0 &&
+              RegExp(r'^\d+(?:\.\d+)*[.)]?\s+\\S').hasMatch(value)) ||
+          RegExp(r'^(РАЗДЕЛ|ЭТАП|АЛГОРИТМ|ОСНОВНЫЕ ПОЛОЖЕНИЯ)\\b',
+                  caseSensitive: false)
+              .hasMatch(value);
+    }
+
+    List<InlineSpan> buildSpans(String value, TextStyle baseStyle) {
+      final spans = <InlineSpan>[];
+      final boldPattern = RegExp(r'\\*\\*(.+?)\\*\\*');
+      var cursor = 0;
+
+      for (final match in boldPattern.allMatches(value)) {
+        if (match.start > cursor) {
+          spans.add(TextSpan(text: value.substring(cursor, match.start)));
+        }
+        spans.add(
+          TextSpan(
+            text: match.group(1),
+            style: const TextStyle(fontWeight: FontWeight.w800),
+          ),
+        );
+        cursor = match.end;
+      }
+      if (cursor < value.length) {
+        spans.add(TextSpan(text: value.substring(cursor)));
+      }
+
+      if (spans.isEmpty) {
+        final separator = value.indexOf(' — ');
+        final colon = value.indexOf(': ');
+        final splitAt = separator > 0 && separator < 70
+            ? separator
+            : (colon > 0 && colon < 55 ? colon : -1);
+        if (splitAt > 0) {
+          final delimiterLength = value.startsWith(' — ', splitAt) ? 3 : 2;
+          spans
+            ..add(
+              TextSpan(
+                text: value.substring(0, splitAt),
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            )
+            ..add(
+              TextSpan(
+                text: value.substring(splitAt, splitAt + delimiterLength),
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            )
+            ..add(TextSpan(text: value.substring(splitAt + delimiterLength)));
+        } else {
+          spans.add(TextSpan(text: value));
+        }
+      }
+      return spans;
+    }
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: lines.map((line) {
-          final trimmed = line.trim();
-          if (trimmed.isEmpty) return const SizedBox(height: 4);
-          final isBullet =
-              trimmed.startsWith('•') ||
-              trimmed.startsWith('–') ||
-              trimmed.startsWith('-');
-          final text = trimmed.replaceFirst(RegExp(r'^[•–-]\s*'), '');
-          return Padding(
-            padding: EdgeInsets.only(left: isBullet ? 8 : 0, top: 3, bottom: 3),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (isBullet) const Text('•  '),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: const TextStyle(fontSize: 14, height: 1.5),
+        children: [
+          for (var i = 0; i < lines.length; i++)
+            Builder(
+              builder: (context) {
+                final trimmed = lines[i].trim();
+                if (trimmed.isEmpty) return const SizedBox(height: 5);
+
+                final warning = isWarning(trimmed);
+                final heading = isHeading(trimmed, i);
+                final isBullet = RegExp(r'^[•●▪–—-]\\s*').hasMatch(trimmed);
+                final text = isBullet
+                    ? trimmed.replaceFirst(RegExp(r'^[•●▪–—-]\\s*'), '')
+                    : trimmed;
+
+                final baseStyle = TextStyle(
+                  color: warning ? colors.error : colors.onSurface,
+                  fontSize: heading ? 15 : 14,
+                  height: heading ? 1.4 : 1.55,
+                  fontWeight: heading ? FontWeight.w800 : FontWeight.normal,
+                  fontFamily: theme.textTheme.bodyMedium?.fontFamily,
+                );
+
+                final selectableText = SelectableText.rich(
+                  TextSpan(
+                    style: baseStyle,
+                    children: buildSpans(text, baseStyle),
                   ),
-                ),
-              ],
+                  textAlign: TextAlign.start,
+                );
+
+                if (warning) {
+                  return Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.errorContainer.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(
+                        color: colors.error.withValues(alpha: 0.45),
+                      ),
+                    ),
+                    child: selectableText,
+                  );
+                }
+
+                if (heading) {
+                  return Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(top: 5, bottom: 7),
+                    padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer.withValues(alpha: 0.55),
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border(
+                        left: BorderSide(color: colors.primary, width: 3),
+                      ),
+                    ),
+                    child: selectableText,
+                  );
+                }
+
+                return Padding(
+                  padding: EdgeInsets.only(
+                    left: isBullet ? 9 : 0,
+                    top: 3,
+                    bottom: 3,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isBullet)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 7, top: 7),
+                          child: Icon(
+                            Icons.circle,
+                            size: 5,
+                            color: colors.primary,
+                          ),
+                        ),
+                      Expanded(child: selectableText),
+                    ],
+                  ),
+                );
+              },
             ),
-          );
-        }).toList(),
+        ],
       ),
     );
   }
@@ -1128,8 +1272,9 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
         },
         child: const Icon(Icons.arrow_upward),
       ),
-      body: ListView(
-        controller: _scrollController,
+      body: SelectionArea(
+        child: ListView(
+          controller: _scrollController,
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 64),
         children: [
           Text(
@@ -1240,7 +1385,8 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 ],
               ),
             ),
-        ],
+          ],
+        ),
       ),
     );
   }
