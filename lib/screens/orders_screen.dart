@@ -1178,7 +1178,9 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Лекарства и дозировки',
+                    protocol.id == 'order99_02_abcde'
+                        ? 'Назначения по пункту 5.4 — этап D'
+                        : 'Лекарства и дозировки',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -1328,8 +1330,15 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
             ),
             const SizedBox(height: 16),
           ],
-          ...protocol.steps.map((step) => _buildFormattedStep(step)),
-          if (protocol.medications.isNotEmpty)
+          for (var stepIndex = 0; stepIndex < protocol.steps.length; stepIndex++) ...[
+            _buildFormattedStep(protocol.steps[stepIndex]),
+            if (protocol.id == 'order99_02_abcde' &&
+                stepIndex == 4 &&
+                protocol.medications.isNotEmpty)
+              _buildMedicationReference(protocol),
+          ],
+          if (protocol.medications.isNotEmpty &&
+              protocol.id != 'order99_02_abcde')
             _buildMedicationReference(protocol),
           if (protocol.warning != null)
             Container(
