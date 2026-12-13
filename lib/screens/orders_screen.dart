@@ -1170,7 +1170,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(14, 14, 14, 4),
             child: Row(
               children: [
