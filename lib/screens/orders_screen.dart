@@ -787,7 +787,7 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
             child: filteredProtocols.isEmpty
                 ? const Center(child: Text('Ничего не найдено'))
                 : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 14),
                     itemCount: filteredProtocols.length,
                     itemBuilder: (_, i) =>
                         _buildProtocolTile(context, filteredProtocols[i]),
@@ -924,7 +924,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
       elevation: 0,
       color: Theme.of(context).colorScheme.surfaceContainerLow,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: Padding(
@@ -1079,8 +1079,8 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
 
                 final baseStyle = TextStyle(
                   color: warning ? colors.error : colors.onSurface,
-                  fontSize: heading ? 15 : 14,
-                  height: heading ? 1.4 : 1.55,
+                  fontSize: heading ? 15.5 : 14,
+                  height: heading ? 1.35 : 1.6,
                   fontWeight: heading ? FontWeight.w800 : FontWeight.normal,
                   fontFamily: theme.textTheme.bodyMedium?.fontFamily,
                 );
@@ -1102,8 +1102,8 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                       vertical: 9,
                     ),
                     decoration: BoxDecoration(
-                      color: colors.errorContainer.withValues(alpha: 0.55),
-                      borderRadius: BorderRadius.circular(9),
+                      color: colors.errorContainer.withValues(alpha: 0.68),
+                      borderRadius: BorderRadius.circular(13),
                       border: Border.all(
                         color: colors.error.withValues(alpha: 0.45),
                       ),
@@ -1115,14 +1115,19 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 if (heading) {
                   return Container(
                     width: double.infinity,
-                    margin: const EdgeInsets.only(top: 5, bottom: 7),
-                    padding: const EdgeInsets.fromLTRB(11, 9, 11, 9),
+                    margin: const EdgeInsets.only(top: 9, bottom: 8),
+                    padding: const EdgeInsets.fromLTRB(13, 11, 13, 11),
                     decoration: BoxDecoration(
-                      color: colors.primaryContainer.withValues(alpha: 0.55),
+                      color: colors.primaryContainer.withValues(alpha: 0.72),
                       borderRadius: BorderRadius.circular(9),
-                      border: Border(
-                        left: BorderSide(color: colors.primary, width: 3),
-                      ),
+                      border: Border.all(color: colors.primary.withValues(alpha: 0.16)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: colors.shadow.withValues(alpha: 0.035),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: selectableText,
                   );
@@ -1203,8 +1208,8 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
           const Divider(height: 1),
           ...protocol.medications.map(
             (medication) => ExpansionTile(
-              tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-              childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               leading: const Icon(Icons.medication, size: 20),
               title: Text(
                 medication.name,
