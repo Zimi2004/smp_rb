@@ -321,7 +321,7 @@ void main() {
       expect(text, contains('ПЛАН D'));
       expect(text, contains('3 + 1 попытки'));
       expect(text, contains('максимум 3 попытки'));
-      expect(text, contains('техника «в четыре руки»'));
+      expect(text, contains('технику «в четыре руки»'));
       expect(text, contains('капнографически'));
       expect(text, contains('хирургическую коникотомию'));
     });
