@@ -260,6 +260,12 @@ void main() {
       expect(text, contains('максимум 3 + 1 попытки'));
       expect(text, contains('максимум 3 попытки'));
       expect(text, contains('ригидной бронхоскопии'));
+      expect(text, contains('шкале «Москва-TD»'));
+      expect(text, contains('контур Mapleson C'));
+      expect(text, contains('HFNO'));
+      expect(text, contains('трахеостомия при сохраненном сознании'));
+      expect(text, contains('15 мм рт. ст.'));
+      expect(text, contains('деканюляцию'));
     });
 
     test('приложение 4 содержит точные словесные уровни шкалы RASS', () {
