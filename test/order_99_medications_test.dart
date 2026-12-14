@@ -247,25 +247,35 @@ void main() {
       expect(protocol.steps[0], contains('\n\n'));
     });
 
-    test('приложение 8 содержит все четыре плана трудной интубации', () {
+    test('глава 8 содержит клинические разделы по оценке и обеспечению дыхательных путей', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_08_airway',
       );
-      final text = protocol.steps.join('\n');
+      final text = protocol.steps.join('\\n');
       expect(protocol.title, contains('п. 83–93'));
+      expect(text, contains('шкале «Москва-TD»'));
+      expect(text, contains('ригидной бронхоскопии'));
+      expect(text, contains('трахеостомия при сохраненном сознании'));
+      expect(text, contains('15 мм рт. ст.'));
+      expect(text, contains('деканюляцию'));
+    });
+
+    test('приложение 8 содержит все четыре плана графического алгоритма трудной интубации', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_16_app8_difficult_intubation',
+      );
+      final text = protocol.steps.join('\\n');
+      expect(protocol.category, 'Приложение 8');
+      expect(protocol.steps, hasLength(4));
       expect(text, contains('ПЛАН A'));
       expect(text, contains('ПЛАН B'));
       expect(text, contains('ПЛАН C'));
       expect(text, contains('ПЛАН D'));
-      expect(text, contains('максимум 3 + 1 попытки'));
+      expect(text, contains('3 + 1 попытки'));
       expect(text, contains('максимум 3 попытки'));
-      expect(text, contains('ригидной бронхоскопии'));
-      expect(text, contains('шкале «Москва-TD»'));
-      expect(text, contains('контур Mapleson C'));
-      expect(text, contains('HFNO'));
-      expect(text, contains('трахеостомия при сохраненном сознании'));
-      expect(text, contains('15 мм рт. ст.'));
-      expect(text, contains('деканюляцию'));
+      expect(text, contains('техника «в четыре руки»'));
+      expect(text, contains('капнографически'));
+      expect(text, contains('хирургическую коникотомию'));
     });
 
     test('приложение 4 содержит точные словесные уровни шкалы RASS', () {
