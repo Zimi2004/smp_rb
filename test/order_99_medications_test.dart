@@ -31,9 +31,9 @@ void main() {
       expect(thiopental.dose, contains('1–3 мг/кг/ч'));
       expect(thiopental.dose, contains('5 мкг/кг/ч'));
       expect(thiopental.dilution, contains('2,5 %'));
-      final sourceText = protocol.steps.join('\\n');
-      final thiopentalLine = sourceText.split('\\n').singleWhere((line) => line.contains('ТИОПЕНТАЛ НАТРИЯ'));
-      final ketamineLine = sourceText.split('\\n').singleWhere((line) => line.contains('КЕТАМИН —'));
+      final sourceText = protocol.steps.join('\n');
+      final thiopentalLine = sourceText.split('\n').singleWhere((line) => line.contains('ТИОПЕНТАЛ НАТРИЯ'));
+      final ketamineLine = sourceText.split('\n').singleWhere((line) => line.contains('КЕТАМИН —'));
       expect(thiopentalLine, contains('1–3 мг/кг/ч'));
       expect(thiopentalLine, contains('5 мкг/кг/ч'));
       expect(ketamineLine, contains('2,0–12,5 мл/ч'));
@@ -99,7 +99,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_01_app1_cpr_form',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       for (final field in [
         'дата и время начала реанимации',
         'место проведения и исход реанимации',
@@ -429,7 +429,7 @@ void main() {
       expect(protocol.steps[1], contains('каждые 5 мин, если нет улучшения'));
       expect(protocol.steps[1], contains('только опытными специалистами'));
       expect(protocol.steps[0], contains('\n\n'));
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(text, contains('6 мес – 6 лет — хлоропирамин 5–10 мг'));
       expect(text, contains('детям старше 1 года до 6 лет по тексту п. 68 также допускается клемастин 25 мкг/кг/сут'));
       expect(text, contains('1–6 мес — хлоропирамин 5 мг'));
