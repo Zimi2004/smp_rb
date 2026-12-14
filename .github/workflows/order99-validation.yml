@@ -1,0 +1,38 @@
+name: Order 99 validation
+
+on:
+  pull_request:
+    branches:
+      - feature/interactive-burn-area-navigation
+    paths:
+      - 'lib/data/order_99.dart'
+      - 'lib/data/protocol_model.dart'
+      - 'lib/screens/clinical_protocol_reader_screen.dart'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/order99-validation.yml'
+  push:
+    branches:
+      - work/order99-unified-reader
+    paths:
+      - 'lib/data/order_99.dart'
+      - 'lib/data/protocol_model.dart'
+      - 'lib/screens/clinical_protocol_reader_screen.dart'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - '.github/workflows/order99-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  flutter-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
