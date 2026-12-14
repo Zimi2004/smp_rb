@@ -304,5 +304,21 @@ void main() {
       expect(text, contains('20–60 мл/кг/сут'));
       expect(text, contains('снижать скорость инфузии на 10 % каждые 12–24 ч'));
     });
+
+    test('глава 6 охватывает ключевые действия и последующее наблюдение по пунктам 64–72', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_06_anaphylaxis',
+      );
+      final text = protocol.steps.join('\n');
+      expect(protocol.steps, hasLength(10));
+      for (final point in ['п. 64', 'п. 65', 'п. 66', 'п. 67', 'п. 68',
+        'п. 69', 'п. 70', 'п. 71', 'п. 72']) {
+        expect(text, contains(point));
+      }
+      expect(text, contains('только при отсутствии эффекта от внутримышечного введения'));
+      expect(text, contains('каждые 2–5 мин'));
+      expect(text, contains('не менее 24 ч'));
+      expect(text, contains('15–120 мин'));
+    });
   });
 }
