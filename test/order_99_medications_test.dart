@@ -261,5 +261,17 @@ void main() {
       expect(text, contains('максимум 3 попытки'));
       expect(text, contains('ригидной бронхоскопии'));
     });
+
+    test('приложение 4 содержит точные словесные уровни шкалы RASS', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_12_app4_rass',
+      );
+      final text = protocol.steps.join('\\n');
+      expect(text, contains('+4 — агрессия'));
+      expect(text, contains('удаляет катетеры, зонды, дренажи и трубки'));
+      expect(text, contains('не закрывает глаза более 10 секунд'));
+      expect(text, contains('нет реакции ни на голос, ни на физическую стимуляцию'));
+      expect(text, isNot(contains('оптимальный целевой диапазон')));
+    });
   });
 }
