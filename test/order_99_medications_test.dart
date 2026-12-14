@@ -16,6 +16,26 @@ void main() {
       expect(text, contains('Абсолютная нетранспортабельность'));
     });
 
+    test('приложение 6 не смешивает строки тиопентала натрия и кетамина', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_14_app6_mv_sedation',
+      );
+      final thiopental = protocol.medications!.singleWhere(
+        (item) => item.name == 'Тиопентал натрия',
+      );
+      final ketamine = protocol.medications!.singleWhere(
+        (item) => item.name == 'Кетамин',
+      );
+      expect(thiopental.dose, contains('1–3 мг/кг/ч'));
+      expect(thiopental.dose, contains('5 мкг/кг/ч'));
+      expect(thiopental.dilution, contains('2,5 %'));
+      expect(ketamine.concentration, contains('5 % раствор'));
+      expect(ketamine.dose, contains('2,0–12,5 мл/ч'));
+      expect(ketamine.dose, contains('0,2–3 мг/кг/ч'));
+      expect(ketamine.dose, isNot(contains('5 мкг/кг/ч')));
+      expect(protocol.warning, contains('в строке ТИОПЕНТАЛА НАТРИЯ'));
+    });
+
     test('приложение 5 явно отмечает несогласованность строки фенобарбитала', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_13_app5_alcohol',
