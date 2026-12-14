@@ -422,6 +422,8 @@ void main() {
       expect(protocol.steps[0], contains('\n\n'));
       final text = protocol.steps.join('\\n');
       expect(text, contains('6 мес – 6 лет — хлоропирамин 5–10 мг'));
+      expect(text, contains('детям старше 1 года до 6 лет по тексту п. 68 также допускается клемастин 25 мкг/кг/сут'));
+      expect(text, contains('1–6 мес — хлоропирамин 5 мг'));
       expect(text, contains('1–6 мес — хлоропирамин 5 мг'));
       expect(text, contains('клемастина в п. 68 текстовой части'));
       expect(protocol.warning, contains('только у детей старше 1 года'));
