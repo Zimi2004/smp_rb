@@ -131,6 +131,7 @@ void main() {
       }
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
+      expect(text, contains('неотложной антиаритмической терапии'));
       expect(text, contains('Суточный диурез'));
       expect(text, contains('Набухание яремных вен свидетельствует в пользу ТЭЛА'));
       expect(text, contains('спадение яремных вен — в пользу сепсиса'));
