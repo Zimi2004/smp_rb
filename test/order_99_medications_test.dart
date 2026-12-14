@@ -31,6 +31,15 @@ void main() {
       expect(thiopental.dose, contains('1–3 мг/кг/ч'));
       expect(thiopental.dose, contains('5 мкг/кг/ч'));
       expect(thiopental.dilution, contains('2,5 %'));
+      final sourceText = protocol.steps.join('\\n');
+      final thiopentalLine = sourceText.split('\\n').singleWhere((line) => line.contains('ТИОПЕНТАЛ НАТРИЯ'));
+      final ketamineLine = sourceText.split('\\n').singleWhere((line) => line.contains('КЕТАМИН —'));
+      expect(thiopentalLine, contains('1–3 мг/кг/ч'));
+      expect(thiopentalLine, contains('5 мкг/кг/ч'));
+      expect(ketamineLine, contains('2,0–12,5 мл/ч'));
+      expect(ketamineLine, contains('0,2–3 мг/кг/ч'));
+      expect(ketamineLine, isNot(contains('5 мкг/кг/ч')));
+      expect(ketamineLine, isNot(contains('1–3 мг/кг/ч')));
       expect(ketamine.concentration, contains('5 % раствор'));
       expect(ketamine.dose, contains('2,0–12,5 мл/ч'));
       expect(ketamine.dose, contains('0,2–3 мг/кг/ч'));
