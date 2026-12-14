@@ -130,10 +130,6 @@ void main() {
         expect(text, contains(stage));
       }
       expect(text, contains('Снимите зубные протезы.'));
-      expect(text, contains('проверить реакцию на звук'));
-      expect(text, contains('MILS'));
-      expect(text, contains('минимальной амплитудой'));
-      expect(text, contains('вижу, слышу, ощущаю'));
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
       expect(text, contains('неотложной антиаритмической терапии'));
@@ -442,7 +438,7 @@ void main() {
       expect(text, contains('наблюдать за состоянием пациента не менее суток, затем выполнить деканюляцию'));
       expect(text, contains('фонационным клапаном или фенестрацией'));
       expect(protocol.warning, contains('п. 93 главы 8'));
-      expect(protocol.warning, contains('п. 51 главы 4'));
+      expect(protocol.warning, contains('П. 51 главы 4'));
     });
 
     test('приложение 8 содержит все четыре плана графического алгоритма трудной интубации', () {
@@ -544,6 +540,10 @@ void main() {
       expect(text, contains('32–36 °C'));
       expect(text, contains('не менее 24 ч'));
       expect(text, contains('БЕЗОПАСНОСТЬ ПЕРЕД НАЧАЛОМ СЛР'));
+      expect(text, contains('проверить реакцию на звук'));
+      expect(text, contains('MILS'));
+      expect(text, contains('минимальной амплитудой'));
+      expect(text, contains('вижу, слышу, ощущаю'));
       expect(text, contains('контактный гель'));
       expect(text, contains('монофазного дефибриллятора энергия разряда всегда 360 Дж'));
       expect(text, contains('гипокалиемию, гипокальциемию'));
