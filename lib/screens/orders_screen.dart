@@ -5,6 +5,7 @@ import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
 import 'burn_area_calculator_screen.dart';
+import 'clinical_protocol_reader_screen.dart';
 
 void showAbbreviationsSheet(BuildContext context) {
   showModalBottomSheet(
@@ -717,7 +718,11 @@ Widget _buildProtocolTile(BuildContext context, ProtocolItem item) {
       trailing: const Icon(Icons.chevron_right),
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => ProtocolDetailScreen(protocol: item)),
+        MaterialPageRoute(
+          builder: (_) => item.id.startsWith('order99_')
+              ? ClinicalProtocolReaderScreen(protocol: item)
+              : ProtocolDetailScreen(protocol: item),
+        ),
       ),
     ),
   );
