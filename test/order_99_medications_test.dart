@@ -47,7 +47,7 @@ void main() {
       expect(text, contains('PaCO₂ > 55 мм рт. ст.'));
       expect(text, contains('PEEP = 5 см вод. ст.'));
       expect(text, contains('тест на утечку'));
-      expect(text, contains('ГИДРОКОРТИЗОН — 100 мг'));
+      expect(text, contains('ГИДРОКОРТИЗОН — в эквиваленте 100 мг'));
       expect(text, isNot(contains('ГИДРОКОРТИЗОН — 100 мг в/в')));
       expect(text, contains('не менее суток'));
       expect(text, contains('при открытом отверстии вакуум-контроля'));
