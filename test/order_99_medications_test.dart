@@ -345,5 +345,19 @@ void main() {
       expect(text, contains('не менее 24 ч'));
       expect(text, contains('БЕЗОПАСНОСТЬ ПЕРЕД НАЧАЛОМ СЛР'));
     });
+
+    test('приложение 3 сохраняет развилки расширенной СЛР и отмечает расхождение источника', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_03_app3_advanced_cpr',
+      );
+      final text = protocol.steps.join('\n');
+      expect(protocol.steps, hasLength(6));
+      expect(text, contains('Шаг 1'));
+      expect(text, contains('Шаг 12'));
+      expect(text, contains('АСИСТОЛИЯ / ЭАБП'));
+      expect(text, contains('амиодарон'));
+      expect(text, contains('расхождение первоисточника'));
+      expect(protocol.warning, contains('различается момент первого введения эпинефрина'));
+    });
   });
 }
