@@ -54,7 +54,7 @@ void main() {
       expect(text, contains('2 % концентрация хлоргексидина'));
       expect(text, contains('контаминированных госпитальной флорой'));
       expect(text, contains('методикам Сигли'));
-      expect(text, contains('методикам Григза'));
+      expect(text, contains('или Григза'));
       expect(text, contains('фибробронхоскопа'));
       expect(protocol.medications, hasLength(2));
     });
