@@ -251,7 +251,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_08_airway',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(protocol.title, contains('п. 83–93'));
       expect(text, contains('шкале «Москва-TD»'));
       expect(text, contains('ригидной бронхоскопии'));
