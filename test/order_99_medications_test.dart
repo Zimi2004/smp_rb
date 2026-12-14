@@ -266,7 +266,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_12_app4_rass',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(text, contains('+4 — агрессия'));
       expect(text, contains('удаляет катетеры, зонды, дренажи и трубки'));
       expect(text, contains('не закрывает глаза более 10 секунд'));
