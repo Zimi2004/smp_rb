@@ -273,5 +273,20 @@ void main() {
       expect(text, contains('нет реакции ни на голос, ни на физическую стимуляцию'));
       expect(text, isNot(contains('оптимальный целевой диапазон')));
     });
+
+    test('глава 7 охватывает все пункты транспортировки 73–82', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_07_transport',
+      );
+      final text = protocol.steps.join('\n');
+      expect(protocol.steps, hasLength(11));
+      for (final point in ['п. 73', 'п. 74', 'п. 75', 'п. 76', 'п. 77',
+        'п. 78', 'п. 79', 'п. 80', 'п. 81', 'п. 82']) {
+        expect(text, contains(point));
+      }
+      expect(text, contains('непрерывность медицинских вмешательств'));
+      expect(text, contains('комплектность лечебного и диагностического оснащения'));
+      expect(text, contains('ДЕЙСТВИЯ ПРИ СМЕРТИ В ПУТИ'));
+    });
   });
 }
