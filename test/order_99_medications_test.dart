@@ -76,10 +76,12 @@ void main() {
         for (final medication in protocol.medications) {
           expect(medication.name.trim(), isNotEmpty);
           expect(medication.dose.trim(), isNotEmpty);
-          expect(medication.concentration?.trim() ?? '', isNotEmpty,
-              reason: '${medication.name}: концентрация указана только если есть в таблице');
-          expect(medication.dilution?.trim() ?? '', isNotEmpty,
-              reason: '${medication.name}: разведение указано только если есть в таблице');
+          if (medication.concentration != null) {
+            expect(medication.concentration!.trim(), isNotEmpty);
+          }
+          if (medication.dilution != null) {
+            expect(medication.dilution!.trim(), isNotEmpty);
+          }
         }
       }
     });
