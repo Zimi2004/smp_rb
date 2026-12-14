@@ -4,6 +4,21 @@ import 'package:ambulance_docs_free/data/order_99.dart';
 
 void main() {
   group('Постановление МЗ РБ № 99 — лекарственные карточки', () {
+    test('глава 2 содержит назначения при гипогликемии у пациента с алкоголизмом', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_02_abcde',
+      );
+      expect(protocol.medications, hasLength(2));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Глюкоза 40 %').dose,
+        '40–60 мл.',
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Тиамин (витамин B1)').restrictions,
+        contains('предварительно до введения глюкозы'),
+      );
+    });
+
     test('глава 3 содержит семь карточек лекарств для СЛР', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_03_cpr',
