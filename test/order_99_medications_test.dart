@@ -16,6 +16,31 @@ void main() {
       expect(text, contains('Абсолютная нетранспортабельность'));
     });
 
+    test('приложение 5 явно отмечает несогласованность строки фенобарбитала', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_13_app5_alcohol',
+      );
+      final phenobarbital = protocol.medications!.singleWhere(
+        (item) => item.name == 'Фенобарбитал',
+      );
+      expect(phenobarbital.dose, contains('1–3 мг/кг/сут'));
+      expect(phenobarbital.dose, contains('внутрь'));
+      expect(phenobarbital.route, contains('требует официального уточнения'));
+      expect(protocol.warning, contains('не трактовать эту строку'));
+    });
+
+    test('приложение 6 сохраняет и предупреждает о единице кетамина из источника', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_14_app6_mv_sedation',
+      );
+      final ketamine = protocol.medications!.singleWhere(
+        (item) => item.name == 'Кетамин',
+      );
+      expect(ketamine.dose, contains('до 5 мкг/кг/ч'));
+      expect(protocol.warning, contains('необычна'));
+      expect(protocol.warning, contains('не исправлена предположением'));
+    });
+
     test('приложение 4 полностью передаёт уровни шкалы RASS', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_12_app4_rass',
