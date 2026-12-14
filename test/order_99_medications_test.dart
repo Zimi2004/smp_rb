@@ -16,6 +16,29 @@ void main() {
       expect(text, contains('Абсолютная нетранспортабельность'));
     });
 
+    test('приложение 4 полностью передаёт уровни шкалы RASS', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_12_app4_rass',
+      );
+      final text = protocol.steps.join('\\n');
+      for (final item in [
+        '+4 — агрессия',
+        'физический ущерб',
+        '+3 — выраженная ажитация',
+        '+2 — ажитация',
+        '+1 — беспокойство',
+        '0 — бодрствует, спокоен и внимателен',
+        '−1 — сонливость',
+        '−2 — лёгкая седация',
+        '−3 — умеренная седация',
+        '−4 — глубокая седация',
+        'открывание глаз',
+        '−5 — отсутствие пробуждения',
+      ]) {
+        expect(text, contains(item));
+      }
+    });
+
     test('приложение 1 описывает ключевые поля официальной формы протокола СЛР', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_01_app1_cpr_form',
