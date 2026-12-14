@@ -130,7 +130,7 @@ void main() {
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
       expect(text, contains('Суточный диурез'));
-      expect(text, contains('набухание яремных вен свидетельствует в пользу ТЭЛА'));
+      expect(text, contains('Набухание яремных вен свидетельствует в пользу ТЭЛА'));
       expect(text, contains('спадение яремных вен — в пользу сепсиса'));
       expect(text, contains('консультация врача-невролога'));
       expect(text, contains('врача-нейрохирурга'));
@@ -534,7 +534,7 @@ void main() {
       expect(text, contains('БЕЗОПАСНОСТЬ ПЕРЕД НАЧАЛОМ СЛР'));
       expect(text, contains('контактный гель'));
       expect(text, contains('монофазного дефибриллятора энергия разряда всегда 360 Дж'));
-      expect(text, contains('гипокалиемию и гипокальциемию'));
+      expect(text, contains('гипокалиемию, гипокальциемию'));
       expect(text, contains('двусторонний торакоцентез'));
       expect(text, contains('не являются патогномоничными'));
       expect(text, contains('Гипоксемия, гипокапния и гиперкапния'));
