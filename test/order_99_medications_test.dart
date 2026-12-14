@@ -229,7 +229,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_02_app2_basic_cpr',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(text, contains('ЕСЛИ ПРИЗНАКИ ЖИЗНИ ЕСТЬ'));
       expect(text, contains('алгоритм ABCDE'));
       expect(text, contains('ЕСЛИ ПРИЗНАКОВ ЖИЗНИ НЕТ'));
@@ -244,14 +244,14 @@ void main() {
       expect(protocol.steps[0], contains('алгоритму CAB'));
       expect(protocol.steps[1], contains('каждые 5 мин, если нет улучшения'));
       expect(protocol.steps[1], contains('только опытными специалистами'));
-      expect(protocol.steps[0], contains('\\n\\n'));
+      expect(protocol.steps[0], contains('\n\n'));
     });
 
     test('приложение 8 содержит все четыре плана трудной интубации', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_08_airway',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(protocol.title, contains('п. 83–93'));
       expect(text, contains('ПЛАН A'));
       expect(text, contains('ПЛАН B'));
