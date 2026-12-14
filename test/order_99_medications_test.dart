@@ -129,6 +129,7 @@ void main() {
         'C — КРОВООБРАЩЕНИЕ', 'D — СОЗНАНИЕ', 'E — ПОЛНЫЙ ОСМОТР']) {
         expect(text, contains(stage));
       }
+      expect(text, contains('Снимите зубные протезы.'));
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
       expect(text, contains('неотложной антиаритмической терапии'));
