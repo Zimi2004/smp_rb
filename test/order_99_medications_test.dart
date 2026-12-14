@@ -48,6 +48,7 @@ void main() {
       expect(text, contains('PEEP = 5 см вод. ст.'));
       expect(text, contains('тест на утечку'));
       expect(text, contains('ГИДРОКОРТИЗОН — 100 мг'));
+      expect(text, isNot(contains('ГИДРОКОРТИЗОН — 100 мг в/в')));
       expect(text, contains('не менее суток'));
       expect(text, contains('при открытом отверстии вакуум-контроля'));
       expect(text, contains('2 % концентрация хлоргексидина'));
