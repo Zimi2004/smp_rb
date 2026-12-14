@@ -16,6 +16,28 @@ void main() {
       expect(text, contains('Абсолютная нетранспортабельность'));
     });
 
+    test('приложение 1 описывает ключевые поля официальной формы протокола СЛР', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_01_app1_cpr_form',
+      );
+      final text = protocol.steps.join('\\n');
+      for (final field in [
+        'баллы по шкале комы Глазго',
+        'СОПОСТАВЛЯЮЩИЕ ПРИЗНАКИ',
+        'параметры ИВЛ',
+        'внутрикостный доступ',
+        'до 35-й минуты',
+        'ФЖ/ЖТ',
+        'амиодарон',
+        'катетеризация мочевого пузыря',
+        'время восстановления',
+        'констатации смерти',
+      ]) {
+        expect(text, contains(field));
+      }
+      expect(protocol.warning, contains('не её факсимильная копия'));
+    });
+
     test('глава 2 охватывает оценку ABCDE, исследования и мониторинг по пунктам 4–9', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_02_abcde',
