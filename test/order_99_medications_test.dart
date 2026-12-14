@@ -46,6 +46,14 @@ void main() {
       expect(text, contains('PaO₂ < 60 мм рт. ст.'));
       expect(text, contains('PaCO₂ > 55 мм рт. ст.'));
       expect(text, contains('PEEP = 5 см вод. ст.'));
+      expect(text, contains('Ppeak'));
+      expect(text, contains('Pplat'));
+      expect(text, contains('ETCO₂'));
+      expect(text, contains('TOF'));
+      expect(text, contains('RSBI'));
+      expect(text, contains('обменные катетеры'));
+      expect(text, contains('Не поить и не кормить'));
+      expect(text, contains('восстановлено адекватное глотание'));
       expect(text, contains('тест на утечку'));
       expect(text, contains('ГИДРОКОРТИЗОН — в эквиваленте 100 мг'));
       expect(text, isNot(contains('ГИДРОКОРТИЗОН — 100 мг в/в')));
