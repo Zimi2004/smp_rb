@@ -224,5 +224,42 @@ void main() {
         }
       }
     });
+
+    test('приложение 2 сохраняет обе ветви схемы базовой СЛР', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_02_app2_basic_cpr',
+      );
+      final text = protocol.steps.join('\\n');
+      expect(text, contains('ЕСЛИ ПРИЗНАКИ ЖИЗНИ ЕСТЬ'));
+      expect(text, contains('алгоритм ABCDE'));
+      expect(text, contains('ЕСЛИ ПРИЗНАКОВ ЖИЗНИ НЕТ'));
+      expect(text, contains('дефибрилляцию, если имеются медицинские показания'));
+    });
+
+    test('приложение 7 отражает последовательность и условие повторения эпинефрина', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_15_app7_anaphylaxis_alg',
+      );
+      expect(protocol.steps, hasLength(4));
+      expect(protocol.steps[0], contains('алгоритму CAB'));
+      expect(protocol.steps[1], contains('каждые 5 мин, если нет улучшения'));
+      expect(protocol.steps[1], contains('только опытными специалистами'));
+      expect(protocol.steps[0], contains('\\n\\n'));
+    });
+
+    test('приложение 8 содержит все четыре плана трудной интубации', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_08_airway',
+      );
+      final text = protocol.steps.join('\\n');
+      expect(protocol.title, contains('п. 83–93'));
+      expect(text, contains('ПЛАН A'));
+      expect(text, contains('ПЛАН B'));
+      expect(text, contains('ПЛАН C'));
+      expect(text, contains('ПЛАН D'));
+      expect(text, contains('максимум 3 + 1 попытки'));
+      expect(text, contains('максимум 3 попытки'));
+      expect(text, contains('ригидной бронхоскопии'));
+    });
   });
 }
