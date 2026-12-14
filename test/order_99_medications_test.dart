@@ -30,8 +30,8 @@ void main() {
         expect(text, contains(stage));
       }
       expect(text, contains('ниже 3,5 ммоль/л'));
-      expect(text, contains('не менее чем 10 секунд'));
-      expect(text, contains('суточный диурез'));
+      expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
+      expect(text, contains('Суточный диурез'));
     });
 
     test('глава 4 охватывает показания, ведение на ИВЛ, экстубацию и деканюляцию', () {
