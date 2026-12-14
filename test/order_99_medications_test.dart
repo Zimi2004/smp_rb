@@ -49,6 +49,12 @@ void main() {
       expect(text, contains('тест на утечку'));
       expect(text, contains('ГИДРОКОРТИЗОН — 100 мг'));
       expect(text, contains('не менее суток'));
+      expect(text, contains('при открытом отверстии вакуум-контроля'));
+      expect(text, contains('2 % концентрация хлоргексидина'));
+      expect(text, contains('контаминированных госпитальной флорой'));
+      expect(text, contains('методикам Сигли'));
+      expect(text, contains('методикам Григза'));
+      expect(text, contains('фибробронхоскопа'));
       expect(protocol.medications, hasLength(2));
     });
 
