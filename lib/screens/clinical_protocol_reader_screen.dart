@@ -124,7 +124,9 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
   }
 
   Widget _buildOverview(BuildContext context) {
-    final medicineCount = protocol.medications.length + _medicineExcerpts().length;
+    final medicineCount = protocol.medications.isNotEmpty
+        ? protocol.medications.length
+        : _medicineExcerpts().length;
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
