@@ -399,7 +399,7 @@ void main() {
       final text = protocol.steps.join('\n');
       expect(text, contains('+4 — агрессия'));
       expect(text, contains('удаляет катетеры, зонды, дренажи и трубки'));
-      expect(text, contains('не закрывает глаза более 10 секунд'));
+      expect(text, contains('не закрывает глаза в течение более 10 секунд'));
       expect(text, contains('нет реакции ни на голос, ни на физическую стимуляцию'));
       expect(text, isNot(contains('оптимальный целевой диапазон')));
     });
