@@ -288,5 +288,21 @@ void main() {
       expect(text, contains('комплектность лечебного и диагностического оснащения'));
       expect(text, contains('ДЕЙСТВИЯ ПРИ СМЕРТИ В ПУТИ'));
     });
+
+    test('глава 5 охватывает ключевые положения всех пунктов 52–63', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_05_sedation',
+      );
+      final text = protocol.steps.join('\n');
+      expect(protocol.steps, hasLength(11));
+      for (final point in ['п. 52', 'п. 53', 'п. 54', 'п. 55', 'п. 56',
+        'п. 57', 'п. 58', 'п. 59', 'п. 60', 'п. 61', 'п. 62', 'п. 63']) {
+        expect(text, contains(point));
+      }
+      expect(text, contains('непреднамеренно углубилась'));
+      expect(text, contains('помогать ориентироваться во времени, месте'));
+      expect(text, contains('20–60 мл/кг/сут'));
+      expect(text, contains('снижать скорость инфузии на 10 % каждые 12–24 ч'));
+    });
   });
 }
