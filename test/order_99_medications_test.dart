@@ -300,6 +300,12 @@ void main() {
       expect(protocol.steps[1], contains('каждые 5 мин, если нет улучшения'));
       expect(protocol.steps[1], contains('только опытными специалистами'));
       expect(protocol.steps[0], contains('\n\n'));
+      final text = protocol.steps.join('\\n');
+      expect(text, contains('6 мес – 6 лет — хлоропирамин 5–10 мг'));
+      expect(text, contains('1–6 мес — хлоропирамин 5 мг'));
+      expect(text, contains('клемастина в п. 68 текстовой части'));
+      expect(protocol.warning, contains('только у детей старше 1 года'));
+      expect(protocol.warning, contains('Для детей младше 1 года дозу клемастина не переносить'));
     });
 
     test('глава 8 содержит клинические разделы по оценке и обеспечению дыхательных путей', () {
