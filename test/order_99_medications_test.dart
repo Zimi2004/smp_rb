@@ -78,7 +78,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_06_anaphylaxis',
       );
-      expect(protocol.medications, hasLength(9));
+      expect(protocol.medications, hasLength(10));
       expect(protocol.medications.map((item) => item.name), containsAll([
         'Эпинефрин (адреналин)',
         'Норэпинефрин (норадреналин)',
