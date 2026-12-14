@@ -202,6 +202,26 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
     );
   }
 
+  Widget _medicationField(BuildContext context, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: Theme.of(context).colorScheme.primary,
+            fontWeight: FontWeight.w800,
+          )),
+          const SizedBox(height: 3),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: SelectableText(value, style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.45)),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildMedicines(BuildContext context) {
     final excerpts = _medicineExcerpts();
     return ListView(
@@ -224,11 +244,13 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
               subtitle: const Text('Открыть дозировку и примечание'),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
-                Align(alignment: Alignment.centerLeft, child: SelectableText(medication.dose)),
-                if (medication.note.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Align(alignment: Alignment.centerLeft, child: SelectableText(medication.note)),
-                ],
+                _medicationField(context, 'Доза и схема', medication.dose),
+                if (medication.concentration != null) _medicationField(context, 'Концентрация', medication.concentration!),
+                if (medication.dilution != null) _medicationField(context, 'Разведение', medication.dilution!),
+                if (medication.route != null) _medicationField(context, 'Путь введения', medication.route!),
+                if (medication.repetition != null) _medicationField(context, 'Повторение / скорость', medication.repetition!),
+                if (medication.restrictions != null) _medicationField(context, 'Ограничения и примечания', medication.restrictions!),
+                if (medication.note.isNotEmpty) _medicationField(context, 'Примечание', medication.note),
               ],
             ),
           )),
