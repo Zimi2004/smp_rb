@@ -18,11 +18,21 @@ class MedicationItem {
   final String name;
   final String dose;
   final String note;
+  final String? concentration;
+  final String? dilution;
+  final String? route;
+  final String? repetition;
+  final String? restrictions;
 
   const MedicationItem({
     required this.name,
     required this.dose,
     this.note = '',
+    this.concentration,
+    this.dilution,
+    this.route,
+    this.repetition,
+    this.restrictions,
   });
 }
 
