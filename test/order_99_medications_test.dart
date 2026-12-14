@@ -4,6 +4,36 @@ import 'package:ambulance_docs_free/data/order_99.dart';
 
 void main() {
   group('Постановление МЗ РБ № 99 — лекарственные карточки', () {
+    test('глава 3 содержит семь карточек лекарств для СЛР', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_03_cpr',
+      );
+
+      expect(protocol.medications, hasLength(7));
+      expect(protocol.medications.map((item) => item.name), containsAll([
+        'Эпинефрин (адреналин)',
+        'Амиодарон',
+        'Лидокаин',
+        'Магния сульфат',
+        'Кальция хлорид',
+        'Кальция глюконат',
+        'Натрия гидрокарбонат',
+      ]));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Амиодарон').dilution,
+        contains('только 5 % раствором глюкозы'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Лидокаин').restrictions,
+        contains('Не вводить, если уже вводился амиодарон'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Натрия гидрокарбонат').restrictions,
+        contains('Рутинное применение при СЛР не рекомендовано'),
+      );
+      expect(protocol.steps.join('\\n'), contains('КАЛЬЦИЯ ГЛЮКОНАТ 10%'));
+    });
+
     test('приложение 5 содержит шесть структурированных назначений', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_13_app5_alcohol',
