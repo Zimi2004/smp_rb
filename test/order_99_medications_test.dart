@@ -508,6 +508,11 @@ void main() {
       expect(text, contains('каждые 2–5 мин'));
       expect(text, contains('не менее 24 ч'));
       expect(text, contains('15–120 мин'));
+      expect(text, contains('T78.0'));
+      expect(text, contains('T80.5'));
+      expect(text, contains('T88.6'));
+      expect(text, contains('свистящие хрипы, бронхоспазм, стридор, гипоксия'));
+      expect(text, contains('коллапс, недержание мочи'));
     });
 
     test('глава 3 охватывает СЛР и постреанимационный период по пунктам 10–39', () {
