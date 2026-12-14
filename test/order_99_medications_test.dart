@@ -130,6 +130,12 @@ void main() {
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
       expect(text, contains('Суточный диурез'));
+      expect(text, contains('набухание яремных вен свидетельствует в пользу ТЭЛА'));
+      expect(text, contains('спадение яремных вен — в пользу сепсиса'));
+      expect(text, contains('консультация врача-невролога'));
+      expect(text, contains('врача-нейрохирурга'));
+      expect(text, contains('при поступлении — SAPS или SAPS II'));
+      expect(text, contains('к концу первых суток и далее ежедневно — APACHE II'));
     });
 
     test('глава 4 охватывает показания, ведение на ИВЛ, экстубацию и деканюляцию', () {
