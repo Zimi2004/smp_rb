@@ -31,7 +31,7 @@ void main() {
         protocol.medications.firstWhere((item) => item.name == 'Натрия гидрокарбонат').restrictions,
         contains('Рутинное применение при СЛР не рекомендовано'),
       );
-      expect(protocol.steps.join('\\n'), contains('КАЛЬЦИЯ ГЛЮКОНАТ 10%'));
+      expect(protocol.steps.join('\n'), contains('КАЛЬЦИЯ ГЛЮКОНАТ 10%'));
     });
 
     test('глава 4 содержит назначения глюкокортикоидов при отёке дыхательных путей', () {
