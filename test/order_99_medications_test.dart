@@ -4,6 +4,54 @@ import 'package:ambulance_docs_free/data/order_99.dart';
 
 void main() {
   group('Постановление МЗ РБ № 99 — лекарственные карточки', () {
+    test('глава 1 содержит область действия и обязательность клинического протокола', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_01_general',
+      );
+      final text = protocol.steps.join('\\n');
+      expect(protocol.title, contains('п. 1–3'));
+      expect(text, contains('определяет общие требования к объёму оказания медицинской помощи'));
+      expect(text, contains('обязательны для юридических лиц и индивидуальных предпринимателей'));
+      expect(text, contains('Анафилаксия'));
+      expect(text, contains('Абсолютная нетранспортабельность'));
+    });
+
+    test('глава 2 охватывает оценку ABCDE, исследования и мониторинг по пунктам 4–9', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_02_abcde',
+      );
+      final text = protocol.steps.join('\\n');
+      for (final point in ['п. 4', 'п. 5.1', 'п. 5.2', 'п. 5.3', 'п. 5.4',
+        'п. 5.5', 'п. 6', 'п. 7', 'п. 8', 'п. 9']) {
+        expect(text, contains(point));
+      }
+      for (final stage in ['A — ДЫХАТЕЛЬНЫЕ ПУТИ', 'B — ДЫХАНИЕ',
+        'C — КРОВООБРАЩЕНИЕ', 'D — СОЗНАНИЕ', 'E — ПОЛНЫЙ ОСМОТР']) {
+        expect(text, contains(stage));
+      }
+      expect(text, contains('ниже 3,5 ммоль/л'));
+      expect(text, contains('не менее чем 10 секунд'));
+      expect(text, contains('суточный диурез'));
+    });
+
+    test('глава 4 охватывает показания, ведение на ИВЛ, экстубацию и деканюляцию', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_04_mv',
+      );
+      final text = protocol.steps.join('\\n');
+      for (final point in ['п. 40', 'п. 41', 'п. 42', 'п. 43–45', 'п. 46',
+        'п. 47', 'п. 48', 'п. 49', 'п. 50', 'п. 51']) {
+        expect(text, contains(point));
+      }
+      expect(text, contains('PaO₂ < 60 мм рт. ст.'));
+      expect(text, contains('PaCO₂ > 55 мм рт. ст.'));
+      expect(text, contains('PEEP = 5 см вод. ст.'));
+      expect(text, contains('тест на утечку'));
+      expect(text, contains('ГИДРОКОРТИЗОН — 100 мг'));
+      expect(text, contains('не менее суток'));
+      expect(protocol.medications, hasLength(2));
+    });
+
     test('глава 2 содержит назначения при гипогликемии у пациента с алкоголизмом', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_02_abcde',
