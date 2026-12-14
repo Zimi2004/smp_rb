@@ -130,6 +130,10 @@ void main() {
         expect(text, contains(stage));
       }
       expect(text, contains('Снимите зубные протезы.'));
+      expect(text, contains('проверить реакцию на звук'));
+      expect(text, contains('MILS'));
+      expect(text, contains('минимальной амплитудой'));
+      expect(text, contains('вижу, слышу, ощущаю'));
       expect(text, contains('ниже 3,5 ммоль/л'));
       expect(text, contains('среднее АД ниже 60 мм рт. ст.'));
       expect(text, contains('неотложной антиаритмической терапии'));
