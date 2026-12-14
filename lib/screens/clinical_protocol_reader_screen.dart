@@ -164,7 +164,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
             children: [
               _statCard(context, Icons.list_alt, '${protocol.steps.length}', 'этапов'),
               const SizedBox(width: 8),
-              _statCard(context, Icons.medication_outlined, '$medicineCount', 'лек. фрагментов'),
+              _statCard(context, Icons.medication_outlined, '$medicineCount', 'препаратов'),
               const SizedBox(width: 8),
               _statCard(context, Icons.warning_amber_outlined, protocol.warning == null ? '0' : '1', 'предупреждений'),
             ],
