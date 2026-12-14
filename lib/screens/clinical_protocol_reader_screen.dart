@@ -10,22 +10,10 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
 
   static const _tabs = <Tab>[
     Tab(icon: Icon(Icons.dashboard_outlined), text: 'Обзор'),
-    Tab(icon: Icon(Icons.fact_check_outlined), text: 'Критерии'),
     Tab(icon: Icon(Icons.route_outlined), text: 'Алгоритм'),
     Tab(icon: Icon(Icons.medication_outlined), text: 'Лекарства'),
-    Tab(icon: Icon(Icons.monitor_heart_outlined), text: 'Контроль'),
     Tab(icon: Icon(Icons.subject_outlined), text: 'Весь текст'),
   ];
-
-  static final _criteriaPattern = RegExp(
-    r'критер|показан|признак|диагност|оценк|шкг|rass|сад|чдд|spo2|глюкоз|пульс|сатурац|гипотенз|порог|менее|более|мм рт|ммоль|уд/мин|в/мин',
-    caseSensitive: false,
-  );
-
-  static final _controlPattern = RegExp(
-    r'контрол|монитор|наблюд|повтор|динамик|измер|каждые|через\s+\d|непрерыв|spo2|экг|\bад\b|чсс|чдд|диурез|водн.{0,8}баланс|термометр',
-    caseSensitive: false,
-  );
 
   List<_MedicineExcerpt> _medicineExcerpts() {
     final result = <_MedicineExcerpt>[];
@@ -45,13 +33,6 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
       }
     }
     return result;
-  }
-
-  List<int> _matchingSteps(RegExp pattern) {
-    return [
-      for (var i = 0; i < protocol.steps.length; i++)
-        if (pattern.hasMatch(protocol.steps[i])) i,
-    ];
   }
 
   String _stepHeading(String value) {
@@ -209,36 +190,14 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
               ],
             ),
           ),
-        _sectionTitle(context, 'Содержание записи', 'Выберите этап для перехода к алгоритму.'),
+        _sectionTitle(context, 'Содержание записи', 'Выберите раздел, чтобы открыть его полный текст.'),
         ...List.generate(protocol.steps.length, (index) => ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
           leading: CircleAvatar(radius: 16, child: Text('${index + 1}', style: const TextStyle(fontSize: 12))),
           title: Text(_stepHeading(protocol.steps[index]), maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => DefaultTabController.of(context).animateTo(2),
+          onTap: () => DefaultTabController.of(context).animateTo(1),
         )),
-      ],
-    );
-  }
-
-  Widget _buildStepCollection(BuildContext context, List<int> indices, String title, String description) {
-    if (indices.isEmpty) {
-      return Center(child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.search_off, size: 38),
-          const SizedBox(height: 10),
-          Text('Подходящие фрагменты не найдены', style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 5),
-          const Text('Полная запись доступна во вкладке «Весь текст».', textAlign: TextAlign.center),
-        ]),
-      ));
-    }
-    return ListView(
-      padding: const EdgeInsets.only(bottom: 28),
-      children: [
-        _sectionTitle(context, title, description),
-        ...indices.map((index) => _stepCard(context, index)),
       ],
     );
   }
@@ -248,7 +207,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
-        _sectionTitle(context, 'Лекарственные назначения', 'Фрагменты выделены из исходного текста автоматически. Формулировки и дозировки не редактируются.'),
+        _sectionTitle(context, 'Лекарственные назначения', 'Показаны структурированные назначения и строки с явными маркерами лекарств. Это навигационная выборка, а не полный перечень назначений. Для проверки всегда открывайте исходный текст.'),
         if (protocol.medicationNotice != null)
           Container(
             margin: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -299,7 +258,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
         if (protocol.medications.isEmpty && excerpts.isEmpty)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Text('Отдельные лекарственные карточки для этой записи пока не заведены. Назначения остаются в исходных этапах алгоритма.', textAlign: TextAlign.center),
+            child: Text('Автоматически выделяемых лекарственных строк нет. Проверьте назначения в исходных этапах алгоритма во вкладке «Весь текст».', textAlign: TextAlign.center),
           ),
       ],
     );
@@ -331,8 +290,6 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final criteria = _matchingSteps(_criteriaPattern);
-    final control = _matchingSteps(_controlPattern);
     return DefaultTabController(
       length: _tabs.length,
       child: Builder(builder: (context) => Scaffold(
@@ -342,21 +299,23 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
         ),
         body: SelectionArea(child: TabBarView(children: [
           _buildOverview(context),
-          _buildStepCollection(context, criteria, 'Критерии и оценка', 'Подборка этапов с критериями, признаками, диагностическими показателями и пороговыми значениями. Полная запись — во вкладке «Весь текст».'),
           ListView(
             padding: const EdgeInsets.only(bottom: 28),
             children: [
-              _sectionTitle(context, 'Алгоритм действий', 'Все этапы в исходном порядке. Текст не сокращён и не перефразирован.'),
+              _sectionTitle(context, 'Алгоритм действий', 'Все разделы в исходном порядке. Текст этапов не сокращается и не перефразируется.'),
               ...List.generate(protocol.steps.length, (index) => _stepCard(context, index)),
               if (protocol.imageAsset != null)
-                Padding(padding: const EdgeInsets.all(12), child: InteractiveViewer(
-                  minScale: 1, maxScale: 4,
-                  child: Image.asset(protocol.imageAsset!, fit: BoxFit.contain),
-                )),
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: InteractiveViewer(
+                    minScale: 1,
+                    maxScale: 4,
+                    child: Image.asset(protocol.imageAsset!, fit: BoxFit.contain),
+                  ),
+                ),
             ],
           ),
           _buildMedicines(context),
-          _buildStepCollection(context, control, 'Мониторинг и контроль', 'Подборка этапов с упоминанием наблюдения, мониторинга и контрольных параметров. Сверяйте с полной записью.'),
           _buildAllText(context),
         ])),
       )),
