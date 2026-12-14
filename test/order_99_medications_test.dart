@@ -437,6 +437,11 @@ void main() {
       expect(protocol.title, contains('п. 83–93'));
       expect(text, contains('шкале «Москва-TD»'));
       expect(text, contains('ригидной бронхоскопии'));
+      expect(text, contains('чаще правого легкого'));
+      expect(text, contains('клапанном механизме обструкции'));
+      expect(text, contains('альвеолярной эмфиземы и пневмоторакса'));
+      expect(text, contains('гнойного эндобронхита, пневмонии или других осложнений'));
+      expect(text, contains('проводится их лечение'));
       expect(text, contains('трахеостомия при сохраненном сознании'));
       expect(text, contains('15 мм рт. ст.'));
       expect(text, contains('миорелаксантами для предотвращения кашля при вскрытии трахеи'));
