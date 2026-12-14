@@ -343,7 +343,7 @@ void main() {
       expect(text, contains('центральных вен'));
       expect(text, contains('32–36 °C'));
       expect(text, contains('не менее 24 ч'));
-      expect(text, contains('Безопасность перед началом СЛР'));
+      expect(text, contains('БЕЗОПАСНОСТЬ ПЕРЕД НАЧАЛОМ СЛР'));
     });
   });
 }
