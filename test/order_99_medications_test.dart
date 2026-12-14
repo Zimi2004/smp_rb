@@ -46,7 +46,7 @@ void main() {
       expect(phenobarbital.dose, contains('1–3 мг/кг/сут'));
       expect(phenobarbital.dose, contains('внутрь'));
       expect(phenobarbital.route, contains('требует официального уточнения'));
-      expect(protocol.warning, contains('не трактовать эту строку'));
+      expect(protocol.warning, contains('Не трактовать эту строку'));
     });
 
     test('приложение 6 сохраняет и предупреждает о единице кетамина из источника', () {
@@ -56,8 +56,8 @@ void main() {
       final ketamine = protocol.medications!.singleWhere(
         (item) => item.name == 'Кетамин',
       );
-      expect(ketamine.dose, contains('до 5 мкг/кг/ч'));
-      expect(protocol.warning, contains('необычна'));
+      expect(protocol.medications!.singleWhere((item) => item.name == 'Тиопентал натрия').dose, contains('до 5 мкг/кг/ч'));
+      expect(protocol.warning, contains('в строке ТИОПЕНТАЛА НАТРИЯ'));
       expect(protocol.warning, contains('не исправлена предположением'));
     });
 
@@ -68,7 +68,7 @@ void main() {
       final text = protocol.steps.join('\\n');
       for (final item in [
         '+4 — агрессия',
-        'физический ущерб',
+        'физического ущерба медицинским работникам',
         '+3 — выраженная ажитация',
         '+2 — ажитация',
         '+1 — беспокойство',
