@@ -34,6 +34,100 @@ void main() {
       expect(protocol.steps.join('\\n'), contains('КАЛЬЦИЯ ГЛЮКОНАТ 10%'));
     });
 
+    test('глава 4 содержит назначения глюкокортикоидов при отёке дыхательных путей', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_04_mv',
+      );
+      expect(protocol.medications, hasLength(2));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Метилпреднизолон').dose,
+        contains('40 мг'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Гидрокортизон').repetition,
+        contains('не менее 12 часов'),
+      );
+    });
+
+    test('глава 5 содержит назначения для делирия, сна и алкогольной абстиненции', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_05_sedation',
+      );
+      expect(protocol.medications, hasLength(8));
+      expect(protocol.medications.map((item) => item.name), containsAll([
+        'Галоперидол',
+        'Хлорпротиксен',
+        'Зопиклон',
+        'Мелатонин',
+        'Тиамин (витамин B1)',
+        'Пиридоксин (витамин B6)',
+        'Цианокобаламин (витамин B12)',
+        'Кетамин',
+      ]));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Галоперидол').restrictions,
+        contains('удлинении QT более чем на 25 %'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Кетамин').dose,
+        '0,2–1 мг/кг/ч.',
+      );
+    });
+
+    test('глава 6 содержит отдельные карточки лечения анафилаксии', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_06_anaphylaxis',
+      );
+      expect(protocol.medications, hasLength(9));
+      expect(protocol.medications.map((item) => item.name), containsAll([
+        'Эпинефрин (адреналин)',
+        'Норэпинефрин (норадреналин)',
+        'Допамин',
+        'Преднизолон',
+        'Метилпреднизолон',
+        'Дексаметазон',
+        'Хлоропирамин',
+        'Клемастин',
+        'Сальбутамол',
+        'Фенотерол',
+      ]));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Эпинефрин (адреналин)').repetition,
+        contains('не ранее чем через 5 минут'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Допамин').restrictions,
+        contains('Единицу измерения в первоисточнике необходимо отдельно проверить'),
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Хлоропирамин').restrictions,
+        contains('только после стабилизации гемодинамики'),
+      );
+    });
+
+    test('глава 8 содержит препараты быстрой последовательной индукции', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_08_airway',
+      );
+      expect(protocol.medications, hasLength(6));
+      expect(protocol.medications.map((item) => item.name), containsAll([
+        'Пропофол',
+        'Тиопентал натрия',
+        'Мидазолам',
+        'Кетамин',
+        'Фентанил',
+        'Суксаметоний',
+      ]));
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Суксаметоний').dose,
+        '1,5 мг/кг.',
+      );
+      expect(
+        protocol.medications.firstWhere((item) => item.name == 'Суксаметоний').restrictions,
+        contains('риск гиперкалиемии'),
+      );
+    });
+
     test('приложение 5 содержит шесть структурированных назначений', () {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_13_app5_alcohol',
