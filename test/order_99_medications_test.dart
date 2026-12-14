@@ -326,5 +326,24 @@ void main() {
       expect(text, contains('не менее 24 ч'));
       expect(text, contains('15–120 мин'));
     });
+
+    test('глава 3 охватывает СЛР и постреанимационный период по пунктам 10–39', () {
+      final protocol = order99.protocols.singleWhere(
+        (item) => item.id == 'order99_03_cpr',
+      );
+      final text = protocol.steps.join('\n');
+      expect(protocol.steps, hasLength(25));
+      for (final point in ['п. 16', 'п. 17', 'п. 18', 'п. 19', 'п. 20',
+        'п. 21', 'п. 22', 'п. 23', 'п. 24', 'п. 25', 'п. 26', 'п. 27',
+        'п. 28', 'п. 29', 'п. 30', 'п. 31', 'п. 32', 'п. 33', 'п. 34',
+        'п. 35', 'п. 36', 'п. 37', 'п. 38', 'п. 39']) {
+        expect(text, contains(point));
+      }
+      expect(text, contains('ETCO2 > 10 мм рт. ст.'));
+      expect(text, contains('центральных вен'));
+      expect(text, contains('32–36 °C'));
+      expect(text, contains('не менее 24 ч'));
+      expect(text, contains('Безопасность перед началом СЛР'));
+    });
   });
 }
