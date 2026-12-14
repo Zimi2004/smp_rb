@@ -251,6 +251,10 @@ void main() {
         'Кетамин',
       ]));
       expect(
+        protocol.medications.firstWhere((item) => item.name == 'Галоперидол').concentration,
+        contains('0,5 % раствор'),
+      );
+      expect(
         protocol.medications.firstWhere((item) => item.name == 'Галоперидол').restrictions,
         contains('удлинении QT более чем на 25 %'),
       );
