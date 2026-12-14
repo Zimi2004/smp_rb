@@ -8,7 +8,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_01_general',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(protocol.title, contains('п. 1–3'));
       expect(text, contains('определяет общие требования к объёму оказания медицинской помощи'));
       expect(text, contains('обязательны для юридических лиц и индивидуальных предпринимателей'));
@@ -20,7 +20,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_02_abcde',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       for (final point in ['п. 4', 'п. 5.1', 'п. 5.2', 'п. 5.3', 'п. 5.4',
         'п. 5.5', 'п. 6', 'п. 7', 'п. 8', 'п. 9']) {
         expect(text, contains(point));
@@ -38,7 +38,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_04_mv',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       for (final point in ['п. 40', 'п. 41', 'п. 42', 'п. 43–45', 'п. 46',
         'п. 47', 'п. 48', 'п. 49', 'п. 50', 'п. 51']) {
         expect(text, contains(point));
@@ -312,7 +312,7 @@ void main() {
       final protocol = order99.protocols.singleWhere(
         (item) => item.id == 'order99_16_app8_difficult_intubation',
       );
-      final text = protocol.steps.join('\\n');
+      final text = protocol.steps.join('\n');
       expect(protocol.category, 'Приложение 8');
       expect(protocol.steps, hasLength(4));
       expect(text, contains('ПЛАН A'));
