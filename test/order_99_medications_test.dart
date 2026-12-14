@@ -343,7 +343,7 @@ void main() {
       );
       expect(
         protocol.medications.firstWhere((item) => item.name == 'Кетамин').concentration,
-        contains('0,5 г'),
+        contains('5 % раствор'),
       );
     });
 
