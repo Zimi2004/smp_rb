@@ -1,18 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/protocol_model.dart';
 
 /// Рабочий читатель. Исходные строки протокола не редактируются.
-class ClinicalProtocolReaderScreen extends StatelessWidget {
+class ClinicalProtocolReaderScreen extends StatefulWidget {
   final ProtocolItem protocol;
 
   const ClinicalProtocolReaderScreen({super.key, required this.protocol});
+
+  @override
+  State<ClinicalProtocolReaderScreen> createState() => _ClinicalProtocolReaderScreenState();
+}
+
+class _ClinicalProtocolReaderScreenState extends State<ClinicalProtocolReaderScreen> {
+  ProtocolItem get protocol => widget.protocol;
+  final ScrollController _algorithmController = ScrollController();
+  final Map<int, GlobalKey> _stepKeys = {};
+
+  @override
+  void dispose() {
+    _algorithmController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openStep(int index) async {
+    DefaultTabController.of(context).animateTo(1);
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (!mounted) return;
+    final targetContext = _stepKeys[index]?.currentContext;
+    if (targetContext != null) {
+      await Scrollable.ensureVisible(
+        targetContext,
+        alignment: 0.38,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
 
   static const _tabs = <Tab>[
     Tab(icon: Icon(Icons.dashboard_outlined), text: 'Обзор'),
     Tab(icon: Icon(Icons.route_outlined), text: 'Алгоритм'),
     Tab(icon: Icon(Icons.medication_outlined), text: 'Лекарства'),
-    Tab(icon: Icon(Icons.subject_outlined), text: 'Весь текст'),
+    Tab(icon: Icon(Icons.picture_as_pdf_outlined), text: 'Оригинал приказа'),
   ];
 
   List<_MedicineExcerpt> _medicineExcerpts() {
@@ -71,6 +102,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
         : lines.skip(firstIndex + 1).join('\n').trim();
 
     return Card(
+      key: _stepKeys.putIfAbsent(index, () => GlobalKey()),
       margin: const EdgeInsets.fromLTRB(12, 5, 12, 7),
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -198,7 +230,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
           leading: CircleAvatar(radius: 16, child: Text('${index + 1}', style: const TextStyle(fontSize: 12))),
           title: Text(_stepHeading(protocol.steps[index]), maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: const Icon(Icons.chevron_right),
-          onTap: () => DefaultTabController.of(context).animateTo(1),
+          onTap: () => _openStep(index),
         )),
       ],
     );
@@ -282,32 +314,45 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
         if (protocol.medications.isEmpty && excerpts.isEmpty)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Text('Автоматически выделяемых лекарственных строк нет. Проверьте назначения в исходных этапах алгоритма во вкладке «Весь текст».', textAlign: TextAlign.center),
+            child: Text('Автоматически выделяемых лекарственных строк нет. Проверьте назначения в исходных этапах алгоритма во вкладке «Алгоритм».', textAlign: TextAlign.center),
           ),
       ],
     );
   }
 
-  Widget _buildAllText(BuildContext context) {
+  Widget _buildOriginalDocument(BuildContext context) {
+    const documentUrl = 'https://files.ambulance.by/normativnye-akty/protokoly-lecheniya/postanovlenie-mz-rb-no99-ot-23.08.2021.pdf';
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+      padding: const EdgeInsets.all(20),
       children: [
-        Text(protocol.title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 6),
-        Text('${protocol.orderTitle} • ${protocol.category}', style: Theme.of(context).textTheme.bodySmall),
-        const Divider(height: 24),
-        for (var i = 0; i < protocol.steps.length; i++) ...[
-          SelectableText(protocol.steps[i], style: Theme.of(context).textTheme.bodyMedium?.copyWith(height: 1.55)),
-          if (i != protocol.steps.length - 1) const Divider(height: 28),
-        ],
-        if (protocol.medicationNotice != null) ...[
-          const Divider(height: 28),
-          SelectableText(protocol.medicationNotice!, style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.w700)),
-        ],
-        if (protocol.warning != null) ...[
-          const Divider(height: 28),
-          SelectableText(protocol.warning!, style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.w800)),
-        ],
+        Icon(Icons.picture_as_pdf, size: 64, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(height: 16),
+        Text('Официальный документ', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        const SizedBox(height: 8),
+        const Text('Постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99. Клинический протокол «Оказание медицинской помощи пациентам в критических для жизни состояниях».', textAlign: TextAlign.center),
+        const SizedBox(height: 18),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Row(children: [Icon(Icons.info_outline), SizedBox(width: 8), Expanded(child: Text('Оригинал PDF • 51 страница'))]),
+              const SizedBox(height: 8),
+              const Text('Откройте официальный файл для просмотра исходных таблиц, схем и оформления. Для первого открытия требуется интернет; PDF пока не включён в офлайн-пакет приложения.'),
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                onPressed: () async {
+                  final uri = Uri.parse(documentUrl);
+                  final opened = await launchUrl(uri, mode: LaunchMode.platformDefault);
+                  if (!opened && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Не удалось открыть официальный PDF. Проверьте подключение к интернету.')));
+                  }
+                },
+                icon: const Icon(Icons.open_in_new),
+                label: const Text('Открыть оригинал приказа'),
+              ),
+            ]),
+          ),
+        ),
       ],
     );
   }
@@ -324,6 +369,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
         body: SelectionArea(child: TabBarView(children: [
           _buildOverview(context),
           ListView(
+            controller: _algorithmController,
             padding: const EdgeInsets.only(bottom: 28),
             children: [
               _sectionTitle(context, 'Алгоритм действий', 'Все разделы в исходном порядке. Текст этапов не сокращается и не перефразируется.'),
@@ -340,7 +386,7 @@ class ClinicalProtocolReaderScreen extends StatelessWidget {
             ],
           ),
           _buildMedicines(context),
-          _buildAllText(context),
+          _buildOriginalDocument(context),
         ])),
       )),
     );
