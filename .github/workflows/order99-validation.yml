@@ -10,6 +10,7 @@ on:
       - 'lib/screens/clinical_protocol_reader_screen.dart'
       - 'test/**'
       - 'pubspec.yaml'
+      - 'assets/documents/**'
       - '.github/workflows/order99-validation.yml'
   push:
     branches:
@@ -36,4 +37,4 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
-      - run: flutter build web --release
+      - run: flutter build web --release --web-content-hash
