@@ -84,7 +84,13 @@ class AmbulanceDocsApp extends StatelessWidget {
       theme: ThemeData(
         // Bundle the text font so CanvasKit can render text without network access.
         fontFamily: 'NotoSans',
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFD32F2F)),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF173B57),
+          primary: const Color(0xFF173B57),
+          secondary: const Color(0xFF008C83),
+          error: const Color(0xFFD32F2F),
+          surface: const Color(0xFFF1F5F8),
+        ),
         useMaterial3: true,
       ),
       home: const MainNavigationScreen(),
