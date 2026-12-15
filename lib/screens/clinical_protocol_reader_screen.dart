@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../data/protocol_model.dart';
 
@@ -25,18 +24,35 @@ class _ClinicalProtocolReaderScreenState extends State<ClinicalProtocolReaderScr
   }
 
   Future<void> _openStep(int index) async {
+    if (index < 0 || index >= protocol.steps.length) return;
+
+    // Сначала открываем вкладку, затем ждём, пока TabBarView построит её
+    // содержимое. Карточки алгоритма размещены в Column, а не в ленивом
+    // ListView: GlobalKey существует даже у ещё не видимых пунктов.
     DefaultTabController.of(context).animateTo(1);
-    await Future<void>.delayed(const Duration(milliseconds: 350));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     if (!mounted) return;
+
     final targetContext = _stepKeys[index]?.currentContext;
-    if (targetContext != null) {
-      await Scrollable.ensureVisible(
-        targetContext,
-        alignment: 0.38,
-        duration: const Duration(milliseconds: 450),
-        curve: Curves.easeInOut,
-      );
+    if (targetContext == null) {
+      await WidgetsBinding.instance.endOfFrame;
     }
+    if (!mounted) return;
+
+    final resolvedContext = _stepKeys[index]?.currentContext;
+    if (resolvedContext == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Не удалось найти выбранный раздел. Повторите нажатие.')),
+      );
+      return;
+    }
+
+    await Scrollable.ensureVisible(
+      resolvedContext,
+      alignment: 0.38,
+      duration: const Duration(milliseconds: 550),
+      curve: Curves.easeInOut,
+    );
   }
 
   static const _tabs = <Tab>[
@@ -321,34 +337,34 @@ class _ClinicalProtocolReaderScreenState extends State<ClinicalProtocolReaderScr
   }
 
   Widget _buildOriginalDocument(BuildContext context) {
-    const documentUrl = 'https://files.ambulance.by/normativnye-akty/protokoly-lecheniya/postanovlenie-mz-rb-no99-ot-23.08.2021.pdf';
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Icon(Icons.picture_as_pdf, size: 64, color: Theme.of(context).colorScheme.primary),
+        Icon(Icons.picture_as_pdf_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
         const SizedBox(height: 16),
-        Text('Официальный документ', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+        Text('Оригинал постановления № 99', textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
         const SizedBox(height: 8),
-        const Text('Постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99. Клинический протокол «Оказание медицинской помощи пациентам в критических для жизни состояниях».', textAlign: TextAlign.center),
+        const Text(
+          'Постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99 '
+          '«Об утверждении клинического протокола “Оказание медицинской помощи пациентам в критических для жизни состояниях”».',
+          textAlign: TextAlign.center,
+        ),
         const SizedBox(height: 18),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [Icon(Icons.info_outline), SizedBox(width: 8), Expanded(child: Text('Оригинал PDF • 51 страница'))]),
+              const Row(children: [
+                Icon(Icons.info_outline),
+                SizedBox(width: 8),
+                Expanded(child: Text('Локальный документ приложения')),
+              ]),
               const SizedBox(height: 8),
-              const Text('Откройте официальный файл для просмотра исходных таблиц, схем и оформления. Для первого открытия требуется интернет; PDF пока не включён в офлайн-пакет приложения.'),
-              const SizedBox(height: 14),
-              FilledButton.icon(
-                onPressed: () async {
-                  final uri = Uri.parse(documentUrl);
-                  final opened = await launchUrl(uri, mode: LaunchMode.platformDefault);
-                  if (!opened && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Не удалось открыть официальный PDF. Проверьте подключение к интернету.')));
-                  }
-                },
-                icon: const Icon(Icons.open_in_new),
-                label: const Text('Открыть оригинал приказа'),
+              const Text(
+                'Оригинальный PDF должен быть включён в комплект приложения и доступен без интернета. '
+                'Сам файл ещё не добавлен в репозиторий: для точного воспроизведения официального документа '
+                'нужен исходный PDF (51 страница). Внешние сайты при открытии этой вкладки не используются.',
               ),
             ]),
           ),
@@ -362,28 +378,35 @@ class _ClinicalProtocolReaderScreenState extends State<ClinicalProtocolReaderScr
     return DefaultTabController(
       length: _tabs.length,
       child: Builder(builder: (context) => Scaffold(
+        backgroundColor: const Color(0xFFEAF0F5),
         appBar: AppBar(
+          backgroundColor: const Color(0xFF173B57),
+          foregroundColor: Colors.white,
+          surfaceTintColor: Colors.transparent,
           title: Text(protocol.category, maxLines: 1, overflow: TextOverflow.ellipsis),
           bottom: const TabBar(isScrollable: true, tabAlignment: TabAlignment.start, tabs: _tabs),
         ),
         body: SelectionArea(child: TabBarView(children: [
           _buildOverview(context),
-          ListView(
+          SingleChildScrollView(
             controller: _algorithmController,
             padding: const EdgeInsets.only(bottom: 28),
-            children: [
-              _sectionTitle(context, 'Алгоритм действий', 'Все разделы в исходном порядке. Текст этапов не сокращается и не перефразируется.'),
-              ...List.generate(protocol.steps.length, (index) => _stepCard(context, index)),
-              if (protocol.imageAsset != null)
-                Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: InteractiveViewer(
-                    minScale: 1,
-                    maxScale: 4,
-                    child: Image.asset(protocol.imageAsset!, fit: BoxFit.contain),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _sectionTitle(context, 'Алгоритм действий', 'Все разделы в исходном порядке. Текст этапов не сокращается и не перефразируется.'),
+                ...List.generate(protocol.steps.length, (index) => _stepCard(context, index)),
+                if (protocol.imageAsset != null)
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: InteractiveViewer(
+                      minScale: 1,
+                      maxScale: 4,
+                      child: Image.asset(protocol.imageAsset!, fit: BoxFit.contain),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
           _buildMedicines(context),
           _buildOriginalDocument(context),
