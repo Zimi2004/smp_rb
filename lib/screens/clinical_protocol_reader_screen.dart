@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pdfrx/pdfrx.dart';
 
 import '../data/protocol_model.dart';
 
@@ -337,36 +338,29 @@ class _ClinicalProtocolReaderScreenState extends State<ClinicalProtocolReaderScr
   }
 
   Widget _buildOriginalDocument(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
+    return Column(
       children: [
-        Icon(Icons.picture_as_pdf_outlined, size: 64, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(height: 16),
-        Text('Оригинал постановления № 99', textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-        const SizedBox(height: 8),
-        const Text(
-          'Постановление Министерства здравоохранения Республики Беларусь от 23 августа 2021 г. № 99 '
-          '«Об утверждении клинического протокола “Оказание медицинской помощи пациентам в критических для жизни состояниях”».',
-          textAlign: TextAlign.center,
+        Material(
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          child: const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: Row(
+              children: [
+                Icon(Icons.verified_outlined, size: 20),
+                SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    'Официальный PDF • 61 страница • встроен в приложение',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        const SizedBox(height: 18),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Row(children: [
-                Icon(Icons.info_outline),
-                SizedBox(width: 8),
-                Expanded(child: Text('Локальный документ приложения')),
-              ]),
-              const SizedBox(height: 8),
-              const Text(
-                'Оригинальный PDF должен быть включён в комплект приложения и доступен без интернета. '
-                'Сам файл ещё не добавлен в репозиторий: для точного воспроизведения официального документа '
-                'нужен исходный PDF (51 страница). Внешние сайты при открытии этой вкладки не используются.',
-              ),
-            ]),
+        Expanded(
+          child: PdfViewer.asset(
+            'assets/documents/order_99_original.pdf',
           ),
         ),
       ],
