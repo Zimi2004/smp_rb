@@ -125,6 +125,12 @@ void main() {
       );
       expect(alcohol.warning, contains('таблицей приложения 5'));
       expect(ventilation.warning, contains('таблицей приложения 6'));
+      final order99Document = UnifiedOrderDocument.fromMedicalOrder(order99);
+      expect(order99Document.effectiveDate, '23.08.2021');
+      expect(
+        order99Document.officialSourceUrl,
+        'https://pravo.by/document/?guid=3961&p0=W22137288p',
+      );
     });
 
   });
