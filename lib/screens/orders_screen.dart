@@ -5,6 +5,7 @@ import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
 import 'burn_area_calculator_screen.dart';
+import 'unified_order_reader_screen.dart';
 
 void showAbbreviationsSheet(BuildContext context) {
   showModalBottomSheet(
@@ -444,7 +445,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (_) =>
-                                        OrderProtocolsScreen(order: order118),
+                                        UnifiedOrderReaderScreen(order: order118),
                                   ),
                                 ),
                               ),
@@ -475,7 +476,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (_) =>
-                                        OrderProtocolsScreen(order: order1030),
+                                        UnifiedOrderReaderScreen(order: order1030),
                                   ),
                                 ),
                               ),
@@ -506,7 +507,7 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                                   context,
                                   MaterialPageRoute(
                                     builder: (_) =>
-                                        OrderProtocolsScreen(order: order1085),
+                                        UnifiedOrderReaderScreen(order: order1085),
                                   ),
                                 ),
                               ),
@@ -672,7 +673,7 @@ class SectionOrdersScreen extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => OrderProtocolsScreen(order: order),
+                    builder: (_) => UnifiedOrderReaderScreen(order: order),
                   ),
                 ),
               ),
@@ -694,7 +695,7 @@ class SectionOrdersScreen extends StatelessWidget {
               onTap: () => Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => OrderProtocolsScreen(order: order),
+                  builder: (_) => UnifiedOrderReaderScreen(order: order),
                 ),
               ),
             ),
@@ -1375,7 +1376,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (_) =>
-                                  OrderProtocolsScreen(order: targetOrder),
+                                  UnifiedOrderReaderScreen(order: targetOrder),
                             ),
                           ),
                         );
