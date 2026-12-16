@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ambulance_docs_free/data/protocol_model.dart';
+import 'package:ambulance_docs_free/data/order_99.dart';
 import 'package:ambulance_docs_free/screens/unified_order_reader_screen.dart';
 
 void main() {
@@ -104,5 +105,27 @@ void main() {
       expect(document.officialSourceUrl, 'https://example.org/document');
       expect(document.effectiveDate, '2026-01-01');
     });
+    test('order 99 appendix 5 and 6 expose source-referenced medication cards', () {
+      final alcohol = order99.protocols.singleWhere(
+        (protocol) => protocol.id == 'order99_13_app5_alcohol',
+      );
+      final ventilation = order99.protocols.singleWhere(
+        (protocol) => protocol.id == 'order99_14_app6_mv_sedation',
+      );
+
+      expect(alcohol.medications, isNotEmpty);
+      expect(ventilation.medications, isNotEmpty);
+      expect(
+        alcohol.medications.every((item) => item.sourceReference != null),
+        isTrue,
+      );
+      expect(
+        ventilation.medications.every((item) => item.sourceReference != null),
+        isTrue,
+      );
+      expect(alcohol.warning, contains('таблицей приложения 5'));
+      expect(ventilation.warning, contains('таблицей приложения 6'));
+    });
+
   });
 }
