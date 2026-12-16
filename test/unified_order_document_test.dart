@@ -125,6 +125,18 @@ void main() {
       );
       expect(alcohol.warning, contains('таблицей приложения 5'));
       expect(ventilation.warning, contains('таблицей приложения 6'));
+      expect(
+        order99.protocols.any((protocol) => protocol.id == 'order99_09_app1_cpr_form'),
+        isTrue,
+      );
+      expect(
+        order99.protocols.any((protocol) => protocol.id == 'order99_10_app2_basic_cpr'),
+        isTrue,
+      );
+      expect(
+        order99.protocols.any((protocol) => protocol.id == 'order99_11_app3_advanced_cpr'),
+        isTrue,
+      );
       final order99Document = UnifiedOrderDocument.fromMedicalOrder(order99);
       expect(order99Document.effectiveDate, '23.08.2021');
       expect(
