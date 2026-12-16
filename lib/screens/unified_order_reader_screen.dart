@@ -297,6 +297,13 @@ class _MedicationCard extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         children: [
           Align(alignment: Alignment.centerLeft, child: SelectableText(medication.dose, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.45))),
+          if (medication.sourceReference != null) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Источник: ${medication.sourceReference}', style: Theme.of(context).textTheme.labelSmall),
+            ),
+          ],
           if (medication.note.isNotEmpty) ...[
             const SizedBox(height: 8),
             Align(alignment: Alignment.centerLeft, child: SelectableText(medication.note, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant))),
