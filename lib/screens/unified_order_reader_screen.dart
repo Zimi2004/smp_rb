@@ -302,6 +302,8 @@ class _DocumentMedications extends StatelessWidget {
       children: [
         for (final entry in entries) ...[
           Padding(padding: const EdgeInsets.fromLTRB(4, 10, 4, 4), child: Text(entry.protocol.title, style: Theme.of(context).textTheme.labelLarge)),
+          if (entry.protocol.warning != null)
+            _NoticeCard(text: entry.protocol.warning!),
           _MedicationCard(medication: entry.medication),
         ],
       ],
