@@ -18,7 +18,13 @@ class UnifiedOrderDocument {
   });
 
   factory UnifiedOrderDocument.fromMedicalOrder(MedicalOrder order) {
-    return UnifiedOrderDocument(source: order);
+    final metadata = _documentMetadata[order.id];
+    return UnifiedOrderDocument(
+      source: order,
+      originalPdfAsset: metadata?.pdfAsset,
+      officialSourceUrl: metadata?.officialSourceUrl,
+      effectiveDate: metadata?.effectiveDate,
+    );
   }
 
   List<UnifiedOrderChapter> get chapters {
@@ -44,6 +50,26 @@ class UnifiedOrderDocument {
     return result;
   }
 }
+
+class _UnifiedOrderMetadata {
+  final String? pdfAsset;
+  final String? officialSourceUrl;
+  final String? effectiveDate;
+
+  const _UnifiedOrderMetadata({
+    this.pdfAsset,
+    this.officialSourceUrl,
+    this.effectiveDate,
+  });
+}
+
+/// Проверенные реквизиты источников подключаются отдельно от медицинского текста.
+const Map<String, _UnifiedOrderMetadata> _documentMetadata = {
+  'order_99': _UnifiedOrderMetadata(
+    officialSourceUrl: 'https://pravo.by/document/?guid=3961&p0=W22137288p',
+    effectiveDate: '23.08.2021',
+  ),
+};
 
 class UnifiedOrderChapter {
   final String title;
