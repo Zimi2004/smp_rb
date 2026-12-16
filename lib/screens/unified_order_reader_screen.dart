@@ -55,12 +55,26 @@ class UnifiedOrderChapter {
 /// Единый читатель для старых и новых документов.
 class UnifiedOrderReaderScreen extends StatelessWidget {
   final MedicalOrder order;
+  final String? originalPdfAsset;
+  final String? officialSourceUrl;
+  final String? effectiveDate;
 
-  const UnifiedOrderReaderScreen({super.key, required this.order});
+  const UnifiedOrderReaderScreen({
+    super.key,
+    required this.order,
+    this.originalPdfAsset,
+    this.officialSourceUrl,
+    this.effectiveDate,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final document = UnifiedOrderDocument.fromMedicalOrder(order);
+    final document = UnifiedOrderDocument(
+      source: order,
+      originalPdfAsset: originalPdfAsset,
+      officialSourceUrl: officialSourceUrl,
+      effectiveDate: effectiveDate,
+    );
     return DefaultTabController(
       length: 4,
       child: Scaffold(
