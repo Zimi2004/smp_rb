@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pdfrx/pdfrx.dart';
 
 import '../data/protocol_model.dart';
 
@@ -66,6 +67,7 @@ class _UnifiedOrderMetadata {
 /// Проверенные реквизиты источников подключаются отдельно от медицинского текста.
 const Map<String, _UnifiedOrderMetadata> _documentMetadata = {
   'order_99': _UnifiedOrderMetadata(
+    pdfAsset: 'assets/documents/order_99_original.pdf',
     officialSourceUrl: 'https://pravo.by/document/?guid=3961&p0=W22137288p',
     effectiveDate: '23.08.2021',
   ),
@@ -95,11 +97,12 @@ class UnifiedOrderReaderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final defaults = UnifiedOrderDocument.fromMedicalOrder(order);
     final document = UnifiedOrderDocument(
       source: order,
-      originalPdfAsset: originalPdfAsset,
-      officialSourceUrl: officialSourceUrl,
-      effectiveDate: effectiveDate,
+      originalPdfAsset: originalPdfAsset ?? defaults.originalPdfAsset,
+      officialSourceUrl: officialSourceUrl ?? defaults.officialSourceUrl,
+      effectiveDate: effectiveDate ?? defaults.effectiveDate,
     );
     return DefaultTabController(
       length: 4,
@@ -371,7 +374,7 @@ class _DocumentOriginal extends StatelessWidget {
       );
     }
     if (asset != null) {
-      return Center(child: Padding(padding: const EdgeInsets.all(20), child: Text('PDF-файл указан: $asset. Просмотрщик будет подключён после добавления и проверки самого файла.')));
+      return PdfViewer.asset(asset);
     }
     return Center(child: Padding(padding: const EdgeInsets.all(20), child: SelectableText('Официальный источник: $url')));
   }
