@@ -18,11 +18,13 @@ class MedicationItem {
   final String name;
   final String dose;
   final String note;
+  final String? sourceReference;
 
   const MedicationItem({
     required this.name,
     required this.dose,
     this.note = '',
+    this.sourceReference,
   });
 }
 
