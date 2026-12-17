@@ -35,7 +35,7 @@ jobs:
       - name: Build Flutter Web
         run: flutter build web --release --web-content-hash --base-href /smp_rb/
 
-      - name: Stamp Service Worker with build content hash
+            - name: Stamp Service Worker with build content hash
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -56,9 +56,10 @@ jobs:
           build_hash = digest.hexdigest()[:16]
           sw_path = web_dir / "sw.js"
           source = sw_path.read_text(encoding="utf-8")
+
           updated, replacements = re.subn(
-              r"const CACHE_NAME = 'smp-rb-pwa-[^']+';",
-              f"const CACHE_NAME = 'smp-rb-pwa-{build_hash}';",
+              r"const CACHE_NAME = '[^']+';",
+              f"const CACHE_NAME = 'smp-rb-offline-{build_hash}';",
               source,
               count=1,
           )
@@ -67,7 +68,7 @@ jobs:
               raise SystemExit("Could not find CACHE_NAME in build/web/sw.js")
 
           sw_path.write_text(updated, encoding="utf-8")
-          print(f"Service Worker cache version: smp-rb-pwa-{build_hash}")
+          print(f"Service Worker cache version: smp-rb-offline-{build_hash}")
           PY
 
       - name: Upload Pages artifact
