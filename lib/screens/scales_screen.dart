@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/scales_data.dart';
 import 'calculators_screens.dart';
+import 'burn_area_calculator_screen.dart';
 
 class ScalesScreen extends StatefulWidget {
   const ScalesScreen({super.key});
@@ -321,6 +322,26 @@ class TablesAndCalculatorsTab extends StatelessWidget {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const PediatricDosesScreen()),
+            ),
+          ),
+        ),
+        Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundColor: Colors.deepOrange.shade50,
+              child: Icon(Icons.local_fire_department,
+                  color: Colors.deepOrange.shade700),
+            ),
+            title: const Text('Площадь ожоговой поверхности',
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text(
+                'Калькулятор • Правило девяток и таблица Ланда—Браудера'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (_) => const BurnAreaCalculatorScreen()),
             ),
           ),
         ),
