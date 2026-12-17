@@ -35,7 +35,7 @@ jobs:
       - name: Build Flutter Web
         run: flutter build web --release --web-content-hash --base-href /smp_rb/
 
-            - name: Stamp Service Worker with build content hash
+      - name: Stamp Service Worker with build content hash
         run: |
           python3 - <<'PY'
           from pathlib import Path
