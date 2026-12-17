@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Интерактивный калькулятор площади ожоговой поверхности.
-/// Возрастные коэффициенты детей соответствуют приложению 3 постановления
-/// Минздрава Республики Беларусь от 02.05.2025 № 40.
-/// Для пациентов 15 лет и старше применяется правило девяток.
+/// Объединённый калькулятор площади ожогов по приложениям 2 и 3
+/// к клиническому протоколу, утверждённому постановлением МЗ РБ № 40.
 class BurnAreaCalculatorScreen extends StatefulWidget {
   const BurnAreaCalculatorScreen({super.key});
 
@@ -13,489 +11,736 @@ class BurnAreaCalculatorScreen extends StatefulWidget {
 }
 
 class _BurnAreaCalculatorScreenState extends State<BurnAreaCalculatorScreen> {
-  static const _ageOptions = <String, String>{
-    'under1': 'До 1 года',
-    '1to4': '1–4 года',
-    '5to9': '5–9 лет',
-    '10to14': '10–14 лет',
-    '15plus': '15 лет и старше',
+  bool _showFront = true;
+  bool _usePediatricTable = false;
+  bool _adultWholeLimbMode = true;
+  int? _ageBand;
+  final Map<String, double> _coverage = {};
+
+  static const List<String> _ageLabels = [
+    'Младше 1 года',
+    '1–4 года',
+    '5–9 лет',
+    '10–14 лет',
+    '15 лет и старше',
+  ];
+
+  /// Значения дословно перенесены из таблицы приложения 3.
+  /// Верхняя и нижняя конечности в таблице указаны для каждой конечности.
+  static const List<_PediatricDistribution> _pediatricTable = [
+    _PediatricDistribution(21, 16, 16, 9, 14, 1),
+    _PediatricDistribution(18, 16, 16, 9.5, 15, 1),
+    _PediatricDistribution(14, 16, 16, 9.5, 17, 1),
+    _PediatricDistribution(12, 16, 16, 9.5, 18, 1),
+    _PediatricDistribution(9, 18, 18, 9, 18, 1),
+  ];
+
+  static const List<_BurnZone> _adultFront = [
+    _BurnZone('head_front', 'Голова и шея (спереди)', 4.5, 'Голова'),
+    _BurnZone(
+      'arm_r_front',
+      'Правая верхняя конечность (спереди)',
+      4.5,
+      'Правая рука',
+    ),
+    _BurnZone(
+      'trunk_front',
+      'Передняя поверхность туловища',
+      18,
+      'Передняя часть туловища',
+    ),
+    _BurnZone(
+      'arm_l_front',
+      'Левая верхняя конечность (спереди)',
+      4.5,
+      'Левая рука',
+    ),
+    _BurnZone(
+      'leg_r_front',
+      'Правая нижняя конечность (спереди)',
+      9,
+      'Правая нога',
+    ),
+    _BurnZone(
+      'perineum',
+      'Промежность и наружные половые органы',
+      1,
+      'Промежность',
+    ),
+    _BurnZone(
+      'leg_l_front',
+      'Левая нижняя конечность (спереди)',
+      9,
+      'Левая нога',
+    ),
+  ];
+
+  static const List<_BurnZone> _adultBack = [
+    _BurnZone('head_back', 'Голова и шея (сзади)', 4.5, 'Голова'),
+    _BurnZone(
+      'arm_r_back',
+      'Правая верхняя конечность (сзади)',
+      4.5,
+      'Правая рука',
+    ),
+    _BurnZone(
+      'trunk_back',
+      'Задняя поверхность туловища',
+      18,
+      'Задняя часть туловища',
+    ),
+    _BurnZone(
+      'arm_l_back',
+      'Левая верхняя конечность (сзади)',
+      4.5,
+      'Левая рука',
+    ),
+    _BurnZone(
+      'leg_r_back',
+      'Правая нижняя конечность (сзади)',
+      9,
+      'Правая нога',
+    ),
+    _BurnZone('leg_l_back', 'Левая нижняя конечность (сзади)', 9, 'Левая нога'),
+  ];
+
+  List<_BurnZone> get _frontZones {
+    if (!_usePediatricTable || _ageBand == null) {
+      if (!_adultWholeLimbMode) return _adultFront;
+      return [
+        _BurnZone('head_front', 'Голова и шея (спереди)', 4.5, 'Голова'),
+        _BurnZone(
+          'arm_r_all',
+          'Правая верхняя конечность (вся поверхность)',
+          9,
+          'Правая рука',
+        ),
+        _BurnZone(
+          'trunk_front',
+          'Передняя поверхность туловища',
+          18,
+          'Передняя часть туловища',
+        ),
+        _BurnZone(
+          'arm_l_all',
+          'Левая верхняя конечность (вся поверхность)',
+          9,
+          'Левая рука',
+        ),
+        _BurnZone(
+          'leg_r_all',
+          'Правая нижняя конечность (вся поверхность)',
+          18,
+          'Правая нога',
+        ),
+        _BurnZone(
+          'perineum',
+          'Промежность и наружные половые органы',
+          1,
+          'Промежность',
+        ),
+        _BurnZone(
+          'leg_l_all',
+          'Левая нижняя конечность (вся поверхность)',
+          18,
+          'Левая нога',
+        ),
+      ];
+    }
+    final d = _pediatricTable[_ageBand!];
+    return [
+      _BurnZone(
+        'head_all',
+        'Голова и шея (вся поверхность)',
+        d.head,
+        'Голова и шея',
+      ),
+      _BurnZone(
+        'arm_r_all',
+        'Правая верхняя конечность (вся поверхность)',
+        d.arm,
+        'Правая рука',
+      ),
+      _BurnZone(
+        'trunk_front',
+        'Передняя поверхность туловища',
+        d.frontTrunk,
+        'Передняя часть туловища',
+      ),
+      _BurnZone(
+        'arm_l_all',
+        'Левая верхняя конечность (вся поверхность)',
+        d.arm,
+        'Левая рука',
+      ),
+      _BurnZone(
+        'leg_r_all',
+        'Правая нижняя конечность (вся поверхность)',
+        d.leg,
+        'Правая нога',
+      ),
+      _BurnZone(
+        'perineum',
+        'Промежность и гениталии',
+        d.perineum,
+        'Промежность',
+      ),
+      _BurnZone(
+        'leg_l_all',
+        'Левая нижняя конечность (вся поверхность)',
+        d.leg,
+        'Левая нога',
+      ),
+    ];
+  }
+
+  List<_BurnZone> get _backZones {
+    if (!_usePediatricTable || _ageBand == null) {
+      if (!_adultWholeLimbMode) return _adultBack;
+      return [
+        _BurnZone('head_back', 'Голова и шея (сзади)', 4.5, 'Голова'),
+        _BurnZone(
+          'arm_r_all',
+          'Правая верхняя конечность (вся поверхность)',
+          9,
+          'Правая рука',
+        ),
+        _BurnZone(
+          'trunk_back',
+          'Задняя поверхность туловища',
+          18,
+          'Задняя часть туловища',
+        ),
+        _BurnZone(
+          'arm_l_all',
+          'Левая верхняя конечность (вся поверхность)',
+          9,
+          'Левая рука',
+        ),
+        _BurnZone(
+          'leg_r_all',
+          'Правая нижняя конечность (вся поверхность)',
+          18,
+          'Правая нога',
+        ),
+        _BurnZone(
+          'leg_l_all',
+          'Левая нижняя конечность (вся поверхность)',
+          18,
+          'Левая нога',
+        ),
+      ];
+    }
+    final d = _pediatricTable[_ageBand!];
+    return [
+      _BurnZone(
+        'head_all',
+        'Голова и шея (вся поверхность)',
+        d.head,
+        'Голова и шея',
+      ),
+      _BurnZone(
+        'arm_r_all',
+        'Правая верхняя конечность (вся поверхность)',
+        d.arm,
+        'Правая рука',
+      ),
+      _BurnZone(
+        'trunk_back',
+        'Задняя поверхность туловища',
+        d.backTrunk,
+        'Задняя часть туловища',
+      ),
+      _BurnZone(
+        'arm_l_all',
+        'Левая верхняя конечность (вся поверхность)',
+        d.arm,
+        'Левая рука',
+      ),
+      _BurnZone(
+        'leg_r_all',
+        'Правая нижняя конечность (вся поверхность)',
+        d.leg,
+        'Правая нога',
+      ),
+      _BurnZone(
+        'leg_l_all',
+        'Левая нижняя конечность (вся поверхность)',
+        d.leg,
+        'Левая нога',
+      ),
+    ];
+  }
+
+  Map<String, _BurnZone> get _allZonesById => {
+    for (final zone in [..._frontZones, ..._backZones]) zone.id: zone,
   };
 
-  String _ageGroup = '15plus';
-  bool _showBack = false;
-  final Set<String> _selected = <String>{};
-
-  bool get _adult => _ageGroup == '15plus';
-
-  List<_BurnRegion> get _regions =>
-      _adult ? _adultRegions(_showBack) : _childRegions();
-
-  List<_BurnRegion> _adultRegions(bool back) {
-    final side = back ? 'back' : 'front';
-    final sideLabel = back ? 'задняя' : 'передняя';
-    return [
-      _BurnRegion('head_$side', 'Голова и шея — $sideLabel поверхность',
-          4.5, 'Голова и шея'),
-      _BurnRegion('trunk_$side', 'Туловище — $sideLabel поверхность', 18,
-          'Туловище'),
-      _BurnRegion('arm_left_$side', 'Левая рука — $sideLabel поверхность',
-          4.5, 'Левая рука'),
-      _BurnRegion('arm_right_$side', 'Правая рука — $sideLabel поверхность',
-          4.5, 'Правая рука'),
-      _BurnRegion('leg_left_$side', 'Левая нога — $sideLabel поверхность',
-          9, 'Левая нога'),
-      _BurnRegion('leg_right_$side', 'Правая нога — $sideLabel поверхность',
-          9, 'Правая нога'),
-      const _BurnRegion('perineum', 'Промежность', 1, 'Промежность'),
-    ];
+  double get _total {
+    final zones = _allZonesById;
+    return _coverage.entries.fold<double>(0, (sum, entry) {
+      final zone = zones[entry.key];
+      return sum + (zone == null ? 0 : zone.area * entry.value);
+    });
   }
 
-  List<_BurnRegion> _childRegions() {
-    final values = switch (_ageGroup) {
-      'under1' => const [21.0, 16.0, 16.0, 9.0, 14.0, 1.0],
-      '1to4' => const [18.0, 16.0, 16.0, 9.5, 15.0, 1.0],
-      '5to9' => const [14.0, 16.0, 16.0, 9.5, 17.0, 1.0],
-      _ => const [12.0, 16.0, 16.0, 9.5, 18.0, 1.0],
-    };
-    return [
-      _BurnRegion('head', 'Голова и шея (целиком)', values[0], 'Голова'),
-      _BurnRegion('trunk_front', 'Туловище — передняя поверхность',
-          values[1], 'Туловище спереди'),
-      _BurnRegion('trunk_back', 'Туловище — задняя поверхность',
-          values[2], 'Туловище сзади'),
-      _BurnRegion('arm_left', 'Левая верхняя конечность (целиком)',
-          values[3], 'Левая рука'),
-      _BurnRegion('arm_right', 'Правая верхняя конечность (целиком)',
-          values[3], 'Правая рука'),
-      _BurnRegion('leg_left', 'Левая нижняя конечность (целиком)',
-          values[4], 'Левая нога'),
-      _BurnRegion('leg_right', 'Правая нижняя конечность (целиком)',
-          values[4], 'Правая нога'),
-      _BurnRegion('perineum', 'Промежность', values[5], 'Промежность'),
-    ];
+  void _changePatientMode(bool pediatric) {
+    setState(() {
+      _usePediatricTable = pediatric;
+      _ageBand = null;
+      _coverage.clear();
+    });
   }
 
-  List<_BurnRegion> get _allRegions {
-    if (!_adult) return _childRegions();
-    final unique = <String, _BurnRegion>{};
-    for (final region in [..._adultRegions(false), ..._adultRegions(true)]) {
-      unique[region.id] = region;
+  void _changeAdultLimbMode(bool wholeLimb) {
+    setState(() {
+      _adultWholeLimbMode = wholeLimb;
+      _coverage.clear();
+    });
+  }
+
+  void _changeAgeBand(int? value) {
+    if (value == null) return;
+    setState(() {
+      _ageBand = value;
+      _coverage.clear();
+    });
+  }
+
+  Future<void> _editZone(_BurnZone zone) async {
+    double value = _coverage[zone.id] ?? 0;
+    final result = await showDialog<double>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(zone.title),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Доля поражённой зоны: ${(value * 100).round()}%'),
+              Slider(
+                value: value,
+                min: 0,
+                max: 1,
+                divisions: 20,
+                label: '${(value * 100).round()}%',
+                onChanged: (v) => setDialogState(() => value = v),
+              ),
+              Text(
+                'Вклад в ОППТ: ${(zone.area * value).toStringAsFixed(2)}%',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _usePediatricTable
+                    ? 'Укажите долю поражения всей анатомической области. Для конечностей и головы учитывается вся окружность; эта область отображается и на виде спереди, и сзади, но в расчёт входит один раз.'
+                    : 'Выберите долю поражённой поверхности именно этой анатомической зоны.',
+                style: const TextStyle(fontSize: 12, color: Colors.black54),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, 0),
+              child: const Text('Очистить'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, value),
+              child: const Text('Сохранить'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() {
+        if (result == 0) {
+          _coverage.remove(zone.id);
+        } else {
+          _coverage[zone.id] = result;
+        }
+      });
     }
-    return unique.values.toList();
   }
 
-  double get _total => _allRegions
-      .where((r) => _selected.contains(r.id))
-      .fold<double>(0, (sum, r) => sum + r.percent);
-
-  String _percent(double value) =>
-      '${value.toStringAsFixed(value == value.roundToDouble() ? 0 : 1).replaceAll('.', ',')}%';
-
-  void _toggle(String id) {
-    setState(() {
-      if (_selected.remove(id)) {
-      } else {
-        _selected.add(id);
-      }
-    });
+  Widget _zoneTile(_BurnZone zone, {int flex = 1}) {
+    final fraction = _coverage[zone.id] ?? 0;
+    final contribution = zone.area * fraction;
+    final selected = fraction > 0;
+    return Expanded(
+      flex: flex,
+      child: Padding(
+        padding: const EdgeInsets.all(3),
+        child: Material(
+          color: selected
+              ? Theme.of(context).colorScheme.primaryContainer
+              : Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(12),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => _editZone(zone),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 76),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    zone.shortTitle,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    selected
+                        ? '${contribution.toStringAsFixed(2)}% / ${zone.area}%'
+                        : '${zone.area}%',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                      color: selected
+                          ? Theme.of(context).colorScheme.primary
+                          : null,
+                    ),
+                  ),
+                  if (selected)
+                    Text(
+                      '${(fraction * 100).round()}% зоны',
+                      style: const TextStyle(fontSize: 10),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
+  Widget _bodyMap(List<_BurnZone> zones) {
+    final byId = {for (final z in zones) z.id: z};
+    final head =
+        byId[_usePediatricTable
+            ? 'head_all'
+            : (_showFront ? 'head_front' : 'head_back')]!;
+    final rightArm =
+        byId[_usePediatricTable || _adultWholeLimbMode
+            ? 'arm_r_all'
+            : (_showFront ? 'arm_r_front' : 'arm_r_back')]!;
+    final leftArm =
+        byId[_usePediatricTable || _adultWholeLimbMode
+            ? 'arm_l_all'
+            : (_showFront ? 'arm_l_front' : 'arm_l_back')]!;
+    final trunk = byId[_showFront ? 'trunk_front' : 'trunk_back']!;
+    final rightLeg =
+        byId[_usePediatricTable || _adultWholeLimbMode
+            ? 'leg_r_all'
+            : (_showFront ? 'leg_r_front' : 'leg_r_back')]!;
+    final leftLeg =
+        byId[_usePediatricTable || _adultWholeLimbMode
+            ? 'leg_l_all'
+            : (_showFront ? 'leg_l_front' : 'leg_l_back')]!;
 
-  void _reset() {
-    setState(() {
-      _selected.clear();
-    });
+    return Column(
+      children: [
+        Row(
+          children: [
+            const Spacer(flex: 2),
+            _zoneTile(head, flex: 3),
+            const Spacer(flex: 2),
+          ],
+        ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _zoneTile(rightArm),
+            _zoneTile(trunk, flex: 2),
+            _zoneTile(leftArm),
+          ],
+        ),
+        Row(
+          children: [
+            _zoneTile(rightLeg),
+            if (_showFront) _zoneTile(byId['perineum']!),
+            _zoneTile(leftLeg),
+          ],
+        ),
+      ],
+    );
   }
 
-  void _changeAge(String? value) {
-    if (value == null || value == _ageGroup) return;
-    setState(() {
-      _ageGroup = value;
-      _selected.clear();
-      _showBack = false;
-    });
+  Widget _ageSelector() {
+    return DropdownButtonFormField<int>(
+      value: _ageBand,
+      isExpanded: true,
+      decoration: const InputDecoration(
+        labelText: 'Возраст пациента',
+        border: OutlineInputBorder(),
+        contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      ),
+      hint: const Text('Выберите возрастную группу'),
+      items: List.generate(
+        _ageLabels.length,
+        (index) =>
+            DropdownMenuItem<int>(value: index, child: Text(_ageLabels[index])),
+      ),
+      onChanged: _changeAgeBand,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final over = _total > 100.0001;
-    // Все области, включая промежность, доступны отдельными кнопками.
-    final current = _regions;
+    final ready = !_usePediatricTable || _ageBand != null;
+    final zones = _showFront ? _frontZones : _backZones;
+    final selectedCount = _coverage.values.where((v) => v > 0).length;
+    final selectedZones = _allZonesById.values
+        .where((z) => (_coverage[z.id] ?? 0) > 0)
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Площадь ожоговой поверхности'),
+        title: const Text('Расчёт площади ожога'),
         actions: [
           IconButton(
             tooltip: 'Сбросить расчёт',
-            onPressed: _reset,
+            onPressed: _coverage.isEmpty
+                ? null
+                : () => setState(() => _coverage.clear()),
             icon: const Icon(Icons.restart_alt),
           ),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 28),
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
-          _buildResult(theme, over),
-          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const _SectionTitle('Возраст пациента'),
-                  const SizedBox(height: 9),
-                  DropdownButtonFormField<String>(
-                    value: _ageGroup,
-                    isExpanded: true,
-                    decoration: const InputDecoration(
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.cake_outlined),
-                      contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                    ),
-                    items: _ageOptions.entries.map((e) =>
-                      DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
-                    onChanged: _changeAge,
+                  const Text(
+                    'Постановление МЗ РБ от 02.05.2025 № 40',
+                    style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    _adult
-                      ? '15 лет и старше: правило девяток. Поверхности тела выбираются отдельно.'
-                      : 'Детский возраст: коэффициенты таблицы Ланда—Браудера. Голова и конечности учитываются целиком.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Card(
-            clipBehavior: Clip.antiAlias,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _SectionTitle('Отметьте зоны ожога'),
-                  const SizedBox(height: 4),
-                  Text('Нажимайте на области схемы. Выбранные зоны подсвечиваются.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 10),
                   SegmentedButton<bool>(
                     segments: const [
-                      ButtonSegment(value: false, label: Text('Спереди'), icon: Icon(Icons.person_outline)),
-                      ButtonSegment(value: true, label: Text('Сзади'), icon: Icon(Icons.accessibility_new)),
+                      ButtonSegment(
+                        value: false,
+                        label: Text('Взрослый'),
+                        icon: Icon(Icons.person),
+                      ),
+                      ButtonSegment(
+                        value: true,
+                        label: Text('Ребёнок'),
+                        icon: Icon(Icons.child_care),
+                      ),
                     ],
-                    selected: {_showBack},
-                    onSelectionChanged: (v) => setState(() => _showBack = v.first),
+                    selected: {_usePediatricTable},
+                    onSelectionChanged: (value) =>
+                        _changePatientMode(value.first),
                   ),
-                  if (!_adult) ...[
-                    const SizedBox(height: 8),
-                    Text('У детей голова и конечности выбираются целиком; при переключении вида меняется только поверхность туловища.',
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  const SizedBox(height: 10),
+                  Text(
+                    _usePediatricTable
+                        ? 'Приложение 3 — таблица Ланда—Браудера'
+                        : 'Приложение 2 — правило «девяток»',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  if (_usePediatricTable) ...[
+                    const SizedBox(height: 10),
+                    _ageSelector(),
+                    if (_ageBand != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        'Возрастная группа: ${_ageLabels[_ageBand!]}',
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
                   ],
-                  const SizedBox(height: 12),
-                  Center(
-                    child: SizedBox(
-                      height: 350,
-                      width: 300,
-                      child: _BurnBodyDiagram(
-                        isBack: _showBack,
-                        adult: _adult,
-                        selected: _selected,
-                        onTap: _toggle,
+                  if (!_usePediatricTable) ...[
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Учёт конечностей',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 6),
+                    SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment(
+                          value: true,
+                          label: Text('Вся конечность'),
+                          icon: Icon(Icons.accessibility_new),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text('По поверхностям'),
+                          icon: Icon(Icons.view_agenda_outlined),
+                        ),
+                      ],
+                      selected: {_adultWholeLimbMode},
+                      onSelectionChanged: (v) => _changeAdultLimbMode(v.first),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _adultWholeLimbMode
+                          ? 'Выбор руки или ноги отмечает её сразу на переднем и заднем виде. Учитывается вся конечность: рука — 9%, нога — 18%.'
+                          : 'Передняя и задняя поверхности каждой конечности выбираются и рассчитываются отдельно.',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.black54,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: current.map((r) => _RegionChip(
-                      label: '${r.shortName} · ${_percent(r.percent)}',
-                      selected: _selected.contains(r.id),
-                      onTap: () => _toggle(r.id),
-                    )).toList(),
-                  ),
-                  const SizedBox(height: 8),
-                  const Divider(),
-                  const Text('Выбранные зоны', style: TextStyle(fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 6),
-                  if (_selected.isEmpty)
-                    Text('Пока ничего не выбрано', style: theme.textTheme.bodySmall)
-                  else
-                    ..._allRegions.where((r) => _selected.contains(r.id)).map((r) =>
-                      _SelectedRegionTile(
-                        region: r,
-                        onRemove: () => _toggle(r.id),
-                      )),
+                  ],
+                  const SizedBox(height: 12),
+                  if (ready) ...[
+                    SegmentedButton<bool>(
+                      segments: const [
+                        ButtonSegment(
+                          value: true,
+                          label: Text('Спереди'),
+                          icon: Icon(Icons.person),
+                        ),
+                        ButtonSegment(
+                          value: false,
+                          label: Text('Сзади'),
+                          icon: Icon(Icons.person_outline),
+                        ),
+                      ],
+                      selected: {_showFront},
+                      onSelectionChanged: (v) =>
+                          setState(() => _showFront = v.first),
+                    ),
+                    const SizedBox(height: 12),
+                    _bodyMap(zones),
+                    const SizedBox(height: 8),
+                    Text(
+                      _usePediatricTable
+                          ? 'Нажмите на область тела и укажите долю её поражения. Голова, руки и ноги учитываются целиком по всей поверхности; при переключении вида спереди/сзади эти же зоны не дублируются в расчёте.'
+                          : (_adultWholeLimbMode
+                                ? 'Нажмите на руку или ногу: выбранная конечность будет отмечена и спереди, и сзади. Для головы и туловища поверхности учитываются отдельно.'
+                                : 'Нажмите на область тела и укажите, какая её часть поражена. Передняя и задняя поверхности конечностей учитываются отдельно. Для задней поверхности промежность не учитывается.'),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ] else
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 18),
+                      child: Text(
+                        'Для расчёта по приложению 3 сначала выберите возрастную группу пациента.',
+                      ),
+                    ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _SectionTitle('Методика и ограничения'),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Для взрослых используется правило девяток. Для детей — возрастные коэффициенты приложения 3 постановления № 40. '
-                    'Доли головы и конечностей у детей не разделяются на переднюю и заднюю поверхности, поскольку таблица задаёт их целиком. '
-                    'Калькулятор определяет только общую площадь ожоговой поверхности. Глубина ожога здесь не классифицируется.',
-                    style: TextStyle(fontSize: 12, height: 1.45),
-                  ),
-                  const SizedBox(height: 8),
-                  Text('Источник: постановление Министерства здравоохранения Республики Беларусь от 02.05.2025 № 40, приложения 2 и 3.',
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                ],
+          if (ready) ...[
+            Card(
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Суммарная площадь поражения',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${_total.toStringAsFixed(2)}% ОППТ',
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    Text('Отмечено зон: $selectedCount'),
+                  ],
+                ),
               ),
+            ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Учтённые участки',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 8),
+                    if (selectedCount == 0)
+                      const Text('Пока не выбраны поражённые участки.')
+                    else
+                      ...selectedZones.map(
+                        (z) => Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 3),
+                          child: Row(
+                            children: [
+                              Expanded(child: Text(z.title)),
+                              Text(
+                                '${(z.area * _coverage[z.id]!).toStringAsFixed(2)}%',
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.amber.shade50,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.amber.shade300),
+            ),
+            child: const Text(
+              'Важно: для взрослых используется приложение 2 (правило «девяток»), для детей — приложение 3 (таблица Ланда—Браудера) с выбором возрастной группы. В детской таблице доли головы, шеи и конечностей относятся ко всей поверхности соответствующей области. Расчёт является вспомогательным инструментом и не заменяет клиническую оценку.',
+              style: TextStyle(fontSize: 13, height: 1.4),
             ),
           ),
         ],
       ),
     );
   }
-
-  Widget _buildResult(ThemeData theme, bool over) {
-    final cs = theme.colorScheme;
-    return Card(
-      color: over ? cs.errorContainer : cs.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Icon(Icons.analytics_outlined, color: over ? cs.error : cs.primary),
-              const SizedBox(width: 8),
-              const Text('Результат расчёта', style: TextStyle(fontWeight: FontWeight.w800)),
-              const Spacer(),
-              TextButton.icon(onPressed: _reset, icon: const Icon(Icons.clear, size: 16), label: const Text('Сбросить')),
-            ]),
-            const SizedBox(height: 6),
-            Text(_percent(_total), style: theme.textTheme.headlineLarge?.copyWith(
-              fontWeight: FontWeight.w900, color: over ? cs.error : cs.onPrimaryContainer)),
-            const Text('Общая площадь ожоговой поверхности'),
-            const SizedBox(height: 12),
-            if (over) ...[
-              const SizedBox(height: 10),
-              Text('Сумма превышает 100%. Проверьте выбор областей.',
-                style: TextStyle(color: cs.error, fontWeight: FontWeight.w700)),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
 }
 
-class _BurnRegion {
+class _BurnZone {
   final String id;
   final String title;
-  final double percent;
-  final String shortName;
-  const _BurnRegion(this.id, this.title, this.percent, this.shortName);
+  final double area;
+  final String shortTitle;
+
+  const _BurnZone(this.id, this.title, this.area, this.shortTitle);
 }
 
-class _SectionTitle extends StatelessWidget {
-  final String text;
-  const _SectionTitle(this.text);
-  @override
-  Widget build(BuildContext context) => Text(text,
-    style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800));
-}
+class _PediatricDistribution {
+  final double head;
+  final double frontTrunk;
+  final double backTrunk;
+  final double arm;
+  final double leg;
+  final double perineum;
 
-class _RegionChip extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  const _RegionChip({required this.label, required this.selected, required this.onTap});
-  @override
-  Widget build(BuildContext context) => FilterChip(
-    label: Text(label),
-    selected: selected,
-    onSelected: (_) => onTap(),
-    showCheckmark: true,
+  const _PediatricDistribution(
+    this.head,
+    this.frontTrunk,
+    this.backTrunk,
+    this.arm,
+    this.leg,
+    this.perineum,
   );
-}
-
-class _SelectedRegionTile extends StatelessWidget {
-  final _BurnRegion region;
-  final VoidCallback onRemove;
-  const _SelectedRegionTile({required this.region, required this.onRemove});
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 5),
-    child: Row(children: [
-      Expanded(child: Text(
-        '${region.title} · ${region.percent.toString().replaceAll('.', ',')}%',
-        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-      )),
-      IconButton(
-        tooltip: 'Убрать зону',
-        onPressed: onRemove,
-        icon: const Icon(Icons.close),
-      ),
-    ]),
-  );
-}
-
-/// Схематичная интерактивная карта тела. Зоны выбираются нажатием.
-class _BurnBodyDiagram extends StatelessWidget {
-  final bool isBack;
-  final bool adult;
-  final Set<String> selected;
-  final ValueChanged<String> onTap;
-  const _BurnBodyDiagram({required this.isBack, required this.adult,
-    required this.selected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final side = isBack ? 'back' : 'front';
-    final zones = <_DiagramZone>[
-      // Промежность проверяется первой, чтобы туловище не перехватывало нажатие.
-      const _DiagramZone('perineum', Rect.fromLTWH(.405, .405, .19, .13)),
-      // Голова и шея — одна нормативная область с общей зоной нажатия.
-      _DiagramZone(adult ? 'head_$side' : 'head', const Rect.fromLTWH(.385, .02, .23, .205)),
-      _DiagramZone('trunk_${isBack ? 'back' : 'front'}', const Rect.fromLTWH(.32, .20, .36, .25)),
-      _DiagramZone(adult ? 'arm_left_$side' : 'arm_left', const Rect.fromLTWH(.17, .22, .13, .34)),
-      _DiagramZone(adult ? 'arm_right_$side' : 'arm_right', const Rect.fromLTWH(.70, .22, .13, .34)),
-      _DiagramZone(adult ? 'leg_left_$side' : 'leg_left', const Rect.fromLTWH(.34, .48, .14, .48)),
-      _DiagramZone(adult ? 'leg_right_$side' : 'leg_right', const Rect.fromLTWH(.52, .48, .14, .48)),
-    ];
-    return LayoutBuilder(builder: (context, constraints) {
-      final size = Size(constraints.maxWidth, constraints.maxHeight);
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (details) {
-          final p = details.localPosition;
-          final normalized = Offset(p.dx / size.width, p.dy / size.height);
-          // Проверяем зоны в порядке объявления: голова и шея должны
-          // иметь приоритет над туловищем в области их соприкосновения.
-          for (final zone in zones) {
-            if (zone.rect.contains(Offset(normalized.dx, normalized.dy))) {
-              onTap(zone.id);
-              return;
-            }
-          }
-        },
-        child: CustomPaint(
-          size: size,
-          painter: _BodyPainter(zones: zones, selected: selected, adult: adult),
-        ),
-      );
-    });
-  }
-}
-
-class _DiagramZone {
-  final String id;
-  final Rect rect;
-  const _DiagramZone(this.id, this.rect);
-}
-
-class _BodyPainter extends CustomPainter {
-  final List<_DiagramZone> zones;
-  final Set<String> selected;
-  final bool adult;
-  _BodyPainter({required this.zones, required this.selected, required this.adult});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final sx = size.width;
-    final sy = size.height;
-    Rect r(double x, double y, double w, double h) => Rect.fromLTWH(x*sx, y*sy, w*sx, h*sy);
-    final outline = Paint()..color = const Color(0xFF64748B)..style = PaintingStyle.stroke..strokeWidth = 1.8;
-    final base = Paint()..color = const Color(0xFFE2E8F0);
-    final active = Paint()..color = const Color(0xFFF97316);
-    final border = Paint()..color = const Color(0xFF94A3B8)..style = PaintingStyle.stroke..strokeWidth = 1.2;
-
-    // Голова и шея — единая выбираемая область по таблице.
-    // При выборе региона подсвечиваются и голова, и шея.
-    // У взрослых передняя и задняя поверхности головы — разные области.
-    // Берём точный ID головы текущего вида, а не startsWith('head_'):
-    // иначе выбранная спереди голова ошибочно подсвечивается и сзади.
-    final currentHeadId = zones.firstWhere((z) => z.id == 'head' || z.id.startsWith('head_')).id;
-    final headSelected = adult
-        ? selected.contains(currentHeadId)
-        : selected.contains('head');
-    final headPaint = headSelected ? active : base;
-    final headRect = r(.405, .025, .19, .135);
-    final neckRect = r(.455, .145, .09, .075);
-    canvas.drawRect(neckRect, headPaint);
-    canvas.drawRect(neckRect, outline);
-    canvas.drawOval(headRect, headPaint);
-    canvas.drawOval(headRect, outline);
-
-    // Туловище
-    final trunk = Path()
-      ..moveTo(sx*.36, sy*.205)..quadraticBezierTo(sx*.5, sy*.18, sx*.64, sy*.205)
-      ..lineTo(sx*.68, sy*.43)..quadraticBezierTo(sx*.5, sy*.47, sx*.32, sy*.43)..close();
-    final trunkId = zones.firstWhere((z) => z.id.startsWith('trunk_')).id;
-    canvas.drawPath(trunk, selected.contains(trunkId) ? active : base);
-    canvas.drawPath(trunk, outline);
-    canvas.drawLine(Offset(sx*.5,sy*.22), Offset(sx*.5,sy*.43), border);
-
-    // Промежность — отдельная зона на схеме, 1% по таблице.
-    final perineumRect = r(.445, .425, .11, .09);
-    final perineumSelected = selected.contains('perineum');
-    final perineumPaint = perineumSelected ? active : base;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(perineumRect, const Radius.circular(5)),
-      perineumPaint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(perineumRect, const Radius.circular(5)),
-      border,
-    );
-
-    // Руки и ноги
-    void limb(Rect rect, String id, {bool oval = false}) {
-      final paint = selected.contains(id) ? active : base;
-      final rr = RRect.fromRectAndRadius(rect, Radius.circular(sx*.045));
-      if (oval) {
-        canvas.drawOval(rect, paint);
-        canvas.drawOval(rect, outline);
-      } else {
-        canvas.drawRRect(rr, paint);
-        canvas.drawRRect(rr, outline);
-      }
-    }
-    final leftArm = zones.firstWhere((z) => z.id.startsWith('arm_left')).id;
-    final rightArm = zones.firstWhere((z) => z.id.startsWith('arm_right')).id;
-    final leftLeg = zones.firstWhere((z) => z.id.startsWith('leg_left')).id;
-    final rightLeg = zones.firstWhere((z) => z.id.startsWith('leg_right')).id;
-    limb(r(.17,.22,.13,.34), leftArm);
-    limb(r(.70,.22,.13,.34), rightArm);
-    limb(r(.34,.48,.14,.48), leftLeg);
-    limb(r(.52,.48,.14,.48), rightLeg);
-    canvas.drawLine(Offset(sx*.41,sy*.68), Offset(sx*.41,sy*.91), border);
-    canvas.drawLine(Offset(sx*.59,sy*.68), Offset(sx*.59,sy*.91), border);
-
-    // Подписи сторон
-    final tp = TextPainter(textDirection: TextDirection.ltr);
-    void label(String text, double x, double y) {
-      tp.text = TextSpan(text: text, style: const TextStyle(fontSize: 10, color: Color(0xFF64748B), fontWeight: FontWeight.w600));
-      tp.layout();
-      tp.paint(canvas, Offset(sx*x, sy*y));
-    }
-    label(isolateSideLabel(), .02, .02);
-    label('ГОЛОВА + ШЕЯ', .66, .07);
-    label('ПРОМЕЖНОСТЬ', .59, .44);
-    label('ПРАВАЯ', .01, .58);
-    label('ЛЕВАЯ', .84, .58);
-  }
-
-  String isolateSideLabel() => 'ВИД ${zones.any((z) => z.id.endsWith('_back')) ? 'СЗАДИ' : 'СПЕРЕДИ'}';
-
-  @override
-  bool shouldRepaint(covariant _BodyPainter oldDelegate) =>
-      oldDelegate.selected != selected || oldDelegate.zones != zones || oldDelegate.adult != adult;
 }

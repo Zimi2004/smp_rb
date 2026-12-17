@@ -1,0 +1,87 @@
+
+name: Build and deploy Flutter Web to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web
+        run: flutter build web --release --web-content-hash --base-href /smp_rb/
+
+      - name: Stamp Service Worker with build content hash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import re
+
+          web_dir = Path("build/web")
+          digest = hashlib.sha256()
+
+          for path in sorted(p for p in web_dir.rglob("*") if p.is_file() and p.name != "sw.js"):
+              relative_path = path.relative_to(web_dir).as_posix()
+              digest.update(relative_path.encode("utf-8"))
+              digest.update(b"\0")
+              with path.open("rb") as file:
+                  for chunk in iter(lambda: file.read(1024 * 1024), b""):
+                      digest.update(chunk)
+
+          build_hash = digest.hexdigest()[:16]
+          sw_path = web_dir / "sw.js"
+          source = sw_path.read_text(encoding="utf-8")
+          updated, replacements = re.subn(
+              r"const CACHE_NAME = 'smp-rb-pwa-[^']+';",
+              f"const CACHE_NAME = 'smp-rb-pwa-{build_hash}';",
+              source,
+              count=1,
+          )
+
+          if replacements != 1:
+              raise SystemExit("Could not find CACHE_NAME in build/web/sw.js")
+
+          sw_path.write_text(updated, encoding="utf-8")
+          print(f"Service Worker cache version: smp-rb-pwa-{build_hash}")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
