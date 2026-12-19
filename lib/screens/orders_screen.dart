@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
+import 'installation_guide_screen.dart';
 import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
@@ -289,6 +290,16 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.install_mobile),
+            tooltip: 'Как установить приложение',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const InstallationGuideScreen(),
+              ),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.menu_book),
             tooltip: 'Словарь сокращений',

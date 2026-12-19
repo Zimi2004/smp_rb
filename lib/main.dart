@@ -7,6 +7,7 @@ import 'screens/mkb10_screen.dart';
 import 'screens/scales_screen.dart';
 import 'screens/quiz_screen.dart';
 import 'screens/ecg_scanner_screen.dart';
+import 'screens/installation_guide_screen.dart';
 
 void main() => runApp(const AmbulanceDocsApp());
 
@@ -216,6 +217,18 @@ void showAboutAppDialog(BuildContext context) {
         ),
       ),
       actions: [
+        TextButton.icon(
+          onPressed: () {
+            Navigator.pop(ctx);
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => const InstallationGuideScreen(),
+              ),
+            );
+          },
+          icon: const Icon(Icons.install_mobile),
+          label: const Text('Как установить'),
+        ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx),
           child: const Text('Закрыть'),
