@@ -4,6 +4,8 @@ import 'installation_guide_screen.dart';
 import '../data/protocol_model.dart';
 import '../data/protocols_data.dart';
 import '../data/abbreviations_data.dart';
+import '../data/original_documents.dart';
+import 'original_pdf_screen.dart';
 
 void showAbbreviationsSheet(BuildContext context) {
   showModalBottomSheet(
@@ -717,6 +719,8 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
                 p.category.toLowerCase().contains(q) ||
                 p.steps.any((s) => s.toLowerCase().contains(q)))
             .toList();
+    final originalDocument = originalDocumentForOrder(widget.order.id);
+    final showOriginalDocument = q.isEmpty && originalDocument != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -757,13 +761,53 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
             ),
           ),
           Expanded(
-            child: filteredProtocols.isEmpty
+            child: filteredProtocols.isEmpty && !showOriginalDocument
                 ? const Center(child: Text('Ничего не найдено'))
                 : ListView.builder(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    itemCount: filteredProtocols.length,
-                    itemBuilder: (_, i) =>
-                        _buildProtocolTile(context, filteredProtocols[i]),
+                    padding: const EdgeInsets.only(bottom: 16),
+                    itemCount: filteredProtocols.length +
+                        (showOriginalDocument ? 1 : 0),
+                    itemBuilder: (_, i) {
+                      if (i < filteredProtocols.length) {
+                        return _buildProtocolTile(
+                          context,
+                          filteredProtocols[i],
+                        );
+                      }
+
+                      return Card(
+                        margin: const EdgeInsets.fromLTRB(12, 14, 12, 8),
+                        child: ListTile(
+                          leading: Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              color: Colors.red.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Icon(
+                              Icons.picture_as_pdf,
+                              color: Colors.red,
+                              size: 28,
+                            ),
+                          ),
+                          title: const Text(
+                            'Оригинал документа',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(originalDocument!.title),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => OriginalPdfScreen(
+                                document: originalDocument!,
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
           ),
         ],
