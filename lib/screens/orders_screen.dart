@@ -577,6 +577,11 @@ class SectionOrdersScreen extends StatelessWidget {
             tooltip: 'Словарь сокращений',
             onPressed: () => showAbbreviationsSheet(context),
           ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
         ],
       ),
       body: ListView.builder(
@@ -710,6 +715,11 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
             icon: const Icon(Icons.menu_book),
             tooltip: 'Словарь сокращений',
             onPressed: () => showAbbreviationsSheet(context),
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
           ),
         ],
       ),
@@ -901,6 +911,11 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
             icon: const Icon(Icons.menu_book),
             tooltip: 'Словарь сокращений',
             onPressed: () => showAbbreviationsSheet(context),
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
           ),
         ],
       ),

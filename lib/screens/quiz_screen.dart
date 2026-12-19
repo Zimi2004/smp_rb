@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import '../data/quiz_data.dart';
 
 class QuizScreen extends StatelessWidget {
@@ -35,6 +36,13 @@ class QuizScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 12, color: Colors.grey)),
           ],
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(14),
@@ -214,6 +222,13 @@ class _QuizRunnerScreenState extends State<QuizRunnerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('${widget.title} (${_currentIndex + 1}/${widget.questions.length})'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(14),

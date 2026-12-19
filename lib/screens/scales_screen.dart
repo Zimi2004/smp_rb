@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import '../data/scales_data.dart';
 import 'calculators_screens.dart';
 import 'burn_area_calculator_screen.dart';
@@ -27,6 +28,13 @@ class _ScalesScreenState extends State<ScalesScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Шкалы и таблицы СМП'),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.info_outline),
+              tooltip: 'О приложении',
+              onPressed: () => showAboutAppDialog(context),
+            ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(icon: Icon(Icons.calculate), text: 'Шкалы (${allMedicalScales.length})'),
@@ -139,6 +147,11 @@ class _ScaleDetailScreenState extends State<ScaleDetailScreen> {
       appBar: AppBar(
         title: Text(widget.scale.title),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: 'Сбросить',
@@ -394,7 +407,16 @@ class TableDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(table.title)),
+      appBar: AppBar(
+        title: Text(table.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
@@ -494,7 +516,16 @@ class _ShockIndexScreenState extends State<ShockIndexScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Шоковый индекс Альговера')),
+      appBar: AppBar(
+        title: const Text('Шоковый индекс Альговера'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [
@@ -608,7 +639,16 @@ class _OxygenCalculatorScreenState extends State<OxygenCalculatorScreen> {
     final double minByMask = (modMask > 0) ? (oxygenLiters / modMask) : 0;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Расчеты кислорода и МОД')),
+      appBar: AppBar(
+        title: const Text('Расчеты кислорода и МОД'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: [

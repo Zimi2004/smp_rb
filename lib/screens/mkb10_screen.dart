@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import 'package:flutter/services.dart';
 import '../data/mkb10_data.dart';
 
@@ -40,6 +41,13 @@ class _Mkb10ScreenState extends State<Mkb10Screen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('МКБ-10 СМП (${filtered.length})'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: 'О приложении',
+            onPressed: () => showAboutAppDialog(context),
+          ),
+        ],
       ),
       body: Column(
         children: [
