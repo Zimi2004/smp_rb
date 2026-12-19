@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/scales_data.dart';
 import 'calculators_screens.dart';
 import 'burn_area_calculator_screen.dart';
+import 'local_status_screen.dart';
 
 class ScalesScreen extends StatefulWidget {
   const ScalesScreen({super.key});
@@ -257,6 +258,24 @@ class TablesAndCalculatorsTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
+        Card(
+          margin: const EdgeInsets.only(bottom: 10),
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundColor: Colors.indigo.shade50,
+              child: Icon(Icons.accessibility_new, color: Colors.indigo.shade700),
+            ),
+            title: const Text('Интерактивный локальный статус',
+                style: TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: const Text(
+                'Конструктор описания травм, ран, ожогов, вывихов и обморожений'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const LocalStatusScreen()),
+            ),
+          ),
+        ),
         Card(
           margin: const EdgeInsets.only(bottom: 10),
           child: ListTile(

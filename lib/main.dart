@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'screens/orders_screen.dart';
 import 'screens/mkb10_screen.dart';
 import 'screens/scales_screen.dart';
@@ -52,7 +53,7 @@ void showAboutAppDialog(BuildContext context) {
           ),
           const SizedBox(height: 12),
           const Text(
-            'Содержит актуальные клинические протоколы МЗ РБ, алгоритмы СНМП, офлайн-справочник МКБ-10, медицинские шкалы, калькуляторы инфузий, детские дозировки и ИИ-анализ ЭКГ.',
+            'Содержит клинические протоколы МЗ РБ, офлайн-справочник МКБ-10, медицинские шкалы, калькуляторы и линейку ЭКГ.',
             style: TextStyle(fontSize: 13),
           ),
           const SizedBox(height: 8),
@@ -99,41 +100,41 @@ class MainNavigationScreen extends StatefulWidget {
 class _MainNavigationScreenState extends State<MainNavigationScreen> {
   int _index = 0;
 
-  Widget _getCurrentPage() {
-    switch (_index) {
-      case 0:
-        return const OrdersListScreen();
-      case 1:
-        return const Mkb10Screen();
-      case 2:
-        return const ScalesScreen();
-      case 3:
-        return const EcgScannerScreen();
-      case 4:
-        return const QuizScreen();
-      default:
-        return const OrdersListScreen();
-    }
-  }
+  // Keep every destination alive. This preserves the ECG image, calibration,
+  // zoom, rotation and measurements when the user changes app sections.
+  final List<Widget> _pages = const [
+    OrdersListScreen(),
+    Mkb10Screen(),
+    ScalesScreen(),
+    EcgScannerScreen(),
+    QuizScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _getCurrentPage(),
+      body: IndexedStack(index: _index, children: _pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
           NavigationDestination(
-              icon: Icon(Icons.folder_special), label: 'Протоколы'),
+            icon: Icon(Icons.folder_special),
+            label: 'Протоколы',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.medical_information), label: 'МКБ-10'),
+            icon: Icon(Icons.medical_information),
+            label: 'МКБ-10',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.calculate), label: 'Шкалы'),
+            icon: Icon(Icons.calculate),
+            label: 'Шкалы, таблицы, расчеты',
+          ),
           NavigationDestination(
-              icon: Icon(Icons.monitor_heart), label: 'ЭКГ ИИ'),
-          NavigationDestination(
-              icon: Icon(Icons.quiz), label: 'Тесты'),
+            icon: Icon(Icons.straighten),
+            label: 'Линейка ЭКГ',
+          ),
+          NavigationDestination(icon: Icon(Icons.quiz), label: 'Тесты'),
         ],
       ),
     );
