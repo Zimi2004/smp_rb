@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../main.dart';
 import 'installation_guide_screen.dart';
 import '../data/protocol_model.dart';
@@ -33,10 +34,12 @@ class _AbbreviationsBottomSheetState extends State<_AbbreviationsBottomSheet> {
     final filtered = q.isEmpty
         ? allAbbreviations
         : allAbbreviations
-            .where((a) =>
-                a.abbr.toLowerCase().contains(q) ||
-                a.full.toLowerCase().contains(q))
-            .toList();
+              .where(
+                (a) =>
+                    a.abbr.toLowerCase().contains(q) ||
+                    a.full.toLowerCase().contains(q),
+              )
+              .toList();
 
     return DraggableScrollableSheet(
       initialChildSize: 0.85,
@@ -53,7 +56,9 @@ class _AbbreviationsBottomSheetState extends State<_AbbreviationsBottomSheet> {
                 Text(
                   'Словарь сокращений (${filtered.length})',
                   style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold),
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 IconButton(
                   icon: const Icon(Icons.close),
@@ -101,7 +106,10 @@ class _AbbreviationsBottomSheetState extends State<_AbbreviationsBottomSheet> {
                       color: Colors.red.shade800,
                     ),
                   ),
-                  subtitle: Text(item.full, style: const TextStyle(fontSize: 14)),
+                  subtitle: Text(
+                    item.full,
+                    style: const TextStyle(fontSize: 14),
+                  ),
                 );
               },
             ),
@@ -131,19 +139,14 @@ class _ProtocolSection {
 const List<_ProtocolSection> _mainSections = [
   _ProtocolSection(
     title: 'Критические состояния и реанимация',
-    subtitle:
-        '№ 99 (СЛР, ИВЛ, комы, анафилаксия), № 100 (Шоки и интенсивная терапия критических состояний)',
+    subtitle: '№ 99 (СЛР, ИВЛ, комы, анафилаксия), № 100 (Шоки и интенсивная терапия критических состояний)',
     icon: Icons.monitor_heart,
     color: Colors.redAccent,
-    orderIds: [
-      'order_99',
-      'order_100',
-    ],
+    orderIds: ['order_99', 'order_100'],
   ),
   _ProtocolSection(
     title: 'Кардиология и болезни системы кровообращения (БСК)',
-    subtitle:
-        '№ 44 (ОКС/ОИМ), № 34 (Аритмии), № 38 (Артериальная гипертензия), № 43 от 2026 (ТЭЛА), № 46 от 2026 (ХСН), № 47 (Стенокардия), № 825 (Дорожная карта ОКС/ОНМК)',
+    subtitle: '№ 44 (ОКС/ОИМ), № 34 (Аритмии), № 38 (Артериальная гипертензия), № 43 от 2026 (ТЭЛА), № 46 от 2026 (ХСН), № 47 (Стенокардия), № 825 (Дорожная карта ОКС/ОНМК)',
     icon: Icons.favorite,
     color: Colors.red,
     orderIds: [
@@ -158,31 +161,21 @@ const List<_ProtocolSection> _mainSections = [
   ),
   _ProtocolSection(
     title: 'Неврология (Инсульт, судороги, эпистатус)',
-    subtitle:
-        '№ 1 от 2026 (Ишемический инсульт и ТИА), № 119 (Эпилепсия, эпистатус, судороги), № 825 (Дорожная карта ОКС/ОНМК)',
+    subtitle: '№ 1 от 2026 (Ишемический инсульт и ТИА), № 119 (Эпилепсия, эпистатус, судороги), № 825 (Дорожная карта ОКС/ОНМК)',
     icon: Icons.psychology,
     color: Colors.indigo,
-    orderIds: [
-      'order_1',
-      'order_119',
-      'order_825',
-    ],
+    orderIds: ['order_1', 'order_119', 'order_825'],
   ),
   _ProtocolSection(
     title: 'Травмы, ожоги и хирургия',
-    subtitle:
-        '№ 40 от 2025 (Ожоги, электротравма, ингаляционная травма, гипотермия, отморожения), № 1110 (ЧМТ у взрослых)',
+    subtitle: '№ 40 от 2025 (Ожоги, электротравма, ингаляционная травма, гипотермия, отморожения), № 1110 (ЧМТ у взрослых)',
     icon: Icons.medical_services,
     color: Colors.deepOrange,
-    orderIds: [
-      'order_40',
-      'order_1110',
-    ],
+    orderIds: ['order_40', 'order_1110'],
   ),
   _ProtocolSection(
     title: 'Педиатрия (Экстренная помощь, ЧМТ, инородные тела)',
-    subtitle:
-        '№ 118 (Неотложная помощь детям), № 17 (ЧМТ у детей), № 12 от 2025 (Инородные тела НДП у детей), № 40 от 2025 (Ожоги и отморожения)',
+    subtitle: '№ 118 (Неотложная помощь детям), № 17 (ЧМТ у детей), № 12 от 2025 (Инородные тела НДП у детей), № 40 от 2025 (Ожоги и отморожения). № 204 от 18.12.2023 (опубликовано 28.02.2024, 8/41191) 1. «Диагностика и лечение первичной цилиарной дискинезии (детское и взрослое население)»; 2. «Диагностика и лечение внебольничной пневмонии (детское население)»; 3. «Диагностика и лечение муковисцидоза (детское и взрослое население)». № 38 от 25.04.2025 (опубликовано 10.07.2025, 11-3/43504) 1. «Диагностика и лечение пациентов (детское население) с бронхиальной астмой с крапивницей и ангионевротическим отеком с аллергическим ринитом».',
     icon: Icons.child_care,
     color: Colors.lightBlue,
     orderIds: [
@@ -190,27 +183,29 @@ const List<_ProtocolSection> _mainSections = [
       'order_17',
       'order_12',
       'order_40',
+      'order_204',
+      'order_38_det_pulm',
     ],
   ),
   _ProtocolSection(
     title: 'Акушерство, роды и беременные',
-    subtitle:
-        '№ 73 от 2026 (Родоразрешение), № 17 (Пособия в родах / Цовьянов), № 90 от 2026 (БСК при беременности и в родах)',
+    subtitle: '№ 73 от 2026 (Родоразрешение), № 17 (Пособия в родах / Цовьянов), № 90 от 2026 (БСК при беременности и в родах)',
     icon: Icons.pregnant_woman,
     color: Colors.pink,
-    orderIds: [
-      'order_73',
-      'order_17_obstetrics',
-      'order_90_preg_cvd',
-    ],
+    orderIds: ['order_73', 'order_17_obstetrics', 'order_90_preg_cvd'],
   ),
   _ProtocolSection(
     title: 'Пульмонология',
-    subtitle: '№ 64 от 29.05.2026 (Хронический бронхит у взрослых)',
+    subtitle: '№ 64 от 29.05.2026 (Хронический бронхит у взрослых), № 768 от 05.07.2012(приложение 2) «Диагностика и лечение пневмоний» (взрослое население), № 84 от 30.04.2024 (в ред. постановления от 23.01.2025 № 8) «Диагностика и лечение пациентов (взрослое население) с бронхиальной астмой».  № 204 от 18.12.2023 (опубликовано 28.02.2024, 8/41191) 1. «Диагностика и лечение первичной цилиарной дискинезии (детское и взрослое население)»; 2. «Диагностика и лечение внебольничной пневмонии (детское население)»; 3. «Диагностика и лечение муковисцидоза (детское и взрослое население)». № 31 от 13.03.2025  (опубликовано 06.05.2025, 8/43247) «Диагностика и лечение пациентов (взрослое население) с хронической обструктивной болезнью легких». № 38 от 25.04.2025 (опубликовано 10.07.2025, 11-3/43504) 1. «Диагностика и лечение пациентов (детское население) с бронхиальной астмой с крапивницей и ангионевротическим отеком с аллергическим ринитом».',
     icon: Icons.air,
     color: Colors.teal,
     orderIds: [
       'order_64_2026',
+      'order_768',
+      'order_84',
+      'order_204',
+      'order_31',
+      'order_38_det_pulm',
     ],
   ),
 ];
@@ -218,17 +213,10 @@ const List<_ProtocolSection> _mainSections = [
 const List<_ProtocolSection> _serviceSections = [
   _ProtocolSection(
     title: 'Организация СМП, оснащение, ПВР и этика',
-    subtitle:
-        '№ 179 от 2025 (Деятельность СМП), № 1796 (Немедленный доклад о ЧС), № 978/925 (Оснащение), № 737 (Видеорегистраторы), № 64 (Этика)',
+    subtitle: '№ 179 от 2025 (Деятельность СМП), № 1796 (Немедленный доклад о ЧС), № 978/925 (Оснащение), № 737 (Видеорегистраторы), № 64 (Этика)',
     icon: Icons.assignment_turned_in,
     color: Colors.blueGrey,
-    orderIds: [
-      'order_179',
-      'order_1796',
-      'order_978',
-      'order_737',
-      'order_64',
-    ],
+    orderIds: ['order_179', 'order_1796', 'order_978', 'order_737', 'order_64'],
   ),
 ];
 
@@ -252,17 +240,20 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
   @override
   Widget build(BuildContext context) {
     final q = _query.trim().toLowerCase();
-    final allProtocols =
-        allMedicalOrders.expand((order) => order.protocols).toList();
+    final allProtocols = allMedicalOrders
+        .expand((order) => order.protocols)
+        .toList();
     final filtered = q.isEmpty
         ? <ProtocolItem>[]
         : allProtocols
-            .where((p) =>
-                p.title.toLowerCase().contains(q) ||
-                p.orderTitle.toLowerCase().contains(q) ||
-                p.category.toLowerCase().contains(q) ||
-                p.steps.any((s) => s.toLowerCase().contains(q)))
-            .toList();
+              .where(
+                (p) =>
+                    p.title.toLowerCase().contains(q) ||
+                    p.orderTitle.toLowerCase().contains(q) ||
+                    p.category.toLowerCase().contains(q) ||
+                    p.steps.any((s) => s.toLowerCase().contains(q)),
+              )
+              .toList();
 
     final order118 = _findOrderById('order_118');
     final order1030 = _findOrderById('order_1030');
@@ -275,9 +266,9 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
       'order_1030',
       'order_1085',
     };
-    final extraOrders =
-        allMedicalOrders.where((o) => !knownIds.contains(o.id)).toList();
-
+    final extraOrders = allMedicalOrders
+        .where((o) => !knownIds.contains(o.id))
+        .toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -329,8 +320,9 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                         onPressed: () => setState(() => _query = ''),
                       )
                     : null,
-                border:
-                    OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               onChanged: (v) => setState(() => _query = v),
             ),
@@ -354,13 +346,14 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           Expanded(
             child: _query.isNotEmpty
                 ? filtered.isEmpty
-                    ? const Center(
-                        child: Text('По вашему запросу ничего не найдено'))
-                    : ListView.builder(
-                        itemCount: filtered.length,
-                        itemBuilder: (_, i) =>
-                            _buildProtocolTile(context, filtered[i]),
-                      )
+                      ? const Center(
+                          child: Text('По вашему запросу ничего не найдено'),
+                        )
+                      : ListView.builder(
+                          itemCount: filtered.length,
+                          itemBuilder: (_, i) =>
+                              _buildProtocolTile(context, filtered[i]),
+                        )
                 : ListView(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     children: [
@@ -369,33 +362,40 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                         child: Text(
                           'Клинические профили:',
                           style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.grey),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.grey,
+                          ),
                         ),
                       ),
-                      ..._mainSections
-                          .map((sec) => _buildSectionCard(context, sec)),
+                      ..._mainSections.map(
+                        (sec) => _buildSectionCard(context, sec),
+                      ),
                       const Padding(
                         padding: EdgeInsets.only(top: 8, bottom: 6, left: 4),
                         child: Text(
                           'Организация работы, право и оснащение:',
                           style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.grey),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.grey,
+                          ),
                         ),
                       ),
-                      ..._serviceSections
-                          .map((sec) => _buildSectionCard(context, sec)),
+                      ..._serviceSections.map(
+                        (sec) => _buildSectionCard(context, sec),
+                      ),
                       if (extraOrders.isNotEmpty)
                         Card(
                           margin: const EdgeInsets.only(bottom: 8),
                           child: ListTile(
-                            leading:
-                                const CircleAvatar(child: Icon(Icons.folder)),
-                            title: const Text('Другие постановления МЗ РБ',
-                                style: TextStyle(fontWeight: FontWeight.bold)),
+                            leading: const CircleAvatar(
+                              child: Icon(Icons.folder),
+                            ),
+                            title: const Text(
+                              'Другие постановления МЗ РБ',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
                             subtitle: Text('Документов: ${extraOrders.length}'),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => Navigator.push(
@@ -414,9 +414,10 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                         child: Text(
                           'Базовые приказы и алгоритмы СМП:',
                           style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.grey),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.grey,
+                          ),
                         ),
                       ),
                       if (order118 != null)
@@ -426,14 +427,20 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                           child: ListTile(
                             leading: CircleAvatar(
                               backgroundColor: Colors.blue.shade700,
-                              child: const Icon(Icons.child_care,
-                                  color: Colors.white),
+                              child: const Icon(
+                                Icons.child_care,
+                                color: Colors.white,
+                              ),
                             ),
-                            title: Text(order118.shortTitle,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold)),
+                            title: Text(
+                              order118.shortTitle,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             subtitle: Text(
-                                '${order118.fullTitle}\nПротоколов: ${order118.protocols.length}'),
+                              '${order118.fullTitle}\nПротоколов: ${order118.protocols.length}',
+                            ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => Navigator.push(
                               context,
@@ -451,14 +458,20 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                           child: ListTile(
                             leading: CircleAvatar(
                               backgroundColor: Colors.red.shade700,
-                              child: const Icon(Icons.emergency,
-                                  color: Colors.white),
+                              child: const Icon(
+                                Icons.emergency,
+                                color: Colors.white,
+                              ),
                             ),
-                            title: Text(order1030.shortTitle,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold)),
+                            title: Text(
+                              order1030.shortTitle,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             subtitle: Text(
-                                '${order1030.fullTitle}\nАлгоритмов: ${order1030.protocols.length}'),
+                              '${order1030.fullTitle}\nАлгоритмов: ${order1030.protocols.length}',
+                            ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => Navigator.push(
                               context,
@@ -477,14 +490,19 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                             leading: CircleAvatar(
                               backgroundColor: Colors.blueGrey.shade800,
                               child: const Icon(
-                                  Icons.assignment_late_outlined,
-                                  color: Colors.white),
+                                Icons.assignment_late_outlined,
+                                color: Colors.white,
+                              ),
                             ),
-                            title: Text(order1085.shortTitle,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold)),
+                            title: Text(
+                              order1085.shortTitle,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                             subtitle: Text(
-                                '${order1085.fullTitle}\nНаружный осмотр трупа и констатация смерти'),
+                              '${order1085.fullTitle}\nНаружный осмотр трупа и констатация смерти',
+                            ),
                             trailing: const Icon(Icons.chevron_right),
                             onTap: () => Navigator.push(
                               context,
@@ -520,7 +538,9 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                                 'Офлайн-справочник СМП Республики Беларусь.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                    fontSize: 12, color: Colors.black54),
+                                  fontSize: 12,
+                                  color: Colors.black54,
+                                ),
                               ),
                             ],
                           ),
@@ -549,19 +569,20 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           backgroundColor: sec.color.withValues(alpha: 0.12),
           child: Icon(sec.icon, color: sec.color),
         ),
-        title: Text(sec.title,
-            style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle:
-            Text('${sec.subtitle}\nДокументов: ${ordersInSection.length}'),
+        title: Text(
+          sec.title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text(
+          '${sec.subtitle}\nДокументов: ${ordersInSection.length}',
+        ),
         isThreeLine: true,
         trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => SectionOrdersScreen(
-              title: sec.title,
-              orders: ordersInSection,
-            ),
+            builder: (_) =>
+                SectionOrdersScreen(title: sec.title, orders: ordersInSection),
           ),
         ),
       ),
@@ -615,8 +636,10 @@ class SectionOrdersScreen extends StatelessWidget {
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: Colors.blueGrey.shade800,
-                  child: const Icon(Icons.assignment_late_outlined,
-                      color: Colors.white),
+                  child: const Icon(
+                    Icons.assignment_late_outlined,
+                    color: Colors.white,
+                  ),
                 ),
                 title: Row(
                   children: [
@@ -631,7 +654,9 @@ class SectionOrdersScreen extends StatelessWidget {
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 2),
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.blueGrey.shade800,
                         borderRadius: BorderRadius.circular(6),
@@ -663,10 +688,13 @@ class SectionOrdersScreen extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.folder)),
-              title: Text(order.shortTitle,
-                  style: const TextStyle(fontWeight: FontWeight.bold)),
+              title: Text(
+                order.shortTitle,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
               subtitle: Text(
-                  '${order.fullTitle}\nПротоколов: ${order.protocols.length}'),
+                '${order.fullTitle}\nПротоколов: ${order.protocols.length}',
+              ),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.push(
                 context,
@@ -681,12 +709,15 @@ class SectionOrdersScreen extends StatelessWidget {
     );
   }
 }
+
 Widget _buildProtocolTile(BuildContext context, ProtocolItem item) {
   return Card(
     margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
     child: ListTile(
-      title:
-          Text(item.title, style: const TextStyle(fontWeight: FontWeight.bold)),
+      title: Text(
+        item.title,
+        style: const TextStyle(fontWeight: FontWeight.bold),
+      ),
       subtitle: Text('${item.orderTitle} • ${item.category}'),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => Navigator.push(
@@ -714,11 +745,13 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
     final filteredProtocols = q.isEmpty
         ? widget.order.protocols
         : widget.order.protocols
-            .where((p) =>
-                p.title.toLowerCase().contains(q) ||
-                p.category.toLowerCase().contains(q) ||
-                p.steps.any((s) => s.toLowerCase().contains(q)))
-            .toList();
+              .where(
+                (p) =>
+                    p.title.toLowerCase().contains(q) ||
+                    p.category.toLowerCase().contains(q) ||
+                    p.steps.any((s) => s.toLowerCase().contains(q)),
+              )
+              .toList();
     final originalDocument = originalDocumentForOrder(widget.order.id);
     final showOriginalDocument = q.isEmpty && originalDocument != null;
 
@@ -765,7 +798,8 @@ class _OrderProtocolsScreenState extends State<OrderProtocolsScreen> {
                 ? const Center(child: Text('Ничего не найдено'))
                 : ListView.builder(
                     padding: const EdgeInsets.only(bottom: 16),
-                    itemCount: filteredProtocols.length +
+                    itemCount:
+                        filteredProtocols.length +
                         (showOriginalDocument ? 1 : 0),
                     itemBuilder: (_, i) {
                       if (i < filteredProtocols.length) {
@@ -991,9 +1025,10 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
         controller: _scrollController,
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 64),
         children: [
-          Text(protocol.title,
-              style:
-                  const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+          Text(
+            protocol.title,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
           const Divider(height: 24),
           if (protocol.imageAsset != null) ...[
             ClipRRect(
@@ -1006,10 +1041,7 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
                 child: InteractiveViewer(
                   minScale: 1.0,
                   maxScale: 4.0,
-                  child: Image.asset(
-                    protocol.imageAsset!,
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.asset(protocol.imageAsset!, fit: BoxFit.contain),
                 ),
               ),
             ),
@@ -1081,4 +1113,3 @@ class _ProtocolDetailScreenState extends State<ProtocolDetailScreen> {
     );
   }
 }
-

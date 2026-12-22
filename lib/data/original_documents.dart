@@ -6,10 +6,7 @@ class OriginalDocument {
   final String title;
   final String assetPath;
 
-  const OriginalDocument({
-    required this.title,
-    required this.assetPath,
-  });
+  const OriginalDocument({required this.title, required this.assetPath});
 }
 
 const Map<String, OriginalDocument> originalDocumentsByOrderId = {
@@ -29,6 +26,10 @@ const Map<String, OriginalDocument> originalDocumentsByOrderId = {
     title: 'Оригинал постановления № 17 от 19.02.2018',
     assetPath: 'assets/documents/order_17_obstetrics.pdf',
   ),
+  'order_31': OriginalDocument(
+    title: 'Оригинал постановления № 31 от 13.03.2025',
+    assetPath: 'assets/documents/order_31.pdf',
+  ),
   'order_34': OriginalDocument(
     title: 'Оригинал постановления № 34 от 25.04.2026',
     assetPath: 'assets/documents/order_34.pdf',
@@ -36,6 +37,10 @@ const Map<String, OriginalDocument> originalDocumentsByOrderId = {
   'order_38': OriginalDocument(
     title: 'Оригинал постановления № 38 от 25.04.2026',
     assetPath: 'assets/documents/order_38.pdf',
+  ),
+  'order_38_det_pulm': OriginalDocument(
+    title: 'Оригинал постановления № 38 от 25.04.2025',
+    assetPath: 'assets/documents/order_38_det_pulm.pdf',
   ),
   'order_40': OriginalDocument(
     title: 'Оригинал постановления № 40 от 02.05.2025',
@@ -69,6 +74,10 @@ const Map<String, OriginalDocument> originalDocumentsByOrderId = {
     title: 'Оригинал постановления № 73 от 18.06.2026',
     assetPath: 'assets/documents/order_73.pdf',
   ),
+  'order_84': OriginalDocument(
+    title: 'Оригинал постановления № 84 от 30.04.2024',
+    assetPath: 'assets/documents/order_84.pdf',
+  ),
   'order_90_preg_cvd': OriginalDocument(
     title: 'Оригинал постановления № 90 от 13.08.2026',
     assetPath: 'assets/documents/order_90_preg_cvd.pdf',
@@ -93,9 +102,17 @@ const Map<String, OriginalDocument> originalDocumentsByOrderId = {
     title: 'Оригинал постановления № 179 от 04.11.2025',
     assetPath: 'assets/documents/order_179.pdf',
   ),
+  'order_204': OriginalDocument(
+    title: 'Оригинал постановления № 204 от 18.12.2023',
+    assetPath: 'assets/documents/order_204.pdf',
+  ),
   'order_737': OriginalDocument(
     title: 'Оригинал приказа № 737 от 23.05.2024',
     assetPath: 'assets/documents/order_737.pdf',
+  ),
+  'order_768': OriginalDocument(
+    title: 'Оригинал постановления № 768 от 05.07.2012',
+    assetPath: 'assets/documents/order_768.pdf',
   ),
   'order_825': OriginalDocument(
     title: 'Оригинал приказа № 825 от 17.07.2026',

@@ -3,8 +3,10 @@ import 'order_1.dart';
 import 'order_12.dart';
 import 'order_17.dart';
 import 'order_17_obstetrics.dart';
+import 'order_31.dart';
 import 'order_34.dart';
 import 'order_38.dart';
+import 'order_38_det_pulm.dart';
 import 'order_40.dart';
 import 'order_43.dart';
 import 'order_44.dart';
@@ -13,13 +15,16 @@ import 'order_47.dart';
 import 'order_64.dart';
 import 'order_64_2026.dart';
 import 'order_73.dart';
+import 'order_84.dart';
 import 'order_90_preg_cvd.dart';
 import 'order_99.dart';
 import 'order_100.dart';
 import 'order_118.dart';
 import 'order_119.dart';
 import 'order_179.dart';
+import 'order_204.dart';
 import 'order_737.dart';
+import 'order_768.dart';
 import 'order_825.dart';
 import 'order_978.dart';
 import 'order_1030.dart';
@@ -32,8 +37,10 @@ const List<MedicalOrder> allMedicalOrders = [
   order12,
   order17,
   order17Obstetrics,
+  order31,
   order34,
   order38,
+  order38detpulm,
   order40,
   order43,
   order44,
@@ -42,13 +49,16 @@ const List<MedicalOrder> allMedicalOrders = [
   order64,
   order64_2026,
   order73,
+  order84,
   order90PregCvd,
   order99,
   order100,
   order118,
   order119,
   order179,
+  order204,
   order737,
+  order768,
   order825,
   order978,
   order1030,
