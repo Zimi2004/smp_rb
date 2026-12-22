@@ -213,10 +213,17 @@ const List<_ProtocolSection> _mainSections = [
 const List<_ProtocolSection> _serviceSections = [
   _ProtocolSection(
     title: 'Организация СМП, оснащение, ПВР и этика',
-    subtitle: '№ 179 от 2025 (Деятельность СМП), № 1796 (Немедленный доклад о ЧС), № 978/925 (Оснащение), № 737 (Видеорегистраторы), № 64 (Этика)',
+    subtitle: '№ 179 от 2025 (Деятельность СМП), № 1796 (Немедленный доклад о ЧС), № 978/925 (Оснащение), № 737 (Видеорегистраторы), № 64 (Этика), Вопросы и ответы на зачет по ИСМП.',
     icon: Icons.assignment_turned_in,
     color: Colors.blueGrey,
-    orderIds: ['order_179', 'order_1796', 'order_978', 'order_737', 'order_64'],
+    orderIds: [
+      'order_179',
+      'order_1796',
+      'order_978',
+      'order_737',
+      'order_64',
+      'order_ismp',
+    ],
   ),
 ];
 
